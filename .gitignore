@@ -1,0 +1,36 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.agents/
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, generated outputs, and archives
+artifacts/
+archive/
+data/external/
+research/literature-review/source-papers/
+research/literature-review/extracted-text/
+research/literature-review/notes/
+research/literature-review/legacy-workflows/
+benchmark/results/
+benchmark/mse1_cof/pdfs/
+benchmark/mse2_catalysis/pdfs/
+benchmark/mse2_catalysis/reference/
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

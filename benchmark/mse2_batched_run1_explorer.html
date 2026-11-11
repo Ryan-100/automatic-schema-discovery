@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSE2 Full Schema Explorer (mse2_batched_run1)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-alt: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #38bdf8;
+    --dom-prov: #3b82f6;
+    --dom-cat: #10b981;
+    --dom-rxn: #f59e0b;
+    --dom-exp: #ef4444;
+    --dom-spc: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .title-block h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .title-block p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  input[type="text"], select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus {
+    border-color: var(--accent);
+  }
+  .btn {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #475569; }
+  .btn.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  .main-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 400px;
+    flex: 1;
+    overflow: hidden;
+  }
+  /* Left Sidebar */
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sidebar-header {
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .table-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px;
+  }
+  .table-item {
+    padding: 9px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid transparent;
+    transition: background 0.12s;
+  }
+  .table-item:hover { background: rgba(255,255,255,0.05); }
+  .table-item.selected {
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .table-item-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .table-item-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+    display: flex;
+    gap: 6px;
+  }
+  /* Center Canvas / Graph View */
+  .center-pane {
+    position: relative;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .view-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(15, 23, 42, 0.75);
+    border-bottom: 1px solid var(--border);
+    z-index: 5;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tab-group { display: flex; gap: 6px; }
+  .canvas-wrapper {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  svg#erd-svg {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  svg#erd-svg:active { cursor: grabbing; }
+  .node-rect {
+    rx: 8px;
+    ry: 8px;
+    cursor: pointer;
+    transition: stroke-width 0.15s, filter 0.15s;
+  }
+  .node-rect:hover {
+    filter: brightness(1.15);
+  }
+  .node-label {
+    fill: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    pointer-events: none;
+    text-anchor: middle;
+  }
+  .node-sub {
+    fill: #cbd5e1;
+    font-size: 9px;
+    pointer-events: none;
+    text-anchor: middle;
+  }
+  .edge-path {
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 1.5px;
+    opacity: 0.55;
+    transition: opacity 0.15s, stroke 0.15s, stroke-width 0.15s;
+  }
+  .edge-path.highlighted {
+    stroke: #38bdf8;
+    stroke-width: 2.8px;
+    opacity: 1;
+  }
+  .edge-path.dimmed {
+    opacity: 0.1;
+  }
+  .legend-box {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  /* Auxiliary views inside center pane */
+  .aux-view {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .aux-view.active { display: block; }
+  pre.code-block {
+    background: #090d16;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  /* Right Inspector Panel */
+  .inspector {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .inspector-content {
+    overflow-y: auto;
+    flex: 1;
+    padding: 16px;
+  }
+  .table-title-bar {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .table-title-bar h2 {
+    font-size: 1.2rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .table-desc {
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+  .rel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .rel-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .rel-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .col-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .col-name {
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: #f1f5f9;
+    font-family: monospace;
+  }
+  .type-pill {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .type-integer { background: rgba(231, 138, 195, 0.2); color: #f472b6; }
+  .type-text { background: rgba(102, 194, 165, 0.2); color: #34d399; }
+  .type-real { background: rgba(252, 141, 98, 0.2); color: #fb923c; }
+  .type-reference { background: rgba(141, 160, 203, 0.25); color: #818cf8; cursor: pointer; }
+  .type-boolean { background: rgba(166, 216, 84, 0.2); color: #a3e635; }
+  .col-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .pk-tag {
+    background: #eab308;
+    color: #0f172a;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+  }
+  .unit-tag {
+    color: #38bdf8;
+    font-size: 0.75rem;
+    font-family: monospace;
+    margin-top: 3px;
+    display: inline-block;
+  }
+  .notes-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>
+      <span>MSE2 Full Schema Explorer</span>
+      <span class="badge">mse2_batched_run1</span>
+      <span class="badge">21 Tables &bull; 66 FKs &bull; 291 Columns</span>
+    </h1>
+    <p id="rq-text"></p>
+  </div>
+  <div class="controls">
+    <input type="text" id="search-input" placeholder="Search tables, columns, descriptions..." />
+    <select id="domain-filter">
+      <option value="ALL">All Functional Domains (21)</option>
+      <option value="Provenance & Methods">Provenance & Methods (3)</option>
+      <option value="Catalyst & Active Sites">Catalyst & Active Sites (9)</option>
+      <option value="Reaction & Mechanism">Reaction & Mechanism (5)</option>
+      <option value="Testing & Measurement">Testing & Measurement (4)</option>
+      <option value="Species & Theory">Species & Theory (1)</option>
+    </select>
+    <label style="font-size:0.82rem; display:flex; align-items:center; gap:6px; cursor:pointer;">
+      <input type="checkbox" id="toggle-evidence-edges" />
+      Show Evidence FKs (20)
+    </label>
+    <button class="btn" id="reset-zoom-btn">Reset Layout</button>
+  </div>
+</header>
+
+<div class="main-container">
+  <!-- Left Sidebar: Table Directory -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span>Tables</span>
+      <span id="table-count-label">21 / 21</span>
+    </div>
+    <div class="table-list" id="table-list"></div>
+  </div>
+
+  <!-- Center Pane: Interactive Network / DBML / Corpus Info -->
+  <div class="center-pane">
+    <div class="view-tabs">
+      <div class="tab-group">
+        <button class="btn active" data-view="graph">Interactive ER Graph</button>
+        <button class="btn" data-view="dbml">DBML Source Code</button>
+        <button class="btn" data-view="notes">Schema Notes & Corpus Papers (20)</button>
+      </div>
+      <span style="font-size:0.78rem; color:var(--muted);">Tip: Drag nodes to rearrange &bull; Scroll to zoom &bull; Click a table to inspect</span>
+    </div>
+
+    <div class="canvas-wrapper" id="view-graph">
+      <svg id="erd-svg">
+        <defs>
+          <marker id="arrow" viewBox="0 -5 10 10" refX="22" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,-5L10,0L0,5" fill="#64748b" />
+          </marker>
+          <marker id="arrow-hi" viewBox="0 -5 10 10" refX="22" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,-5L10,0L0,5" fill="#38bdf8" />
+          </marker>
+        </defs>
+        <g id="zoom-layer">
+          <g id="edges-layer"></g>
+          <g id="nodes-layer"></g>
+        </g>
+      </svg>
+      <div class="legend-box">
+        <div style="font-weight:700; margin-bottom:2px; color:#fff;">Functional Domains</div>
+        <div class="legend-item"><span class="dot" style="background:var(--dom-prov)"></span>Provenance & Methods (3)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--dom-cat)"></span>Catalyst & Active Sites (9)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--dom-rxn)"></span>Reaction & Mechanism (5)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--dom-exp)"></span>Testing & Measurement (4)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--dom-spc)"></span>Species & Theory (1)</div>
+      </div>
+    </div>
+
+    <div class="aux-view" id="view-dbml">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:1rem;">DBML Code for dbdiagram.io (mse2_batched_run1)</h3>
+        <button class="btn active" id="copy-dbml-btn">Copy DBML to Clipboard</button>
+      </div>
+      <pre class="code-block" id="dbml-code"></pre>
+    </div>
+
+    <div class="aux-view" id="view-notes">
+      <h3 style="font-size:1.05rem; margin-bottom:10px; color:#fff;">Schema Architecture Notes</h3>
+      <div id="schema-notes-list" style="margin-bottom:24px;"></div>
+      <h3 style="font-size:1.05rem; margin-bottom:10px; color:#fff;">20 Source Papers in Corpus (mse2_batched_run1)</h3>
+      <div id="papers-list"></div>
+    </div>
+  </div>
+
+  <!-- Right Pane: Column & Relationship Inspector -->
+  <div class="inspector">
+    <div class="sidebar-header">
+      <span>Table & Column Inspector</span>
+      <span id="col-count-label"></span>
+    </div>
+    <div class="inspector-content" id="inspector-content"></div>
+  </div>
+</div>
+
+<script>
+const SCHEMA = {"dataset": "mse2", "research_question": "Identify how zeolite catalyst structure affects conversion and selectivity.", "model": "Qwen 3.8-27B", "created_at_utc": "2026-10-22T18:12:43.952009+00:00", "source_papers": ["0.7 wt% Pt_beta-Al2O3 as a highly efficient catalyst for the hydrodeoxygenation of FAMEs to diesel-range alkanes", "1,2,4-Trimethylbenzene disproportionation over large-pore zeolites_ An experimental and theoretical study", "13C MAS NMR mechanistic study of benzene alkylation with propane over Ga-modified H-ZSM-5 catalyst", "13C MAS NMR mechanistic study of the initial stages of propane activation over H-ZSM-5 zeolite", "A 13CO isotopic study on the CO promotion effect in methane dehydroaromatization reaction over a Mo_HMCM-49 catalyst", "A computational and conceptual DFT approach to the kinetics of acid zeolite catalyzed electrophilic aromatic substitution reactions", "A computational investigation of the decomposition of acetic acid in H-SSZ-13 and its role in the initiation of the MTO process", "A computational study of alkane hydrogen-exchange reactions on zeolites", "A computational study of methane catalytic reactions on zeolites", "A computational study of the formation of surface methoxy species in H-SSZ-13 and H-SAPO-34 frameworks", "A convenient synthesis of core-shell ZSM-5@ZnO catalysts for methane co-aromatization with propane", "A DFT Study for Catalytic Deoxygenation of Methyl Butyrate on a Lewis Acid Site of ZSM-5 Zeolite", "A DFT study on Zr-SBA-15 catalyzed ethanol to 1,3-butadiene", "A Mechanistic Study of the Br\u00f8nsted-Acid Catalysis of n-Hexane to Propane + Propene, Featuring Carbonium Ions", "A modified group contribution method for estimating thermodynamic parameters of methanol-to-olefins over a SAPO-34 catalyst", "A New Mechanism for the First Carbon-Carbon Bond Formation in the MTG Process_ A Theoretical Study", "A novel BEA-type zeolite core-shell multiple catalyst for hydrogen-rich gas production from ethanol steam reforming", "A Periodic Density Functional Theory Analysis of Direct Methane Conversion into Ethylene and Aromatic Hydrocarbons Catalyzed by Mo4C2_ZSM-5", "Copper Nanoparticles Catalyst for 3-Methylindole Synthesis.pdf", "Cu2O2+ Active Site Formation in Cu-ZSM-5 Geometric and Electronic Structure Requirements for N2O Activation"], "tables": {"Paper": {"description": "One source paper in the corpus.", "primary_key": {"name": "paper_id", "type": "integer"}, "columns": {"paper_id": {"type": "integer", "description": "Unique identifier for the paper."}, "paper_label": {"type": "text", "description": "Corpus label assigned to the paper."}, "title": {"type": "text", "description": "Full title of the paper."}, "doi": {"type": "text", "description": "Digital object identifier when reported."}, "journal": {"type": "text", "description": "Journal or publication venue name."}, "volume": {"type": "text", "description": "Journal volume when reported."}, "pages": {"type": "text", "description": "Journal page range when reported."}, "authors_text": {"type": "text", "description": "Author list as a text string when reported."}, "publication_year": {"type": "integer", "description": "Publication year."}, "study_type": {"type": "text", "description": "Broad study type, such as experimental, computational, or mixed."}, "research_topic": {"type": "text", "description": "Short description of the reaction system or research focus related to zeolite structure, conversion, or selectivity."}, "notes": {"type": "text", "description": "Additional paper-level notes."}}}, "Evidence": {"description": "One traceable location or statement in a paper that supports a schema record.", "primary_key": {"name": "evidence_id", "type": "integer"}, "columns": {"evidence_id": {"type": "integer", "description": "Unique identifier for the evidence record."}, "paper_id": {"type": "reference", "references": "Paper.paper_id", "description": "Paper containing the evidence."}, "evidence_type": {"type": "text", "description": "Kind of evidence, such as table, figure, text, method, result, equation, or conclusion."}, "source_location": {"type": "text", "description": "Location within the paper, such as section, table, figure, equation, page, or supplementary item."}, "statement_summary": {"type": "text", "description": "Short summary of the reported fact or claim supported by this evidence."}, "notes": {"type": "text", "description": "Additional traceability notes."}}}, "Method": {"description": "One computational, kinetic, estimation, or experimental method used in a paper.", "primary_key": {"name": "method_id", "type": "integer"}, "columns": {"method_id": {"type": "integer", "description": "Unique identifier for the method."}, "paper_id": {"type": "reference", "references": "Paper.paper_id", "description": "Paper using or describing the method."}, "method_label": {"type": "text", "description": "Short name or label for the method."}, "method_class": {"type": "text", "description": "Broad method class, such as periodic DFT, cluster DFT, transition state theory, kinetic simulation, group contribution, or experimental measurement."}, "geometry_method": {"type": "text", "description": "Method used for geometry optimization when applicable."}, "energy_method": {"type": "text", "description": "Method used for final energies or single-point energies when applicable."}, "functional": {"type": "text", "description": "Exchange-correlation functional or functional combination when applicable."}, "basis_set": {"type": "text", "description": "Basis set or basis-set family when applicable."}, "software_name": {"type": "text", "description": "Software package or code used when reported."}, "correction_method": {"type": "text", "description": "Correction, refinement, or dispersion method used, if reported."}, "model_size_description": {"type": "text", "description": "Description of the modeled system size, such as cluster size, periodic cell, or model atom count."}, "frequency_scaling_factor": {"type": "real", "unit": "dimensionless", "description": "Frequency scaling factor used when reported."}, "zero_point_energy_scaling_factor": {"type": "real", "unit": "dimensionless", "description": "Zero-point energy scaling factor used when reported."}, "notes": {"type": "text", "description": "Additional method details not captured by structured columns."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the method description."}}}, "ChemicalSpecies": {"description": "One chemical entity, group, isotopologue, intermediate, coke species, or adsorbed species used across the corpus.", "primary_key": {"name": "species_id", "type": "integer"}, "columns": {"species_id": {"type": "integer", "description": "Unique identifier for the chemical species or species group."}, "canonical_name": {"type": "text", "description": "Preferred corpus-level name for the species or group."}, "synonyms": {"type": "text", "description": "Alternative names or labels used in the papers."}, "formula": {"type": "text", "description": "Chemical formula when reported or unambiguous."}, "species_class": {"type": "text", "description": "Broad class, such as reactant, product, intermediate, aromatic, alkane, alkene, ester, ion, carbocation, coke, or product group."}, "is_group": {"type": "boolean", "description": "True when the record represents a group of compounds rather than one exact molecular species."}, "group_species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Parent group when the species is an isomer or member of a product or intermediate group."}, "carbon_number_min": {"type": "integer", "description": "Lower carbon-number bound for a species group; null for a single defined molecule."}, "carbon_number_max": {"type": "integer", "description": "Upper carbon-number bound for a species group; null for a single defined molecule."}, "charge": {"type": "real", "unit": "elementary charge", "description": "Net charge of the species when applicable."}, "isomer_text": {"type": "text", "description": "Isomer, structural descriptor, or distinguishing charge/isotopic state, such as ortho, para, primary, all-trans, or labeled carbonium ion."}, "phase": {"type": "text", "description": "Phase or binding state, such as gas, liquid, adsorbed, framework-bound, surface-bound, or zeolite-bound."}, "labeled_carbon_count": {"type": "integer", "description": "Number of labeled carbon atoms in an isotopic species when reported."}, "deposition_location": {"type": "text", "description": "For coke or deposited species, the reported or inferred location, such as metal-associated, Bronsted-associated, pore, external surface, or unspecified."}, "notes": {"type": "text", "description": "Additional species-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the species identification in the corpus."}}}, "Catalyst": {"description": "One catalyst sample, catalyst formulation, catalyst composite, or catalyst model discussed or tested in a paper.", "primary_key": {"name": "catalyst_id", "type": "integer"}, "columns": {"catalyst_id": {"type": "integer", "description": "Unique identifier for the catalyst sample or catalyst model."}, "paper_id": {"type": "reference", "references": "Paper.paper_id", "description": "Paper in which the catalyst is reported."}, "catalyst_label": {"type": "text", "description": "Short label or name used in the paper."}, "catalyst_description": {"type": "text", "description": "Free-text description of the catalyst formulation."}, "catalyst_class": {"type": "text", "description": "Catalyst class, such as zeolite, metal-zeolite, aluminophosphate, mesoporous silica, composite, cluster model, or periodic model."}, "framework_text": {"type": "text", "description": "Framework or structural family, such as MFI, BEA, CHA, SBA-15, or all-silica."}, "composition_text": {"type": "text", "description": "Composition, modification, or phase identity description when not captured by component rows."}, "structural_model_text": {"type": "text", "description": "Physical or modeling form, such as powder, pellet, core-shell, physically blended, periodic cell, finite cluster, or NMR-cell sample."}, "is_model": {"type": "boolean", "description": "True when the catalyst entry represents a computational or conceptual model rather than an isolated experimental material."}, "is_core_shell": {"type": "boolean", "description": "True when the catalyst is explicitly described as having a core-shell architecture."}, "active_site_summary": {"type": "text", "description": "Brief summary of the active-site character relevant to the research question."}, "support_text": {"type": "text", "description": "Description of the support material, such as alumina, silica, zeolite framework, or oxide."}, "active_phase_text": {"type": "text", "description": "Principal active phase, such as Pt, Ga, Mo4C2, Cu, Zn, or metal-free Bronsted sites."}, "catalyst_role": {"type": "text", "description": "Role in the paper, such as primary catalyst, comparison catalyst, literature reference catalyst, or small model."}, "notes": {"type": "text", "description": "Additional catalyst-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the catalyst identity or preparation."}}}, "CatalystSample": {"description": "One physical state or preparation stage of a catalyst, such as fresh, used, reduced, oxidized, autoreduced, or activated.", "primary_key": {"name": "sample_id", "type": "integer"}, "columns": {"sample_id": {"type": "integer", "description": "Unique identifier for the catalyst sample state."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst formulation to which the sample belongs."}, "sample_state": {"type": "text", "description": "State label, such as fresh, used, reduced, autoreduced, oxidized, or activated."}, "state_description": {"type": "text", "description": "Short description of the sample state and prior treatments."}, "treatment_temperature_K": {"type": "real", "unit": "K", "description": "Temperature of a relevant reduction, oxidation, calcination, or pretreatment step."}, "treatment_duration_h": {"type": "real", "unit": "h", "description": "Duration of the relevant treatment step."}, "treatment_atmosphere": {"type": "text", "description": "Atmosphere or gas mixture used during treatment."}, "sample_mass_g": {"type": "real", "unit": "g", "description": "Mass of catalyst sample used in a reported experiment or characterization."}, "notes": {"type": "text", "description": "Additional sample-state notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the sample state."}}}, "CatalystComponent": {"description": "One component of a catalyst formulation, such as a metal, support, zeolite framework, metal oxide, modifier, core, or shell.", "primary_key": {"name": "component_id", "type": "integer"}, "columns": {"component_id": {"type": "integer", "description": "Unique identifier for the catalyst component."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst sample containing this component."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state containing this component, when the component is state-specific."}, "component_name": {"type": "text", "description": "Name of the component."}, "component_role": {"type": "text", "description": "Functional role of the component, such as active metal, support, zeolite framework, cation, promoter, or binder."}, "structural_role": {"type": "text", "description": "Structural role, such as core, shell, dispersed phase, matrix, or external surface."}, "composition_formula": {"type": "text", "description": "Chemical formula or phase label when available."}, "amount_real": {"type": "real", "unit": "variable; see amount_unit", "description": "Numeric amount, loading, or proportion of the component when reported."}, "amount_unit": {"type": "text", "description": "Unit used for the component amount, such as wt%, mol fraction, mass fraction, or sites per unit cell."}, "description": {"type": "text", "description": "Additional description of component morphology, distribution, or function."}, "notes": {"type": "text", "description": "Additional component-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the component amount or presence."}}}, "ActivePhase": {"description": "One metal, oxide, carbide, or alloy phase on or within a catalyst.", "primary_key": {"name": "phase_id", "type": "integer"}, "columns": {"phase_id": {"type": "integer", "description": "Unique identifier for the active phase."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst containing the active phase."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state containing the active phase, when phase state is sample-specific."}, "phase_name": {"type": "text", "description": "Name of the phase, such as Ni, Cu, Mo4C2, ZnO, or reduced Cu."}, "phase_type": {"type": "text", "description": "Chemical phase type, such as metal, oxide, carbide, or alloy."}, "composition_formula": {"type": "text", "description": "Chemical formula or compositional description of the phase."}, "nominal_loading_wt_percent": {"type": "real", "unit": "wt%", "description": "Nominal loading of the phase in the catalyst when reported."}, "measured_phase_fraction": {"type": "real", "unit": "fraction", "description": "Measured or inferred fraction of a phase state, such as metallic versus oxide fraction."}, "particle_size_nm": {"type": "real", "unit": "nm", "description": "Particle or crystallite size of the phase when reported."}, "crystal_structure": {"type": "text", "description": "Crystal structure or structural phase, such as fcc, bcc, metallic, or oxide structure."}, "location_text": {"type": "text", "description": "Location of the phase, such as core, shell, external surface, pore, or framework anchoring site."}, "notes": {"type": "text", "description": "Additional information about the phase, including alloying or reduction state."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the active phase."}}}, "CatalystStructure": {"description": "One structural description of the pore or framework architecture relevant to a catalyst or catalyst sample.", "primary_key": {"name": "structure_id", "type": "integer"}, "columns": {"structure_id": {"type": "integer", "description": "Unique identifier for the structural description."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst to which the structure applies."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state to which the structure applies, when state-specific."}, "framework_code": {"type": "text", "description": "Zeolite framework code or topology code, such as MFI, BEA, CHA, or FAU."}, "framework_name": {"type": "text", "description": "Framework name, such as ZSM-5, Beta, SSZ-13, or SBA-15."}, "framework_class": {"type": "text", "description": "Class of porous material, such as zeolite, aluminophosphate, or ordered mesoporous silica."}, "pore_system": {"type": "text", "description": "Description of the pore system, such as 3D 12-ring channels, 1D 10-ring channels, or mixed micro/mesoporous structure."}, "pore_dimensionality": {"type": "text", "description": "Dimensionality of the pore system, such as 1D, 2D, 3D, or mixed."}, "ring_size": {"type": "integer", "unit": "ring atoms", "description": "Ring size relevant to the catalytic site or pore window when numeric."}, "limiting_ring": {"type": "text", "description": "Limiting ring type or ring size that controls access, such as 10-ring or 12-ring."}, "window_or_pore_size_nm": {"type": "real", "unit": "nm", "description": "Reported window, pore diameter, or nominal mesopore size when given numerically."}, "cavity_size_text": {"type": "text", "description": "Reported cavity or supercage dimensions when given qualitatively or with mixed units."}, "channel_type": {"type": "text", "description": "Relevant channel or pore geometry, such as straight channel, sinusoidal channel, or 8-membered ring."}, "unit_cell_atom_count": {"type": "integer", "unit": "atoms per unit cell", "description": "Number of atoms in the modeled or reported unit cell when available."}, "t_site_count_per_unit_cell": {"type": "integer", "unit": "sites per unit cell", "description": "Number of tetrahedral framework sites per unit cell when reported."}, "al_sites_per_unit_cell": {"type": "integer", "unit": "sites per unit cell", "description": "Number of aluminium-substituted framework sites per unit cell when reported."}, "si_al_ratio": {"type": "real", "unit": "dimensionless", "description": "Silicon-to-aluminum ratio or framework composition ratio when reported."}, "has_paired_al_sites": {"type": "boolean", "description": "True when paired or proximal aluminium sites are explicitly considered."}, "is_calculated": {"type": "boolean", "description": "True when the structural description is inferred or calculated rather than directly observed."}, "notes": {"type": "text", "description": "Additional structural notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the structural assignment."}}}, "CatalystProperty": {"description": "One quantitative or qualitative characterization property of a catalyst or catalyst sample.", "primary_key": {"name": "property_id", "type": "integer"}, "columns": {"property_id": {"type": "integer", "description": "Unique identifier for the catalyst property."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst to which the property belongs."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state to which the property belongs, when state-specific."}, "property_type": {"type": "text", "description": "Property category, such as Si/Al ratio, BET surface area, pore volume, acid-site density, ion-exchange degree, metal particle size, or Cu/Al ratio."}, "value_real": {"type": "real", "unit": "variable; see unit", "description": "Numeric property value when reported."}, "value_text": {"type": "text", "description": "Qualitative property value when not expressible as a single number."}, "unit": {"type": "text", "description": "Unit of the numeric property value."}, "method": {"type": "text", "description": "Characterization method or technique used to obtain the property."}, "value_status": {"type": "text", "description": "Status of the value, such as reported, calculated, estimated, derived, referenced, or inferred."}, "notes": {"type": "text", "description": "Additional property-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the property value."}}}, "ActiveSite": {"description": "One catalytic site or site type assigned to a catalyst or catalyst sample.", "primary_key": {"name": "site_id", "type": "integer"}, "columns": {"site_id": {"type": "integer", "description": "Unique identifier for the active site."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst containing the active site."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state in which the site is assigned or modeled, when state-specific."}, "active_phase_id": {"type": "reference", "references": "ActivePhase.phase_id", "description": "Associated active phase when the site is defined by a metal, oxide, or carbide phase."}, "site_name": {"type": "text", "description": "Site label or name, such as Bronsted acid site, Lewis acid site, Cu site, Mo site, or binuclear Cu site."}, "site_type": {"type": "text", "description": "Site category, such as Bronsted acid, Lewis acid, metal site, basic site, or multifunctional site."}, "site_element": {"type": "text", "description": "Heteroatom or element associated with the site, if applicable."}, "oxidation_state": {"type": "text", "description": "Oxidation-state description of the active-site metals, when applicable."}, "charge": {"type": "real", "unit": "elementary charge", "description": "Reported or calculated net charge associated with the site, if available."}, "is_framework_site": {"type": "boolean", "description": "True when the site is a framework site rather than an extra-framework or oxide-phase site."}, "structural_context": {"type": "text", "description": "Structural context, such as tricoordinated framework Al, paired Al, O-Si-O, ZnO shell, or pore-confined site."}, "location_text": {"type": "text", "description": "Location of the site, such as pore, external surface, double Al site, cluster position, or shell."}, "coordination_mode": {"type": "text", "description": "Coordination or binding mode, such as mononuclear, binuclear, bridged, terminal, bidentate, or tridentate."}, "site_role": {"type": "text", "description": "Role of the site in the reaction network, such as activation, adsorption, proton transfer, C-C coupling, or hydrogen transfer."}, "value_status": {"type": "text", "description": "Status of the site assignment, such as reported, calculated, estimated, derived, or inferred."}, "notes": {"type": "text", "description": "Additional description of the site and its relevance to the reaction."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the active-site assignment."}}}, "ActiveSiteProperty": {"description": "One quantitative or qualitative property of an active site, such as site density, deprotonation energy, IR area, charge, or geometric metric.", "primary_key": {"name": "site_property_id", "type": "integer"}, "columns": {"site_property_id": {"type": "integer", "description": "Unique identifier for the active-site property."}, "site_id": {"type": "reference", "references": "ActiveSite.site_id", "description": "Active site to which the property belongs."}, "property_name": {"type": "text", "description": "Property name, such as site density, deprotonation energy, proton affinity, Cu-Cu distance, Cu-O-Cu angle, or IR band area."}, "value_real": {"type": "real", "unit": "variable; see unit", "description": "Numeric value of the active-site property."}, "unit": {"type": "text", "description": "Unit of the property value."}, "method": {"type": "text", "description": "Measurement or calculation method used to obtain the property."}, "value_status": {"type": "text", "description": "Status of the value, such as reported, calculated, estimated, derived, or inferred."}, "notes": {"type": "text", "description": "Additional active-site property notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the property value."}}}, "CatalystPreparation": {"description": "One preparation, pretreatment, or conditioning step applied to a catalyst or catalyst sample.", "primary_key": {"name": "preparation_id", "type": "integer"}, "columns": {"preparation_id": {"type": "integer", "description": "Unique identifier for the preparation step."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst to which the preparation step applies."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Catalyst sample state produced or affected by the preparation step, when applicable."}, "step_order": {"type": "integer", "description": "Sequential order of the preparation step."}, "step_type": {"type": "text", "description": "Type of preparation step, such as synthesis, ion exchange, calcination, drying, steaming, evacuation, reduction, or hydrogen pretreatment."}, "temperature_K": {"type": "real", "unit": "K", "description": "Temperature of the preparation step."}, "duration_h": {"type": "real", "unit": "h", "description": "Duration of the preparation step."}, "pressure_kPa": {"type": "real", "unit": "kPa", "description": "Pressure during the preparation step when reported."}, "atmosphere": {"type": "text", "description": "Atmosphere or gas environment used during the preparation step."}, "reagent": {"type": "text", "description": "Reagent or chemical used in the preparation step."}, "notes": {"type": "text", "description": "Additional preparation notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the preparation condition."}}}, "Reaction": {"description": "One overall reaction, reaction system, or reaction network studied in a paper.", "primary_key": {"name": "reaction_id", "type": "integer"}, "columns": {"reaction_id": {"type": "integer", "description": "Unique identifier for the reaction or reaction system."}, "paper_id": {"type": "reference", "references": "Paper.paper_id", "description": "Paper in which the reaction is studied."}, "reaction_name": {"type": "text", "description": "Short name or label for the reaction, such as hydrodeoxygenation, disproportionation, alkylation, methanol-to-olefins, or methane dehydroaromatization."}, "reaction_class": {"type": "text", "description": "Reaction class, such as hydrodeoxygenation, hydrogen exchange, dehydrogenation, aromatization, cracking, or ketonic decarboxylation."}, "mechanism_name": {"type": "text", "description": "Mechanistic family or pathway label when the overall reaction is tied to a mechanism."}, "overall_stoichiometry_text": {"type": "text", "description": "Overall stoichiometry or pathway description as text."}, "feed_description": {"type": "text", "description": "Feed or initial species description for the reaction context."}, "product_description": {"type": "text", "description": "Description of the product or product group of interest for the research question."}, "claim_status": {"type": "text", "description": "Status of the reaction claim, such as reported, calculated, proposed, inferred, or literature."}, "notes": {"type": "text", "description": "Additional reaction-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the reaction definition."}}}, "ReactionPathway": {"description": "One proposed, calculated, or experimentally inferred reaction pathway within a reaction system.", "primary_key": {"name": "pathway_id", "type": "integer"}, "columns": {"pathway_id": {"type": "integer", "description": "Unique identifier for the reaction pathway."}, "reaction_id": {"type": "reference", "references": "Reaction.reaction_id", "description": "Overall reaction to which the pathway belongs."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst or catalyst model on which the pathway is considered, when specified."}, "pathway_name": {"type": "text", "description": "Name or label used for the pathway in the paper."}, "pathway_type": {"type": "text", "description": "Type of pathway, such as proposed mechanism, computational pathway, inferred experimental network, or background pathway."}, "mechanistic_class": {"type": "text", "description": "Mechanistic class, such as direct, indirect, associative, dissociative, Bronsted acid, Lewis acid, metal-acid tandem, or bifunctional."}, "site_configuration": {"type": "text", "description": "Site configuration relevant to the pathway, such as isolated Al, paired Al, Lewis site, metal site, or Zn site."}, "description": {"type": "text", "description": "Short description of the pathway and its proposed role."}, "notes": {"type": "text", "description": "Additional pathway-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the pathway definition."}}}, "ReactionStep": {"description": "One elementary or lumped mechanistic step within a reaction pathway.", "primary_key": {"name": "step_id", "type": "integer"}, "columns": {"step_id": {"type": "integer", "description": "Unique identifier for the reaction step."}, "pathway_id": {"type": "reference", "references": "ReactionPathway.pathway_id", "description": "Pathway containing this step."}, "step_order": {"type": "integer", "description": "Sequential order of the step within the pathway."}, "step_name": {"type": "text", "description": "Short name or label for the step."}, "step_type": {"type": "text", "description": "Type of elementary event, such as adsorption, desorption, protonation, deprotonation, C-H activation, C-C coupling, isomerization, hydrogen transfer, decarboxylation, or hydrogen exchange."}, "mechanism_description": {"type": "text", "description": "Description of the mechanistic event and participating site or species."}, "is_rate_determining": {"type": "boolean", "description": "True when the paper identifies this step as rate-determining or rate-controlling in at least one context."}, "transition_state_label": {"type": "text", "description": "Label used in the paper for the transition state, if provided."}, "reference_state_text": {"type": "text", "description": "Reference state used for free-energy or barrier values, such as gaseous reactant plus clean zeolite."}, "viability_assessment": {"type": "text", "description": "Paper's qualitative assessment of whether the step or pathway is viable, unlikely, dominant, or background."}, "notes": {"type": "text", "description": "Additional step-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the step definition."}}}, "ReactionParticipant": {"description": "One species participating in an overall reaction with a stoichiometric or mechanistic role.", "primary_key": {"name": "participant_id", "type": "integer"}, "columns": {"participant_id": {"type": "integer", "description": "Unique identifier for the reaction participant record."}, "reaction_id": {"type": "reference", "references": "Reaction.reaction_id", "description": "Reaction to which the participant belongs."}, "species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Chemical species participating in the reaction."}, "role": {"type": "text", "description": "Role in the reaction, such as reactant, product, intermediate, acid site, base, or co-reactant."}, "stoichiometric_coefficient": {"type": "real", "unit": "dimensionless", "description": "Stoichiometric coefficient or amount, if reported."}, "state_text": {"type": "text", "description": "State of the species in the reaction, such as gas, adsorbed, zeolite-bound, or surface-bound."}, "description": {"type": "text", "description": "Short explanation of the participant's role."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the participation or stoichiometry."}}}, "StepParticipant": {"description": "One species participating in a reaction step with a stoichiometric or mechanistic role.", "primary_key": {"name": "participant_id", "type": "integer"}, "columns": {"participant_id": {"type": "integer", "description": "Unique identifier for the step participant record."}, "step_id": {"type": "reference", "references": "ReactionStep.step_id", "description": "Reaction step in which the species participates."}, "species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Participating species."}, "role": {"type": "text", "description": "Role of the species in the step, such as reactant, product, intermediate, acid site, conjugate base, or leaving group."}, "stoichiometric_coefficient": {"type": "real", "unit": "dimensionless", "description": "Stoichiometric coefficient in the step description."}, "state_text": {"type": "text", "description": "State of the species in this step, such as gas, adsorbed, zeolite-bound, or surface-bound."}, "is_key_species": {"type": "boolean", "description": "True when the species is a key reactant, intermediate, or product for the step."}, "notes": {"type": "text", "description": "Additional notes on the species role or binding state."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting the participation or stoichiometry."}}}, "Experiment": {"description": "One experimental operating setup, spectroscopic campaign, kinetic simulation, or computational calculation case.", "primary_key": {"name": "experiment_id", "type": "integer"}, "columns": {"experiment_id": {"type": "integer", "description": "Unique identifier for the experiment or calculation case."}, "paper_id": {"type": "reference", "references": "Paper.paper_id", "description": "Paper reporting the experiment or calculation."}, "catalyst_id": {"type": "reference", "references": "Catalyst.catalyst_id", "description": "Catalyst or catalyst model used in the experiment or calculation."}, "sample_id": {"type": "reference", "references": "CatalystSample.sample_id", "description": "Specific catalyst sample state used, when the catalyst is represented by multiple states."}, "reaction_id": {"type": "reference", "references": "Reaction.reaction_id", "description": "Overall reaction or reaction system studied in the experiment or calculation."}, "method_id": {"type": "reference", "references": "Method.method_id", "description": "Primary computational, kinetic, or analytical method used for the experiment."}, "experiment_name": {"type": "text", "description": "Label or name assigned to the experiment or calculation case."}, "experiment_type": {"type": "text", "description": "Experimental or computational purpose, such as activity test, stability test, time-on-stream study, temperature variation, batch NMR, DFT energy path, TST rate calculation, or kinetic simulation."}, "reactor_type": {"type": "text", "description": "Reactor or measurement cell type, such as fixed-bed reactor, continuous-flow microreactor, sealed NMR cell, or computational model."}, "operation_mode": {"type": "text", "description": "Operating mode, such as continuous flow, batch, sealed-cell, flushing, periodic calculation, or cluster calculation."}, "temperature_K": {"type": "real", "unit": "K", "description": "Nominal reaction temperature or calculation temperature."}, "pressure_kPa": {"type": "real", "unit": "kPa", "description": "Nominal total pressure when applicable."}, "space_velocity_h_inv": {"type": "real", "unit": "h^-1", "description": "Weight, gas, or liquid hourly space velocity when reported on a per-hour basis."}, "catalyst_mass_g": {"type": "real", "unit": "g", "description": "Mass of catalyst charged to the reactor or cell."}, "flow_rate_mL_min": {"type": "real", "unit": "mL/min", "description": "Total or relevant gas flow rate when reported."}, "nominal_time_h": {"type": "real", "unit": "h", "description": "Fixed reaction duration or nominal time window when the experiment is not represented as a time series."}, "feed_description": {"type": "text", "description": "Short description of the feed or reactant mixture."}, "pretreatment_text": {"type": "text", "description": "Reduction, activation, or pre-reaction treatment description immediately relevant to the run."}, "model_system_text": {"type": "text", "description": "Description of the computational or kinetic model system, such as cluster size, framework, active-site model, or kinetic network."}, "notes": {"type": "text", "description": "Additional experiment-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the experimental or computational setup."}}}, "ExperimentCondition": {"description": "One additional experimental or computational condition not represented by a dedicated Experiment column.", "primary_key": {"name": "condition_id", "type": "integer"}, "columns": {"condition_id": {"type": "integer", "description": "Unique identifier for the condition."}, "experiment_id": {"type": "reference", "references": "Experiment.experiment_id", "description": "Experiment to which the condition applies."}, "condition_type": {"type": "text", "description": "Condition category, such as partial pressure, carrier flow, reactant loading, flushing time, gas ratio, cluster size, site concentration, or maximum carbon number."}, "condition_order": {"type": "integer", "description": "Sequential order of the condition within the experiment when time-resolved or discrete periods are used."}, "start_time_h": {"type": "real", "unit": "h", "description": "Start time of the condition period relative to the experiment."}, "end_time_h": {"type": "real", "unit": "h", "description": "End time of the condition period relative to the experiment."}, "value_real": {"type": "real", "unit": "variable; see unit", "description": "Numeric condition value when reported."}, "value_text": {"type": "text", "description": "Qualitative condition value when not expressible as a single number."}, "unit": {"type": "text", "description": "Unit of the numeric condition value."}, "description": {"type": "text", "description": "Explanation of the condition and its role in the experiment."}, "notes": {"type": "text", "description": "Additional condition-level notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the condition."}}}, "FeedComponent": {"description": "One reactant, co-reactant, carrier, tracer, or introduced species in an experimental feed, sealed-cell loading, or computational reactant set.", "primary_key": {"name": "feed_component_id", "type": "integer"}, "columns": {"feed_component_id": {"type": "integer", "description": "Unique identifier for the feed component."}, "experiment_id": {"type": "reference", "references": "Experiment.experiment_id", "description": "Experiment using this feed component."}, "species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Chemical species present in the feed or loaded into the cell."}, "component_role": {"type": "text", "description": "Role in the experiment, such as reactant, co-reactant, carrier gas, probe, tracer, internal standard, or introduced product."}, "amount_real": {"type": "real", "unit": "variable; see amount_unit", "description": "Numeric feed amount, partial pressure, flow, concentration, or loading when reported."}, "amount_unit": {"type": "text", "description": "Unit or basis for the feed amount, such as mol%, mL/min, kPa, molecule per unit cell, or stoichiometric count."}, "isotope_label": {"type": "text", "description": "Isotopic label on the component, such as 13C or 13CO, when applicable."}, "isotope_enrichment_percent": {"type": "real", "unit": "%", "description": "Isotopic enrichment when reported."}, "description": {"type": "text", "description": "Additional description of the feed component or loading basis."}, "notes": {"type": "text", "description": "Additional feed-component notes."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence for the feed component."}}}, "Measurement": {"description": "One reported, observed, derived, or calculated quantitative result, including conversion, selectivity, yield, barrier, rate, concentration, spectral feature, or energy.", "primary_key": {"name": "measurement_id", "type": "integer"}, "columns": {"measurement_id": {"type": "integer", "description": "Unique identifier for the measurement."}, "experiment_id": {"type": "reference", "references": "Experiment.experiment_id", "description": "Experiment or calculation case from which the measurement was obtained or to which it applies."}, "reaction_id": {"type": "reference", "references": "Reaction.reaction_id", "description": "Overall reaction to which the measurement belongs, if applicable."}, "pathway_id": {"type": "reference", "references": "ReactionPathway.pathway_id", "description": "Reaction pathway to which the measurement belongs, if applicable."}, "step_id": {"type": "reference", "references": "ReactionStep.step_id", "description": "Specific mechanistic step to which the measurement belongs, if applicable."}, "species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Primary species associated with the measurement, such as a reactant, product, intermediate, adsorbate, or coke species."}, "reactant_species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Reactant species for which conversion is reported."}, "product_species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Product species for which selectivity, yield, or product fraction is reported."}, "reference_species_id": {"type": "reference", "references": "ChemicalSpecies.species_id", "description": "Species used as reference or denominator for conversions, selectivities, yields, or carbon-basis accounting."}, "active_site_id": {"type": "reference", "references": "ActiveSite.site_id", "description": "Catalytic site to which the measurement applies, when site-specific."}, "method_id": {"type": "reference", "references": "Method.method_id", "description": "Method used to obtain or compute the measurement, if different from the experiment method."}, "method": {"type": "text", "description": "Analytical or measurement method, such as GC, GC-MS, NMR, TGA, TPD, IR, XRD, or calculation."}, "metric_type": {"type": "text", "description": "Measured or calculated metric, such as conversion, selectivity, yield, product fraction, rate, rate_constant, activation_barrier, free_energy, adsorption_energy, chemical_shift, mass_to_charge, TPD_peak, isotopic_fraction, or coke_fraction."}, "target_property_text": {"type": "text", "description": "Specific property or quantity being measured, such as a named transition state, bond, spectral band, selectivity basis, or site population."}, "basis_text": {"type": "text", "description": "Basis for ratios or selectivities, such as carbon basis, molecule basis, feed basis, pathway basis, or reported product distribution basis."}, "value_real": {"type": "real", "unit": "variable; see unit", "description": "Numeric measured, observed, derived, or calculated value when reported."}, "unit": {"type": "text", "description": "Unit of the numeric measurement value."}, "uncertainty_real": {"type": "real", "unit": "same as value_real", "description": "Reported uncertainty, error bar, or range width for the value."}, "uncertainty_type": {"type": "text", "description": "Type of uncertainty, such as experimental error, method spread, estimated range, or none reported."}, "time_on_stream_h": {"type": "real", "unit": "h", "description": "Reaction, flushing, or simulation time at which the measurement applies, when time-resolved."}, "temperature_K": {"type": "real", "unit": "K", "description": "Measurement-specific temperature when it differs from or refines the experiment nominal value."}, "pressure_kPa": {"type": "real", "unit": "kPa", "description": "Measurement-specific pressure when it differs from or refines the experiment nominal value."}, "observed": {"type": "boolean", "description": "True when the species or signal was reported as present or detected; useful for qualitative observations."}, "value_status": {"type": "text", "description": "Status of the value, such as reported, observed, calculated, simulated, derived, extrapolated, estimated, fitted, referenced, or inferred."}, "notes": {"type": "text", "description": "Additional measurement-level notes, including reference state or comparison context."}, "evidence_id": {"type": "reference", "references": "Evidence.evidence_id", "description": "Primary evidence supporting this measurement."}}}}, "relationships": [{"from": "Evidence.paper_id", "to": "Paper.paper_id", "cardinality": "many-to-one"}, {"from": "Method.paper_id", "to": "Paper.paper_id", "cardinality": "many-to-one"}, {"from": "Method.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ChemicalSpecies.group_species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "ChemicalSpecies.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "Catalyst.paper_id", "to": "Paper.paper_id", "cardinality": "many-to-one"}, {"from": "Catalyst.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "CatalystSample.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "CatalystSample.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "CatalystComponent.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "CatalystComponent.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "CatalystComponent.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ActivePhase.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "ActivePhase.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "ActivePhase.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "CatalystStructure.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "CatalystStructure.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "CatalystStructure.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "CatalystProperty.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "CatalystProperty.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "CatalystProperty.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ActiveSite.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "ActiveSite.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "ActiveSite.active_phase_id", "to": "ActivePhase.phase_id", "cardinality": "many-to-one"}, {"from": "ActiveSite.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ActiveSiteProperty.site_id", "to": "ActiveSite.site_id", "cardinality": "many-to-one"}, {"from": "ActiveSiteProperty.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "CatalystPreparation.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "CatalystPreparation.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "CatalystPreparation.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "Reaction.paper_id", "to": "Paper.paper_id", "cardinality": "many-to-one"}, {"from": "Reaction.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ReactionPathway.reaction_id", "to": "Reaction.reaction_id", "cardinality": "many-to-one"}, {"from": "ReactionPathway.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "ReactionPathway.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ReactionStep.pathway_id", "to": "ReactionPathway.pathway_id", "cardinality": "many-to-one"}, {"from": "ReactionStep.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ReactionParticipant.reaction_id", "to": "Reaction.reaction_id", "cardinality": "many-to-one"}, {"from": "ReactionParticipant.species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "ReactionParticipant.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "StepParticipant.step_id", "to": "ReactionStep.step_id", "cardinality": "many-to-one"}, {"from": "StepParticipant.species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "StepParticipant.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "Experiment.paper_id", "to": "Paper.paper_id", "cardinality": "many-to-one"}, {"from": "Experiment.catalyst_id", "to": "Catalyst.catalyst_id", "cardinality": "many-to-one"}, {"from": "Experiment.sample_id", "to": "CatalystSample.sample_id", "cardinality": "many-to-one"}, {"from": "Experiment.reaction_id", "to": "Reaction.reaction_id", "cardinality": "many-to-one"}, {"from": "Experiment.method_id", "to": "Method.method_id", "cardinality": "many-to-one"}, {"from": "Experiment.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "ExperimentCondition.experiment_id", "to": "Experiment.experiment_id", "cardinality": "many-to-one"}, {"from": "ExperimentCondition.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "FeedComponent.experiment_id", "to": "Experiment.experiment_id", "cardinality": "many-to-one"}, {"from": "FeedComponent.species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "FeedComponent.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}, {"from": "Measurement.experiment_id", "to": "Experiment.experiment_id", "cardinality": "many-to-one"}, {"from": "Measurement.reaction_id", "to": "Reaction.reaction_id", "cardinality": "many-to-one"}, {"from": "Measurement.pathway_id", "to": "ReactionPathway.pathway_id", "cardinality": "many-to-one"}, {"from": "Measurement.step_id", "to": "ReactionStep.step_id", "cardinality": "many-to-one"}, {"from": "Measurement.species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "Measurement.reactant_species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "Measurement.product_species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "Measurement.reference_species_id", "to": "ChemicalSpecies.species_id", "cardinality": "many-to-one"}, {"from": "Measurement.active_site_id", "to": "ActiveSite.site_id", "cardinality": "many-to-one"}, {"from": "Measurement.method_id", "to": "Method.method_id", "cardinality": "many-to-one"}, {"from": "Measurement.evidence_id", "to": "Evidence.evidence_id", "cardinality": "many-to-one"}], "schema_notes": ["The merged schema is corpus-level and intentionally covers both experimental zeolite catalysis studies and computational or mechanistic studies because the candidate batches include both types.", "Paper and Evidence provide provenance. Major catalyst, structure, site, reaction, method, experiment, feed, and measurement records carry an evidence_id to their primary supporting paper location.", "Catalyst structure is separated into Catalyst, CatalystSample, CatalystComponent, ActivePhase, CatalystStructure, CatalystProperty, ActiveSite, and ActiveSiteProperty so that framework topology, pore access, Si/Al ratio, paired Al sites, core-shell architecture, metal phases, and site type can be compared with performance.", "CatalystSample is optional and is used to distinguish fresh, used, reduced, oxidized, or otherwise conditioned states of the same catalyst formulation.", "Experiment is a unified table for experimental runs, spectroscopic campaigns, kinetic simulations, and DFT calculation cases. experiment_type, reactor_type, operation_mode, and model_system_text distinguish the study mode without creating separate incompatible tables.", "Measurement is the common table for conversion, selectivity, yield, rates, barriers, adsorption energies, isotopic fractions, coke fractions, spectral features, and other quantitative results. metric_type and value_status preserve the scientific meaning and provenance of each value.", "Reaction, ReactionPathway, ReactionStep, ReactionParticipant, and StepParticipant preserve mechanistic distinctions needed to connect catalyst structure or active site to selectivity-relevant pathways without forcing all details into text fields.", "FeedComponent supports heterogeneous feed bases, including flow, mole fraction, partial pressure, loading per unit cell, and isotopic labeling. ExperimentCondition captures additional experimental or computational conditions that do not fit fixed columns.", "Units are canonical where the candidate schemas already agreed, such as K, kPa, h, g, nm, and h^-1. For generic values, a separate unit column is used to avoid forcing incompatible units into one numeric column.", "Paper-specific computational details that do not generalize to the research question, such as group-contribution functional-group tables and model-evaluation accuracy tables, were not retained as separate tables; such information can be represented through Method, ExperimentCondition, or Measurement when needed."], "dbml": "Project mse2_batched_run1_schema {\n  database_type: 'PostgreSQL'\n  Note: 'Identify how zeolite catalyst structure affects conversion and selectivity.'\n}\n\nTable Paper [headercolor: #3b82f6] {\n  paper_id integer [pk, note: 'Unique identifier for the paper.']\n  paper_label text [note: 'Corpus label assigned to the paper.']\n  title text [note: 'Full title of the paper.']\n  doi text [note: 'Digital object identifier when reported.']\n  journal text [note: 'Journal or publication venue name.']\n  volume text [note: 'Journal volume when reported.']\n  pages text [note: 'Journal page range when reported.']\n  authors_text text [note: 'Author list as a text string when reported.']\n  publication_year integer [note: 'Publication year.']\n  study_type text [note: 'Broad study type, such as experimental, computational, or mixed.']\n  research_topic text [note: 'Short description of the reaction system or research focus related to zeolite structure, conversion, or selectivity.']\n  notes text [note: 'Additional paper-level notes.']\n\n  Note: 'One source paper in the corpus.'\n}\n\nTable Evidence [headercolor: #3b82f6] {\n  evidence_id integer [pk, note: 'Unique identifier for the evidence record.']\n  paper_id integer [ref: > Paper.paper_id, note: 'Paper containing the evidence.']\n  evidence_type text [note: 'Kind of evidence, such as table, figure, text, method, result, equation, or conclusion.']\n  source_location text [note: 'Location within the paper, such as section, table, figure, equation, page, or supplementary item.']\n  statement_summary text [note: 'Short summary of the reported fact or claim supported by this evidence.']\n  notes text [note: 'Additional traceability notes.']\n\n  Note: 'One traceable location or statement in a paper that supports a schema record.'\n}\n\nTable Method [headercolor: #3b82f6] {\n  method_id integer [pk, note: 'Unique identifier for the method.']\n  paper_id integer [ref: > Paper.paper_id, note: 'Paper using or describing the method.']\n  method_label text [note: 'Short name or label for the method.']\n  method_class text [note: 'Broad method class, such as periodic DFT, cluster DFT, transition state theory, kinetic simulation, group contribution, or experimental measurement.']\n  geometry_method text [note: 'Method used for geometry optimization when applicable.']\n  energy_method text [note: 'Method used for final energies or single-point energies when applicable.']\n  functional text [note: 'Exchange-correlation functional or functional combination when applicable.']\n  basis_set text [note: 'Basis set or basis-set family when applicable.']\n  software_name text [note: 'Software package or code used when reported.']\n  correction_method text [note: 'Correction, refinement, or dispersion method used, if reported.']\n  model_size_description text [note: 'Description of the modeled system size, such as cluster size, periodic cell, or model atom count.']\n  frequency_scaling_factor real [note: 'Frequency scaling factor used when reported. (Unit: dimensionless)']\n  zero_point_energy_scaling_factor real [note: 'Zero-point energy scaling factor used when reported. (Unit: dimensionless)']\n  notes text [note: 'Additional method details not captured by structured columns.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the method description.']\n\n  Note: 'One computational, kinetic, estimation, or experimental method used in a paper.'\n}\n\nTable ChemicalSpecies [headercolor: #8b5cf6] {\n  species_id integer [pk, note: 'Unique identifier for the chemical species or species group.']\n  canonical_name text [note: 'Preferred corpus-level name for the species or group.']\n  synonyms text [note: 'Alternative names or labels used in the papers.']\n  formula text [note: 'Chemical formula when reported or unambiguous.']\n  species_class text [note: 'Broad class, such as reactant, product, intermediate, aromatic, alkane, alkene, ester, ion, carbocation, coke, or product group.']\n  is_group boolean [note: 'True when the record represents a group of compounds rather than one exact molecular species.']\n  group_species_id integer [ref: > ChemicalSpecies.species_id, note: 'Parent group when the species is an isomer or member of a product or intermediate group.']\n  carbon_number_min integer [note: 'Lower carbon-number bound for a species group; null for a single defined molecule.']\n  carbon_number_max integer [note: 'Upper carbon-number bound for a species group; null for a single defined molecule.']\n  charge real [note: 'Net charge of the species when applicable. (Unit: elementary charge)']\n  isomer_text text [note: 'Isomer, structural descriptor, or distinguishing charge/isotopic state, such as ortho, para, primary, all-trans, or labeled carbonium ion.']\n  phase text [note: 'Phase or binding state, such as gas, liquid, adsorbed, framework-bound, surface-bound, or zeolite-bound.']\n  labeled_carbon_count integer [note: 'Number of labeled carbon atoms in an isotopic species when reported.']\n  deposition_location text [note: 'For coke or deposited species, the reported or inferred location, such as metal-associated, Bronsted-associated, pore, external surface, or unspecified.']\n  notes text [note: 'Additional species-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the species identification in the corpus.']\n\n  Note: 'One chemical entity, group, isotopologue, intermediate, coke species, or adsorbed species used across the corpus.'\n}\n\nTable Catalyst [headercolor: #10b981] {\n  catalyst_id integer [pk, note: 'Unique identifier for the catalyst sample or catalyst model.']\n  paper_id integer [ref: > Paper.paper_id, note: 'Paper in which the catalyst is reported.']\n  catalyst_label text [note: 'Short label or name used in the paper.']\n  catalyst_description text [note: 'Free-text description of the catalyst formulation.']\n  catalyst_class text [note: 'Catalyst class, such as zeolite, metal-zeolite, aluminophosphate, mesoporous silica, composite, cluster model, or periodic model.']\n  framework_text text [note: 'Framework or structural family, such as MFI, BEA, CHA, SBA-15, or all-silica.']\n  composition_text text [note: 'Composition, modification, or phase identity description when not captured by component rows.']\n  structural_model_text text [note: 'Physical or modeling form, such as powder, pellet, core-shell, physically blended, periodic cell, finite cluster, or NMR-cell sample.']\n  is_model boolean [note: 'True when the catalyst entry represents a computational or conceptual model rather than an isolated experimental material.']\n  is_core_shell boolean [note: 'True when the catalyst is explicitly described as having a core-shell architecture.']\n  active_site_summary text [note: 'Brief summary of the active-site character relevant to the research question.']\n  support_text text [note: 'Description of the support material, such as alumina, silica, zeolite framework, or oxide.']\n  active_phase_text text [note: 'Principal active phase, such as Pt, Ga, Mo4C2, Cu, Zn, or metal-free Bronsted sites.']\n  catalyst_role text [note: 'Role in the paper, such as primary catalyst, comparison catalyst, literature reference catalyst, or small model.']\n  notes text [note: 'Additional catalyst-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the catalyst identity or preparation.']\n\n  Note: 'One catalyst sample, catalyst formulation, catalyst composite, or catalyst model discussed or tested in a paper.'\n}\n\nTable CatalystSample [headercolor: #10b981] {\n  sample_id integer [pk, note: 'Unique identifier for the catalyst sample state.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst formulation to which the sample belongs.']\n  sample_state text [note: 'State label, such as fresh, used, reduced, autoreduced, oxidized, or activated.']\n  state_description text [note: 'Short description of the sample state and prior treatments.']\n  treatment_temperature_K real [note: 'Temperature of a relevant reduction, oxidation, calcination, or pretreatment step. (Unit: K)']\n  treatment_duration_h real [note: 'Duration of the relevant treatment step. (Unit: h)']\n  treatment_atmosphere text [note: 'Atmosphere or gas mixture used during treatment.']\n  sample_mass_g real [note: 'Mass of catalyst sample used in a reported experiment or characterization. (Unit: g)']\n  notes text [note: 'Additional sample-state notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the sample state.']\n\n  Note: 'One physical state or preparation stage of a catalyst, such as fresh, used, reduced, oxidized, autoreduced, or activated.'\n}\n\nTable CatalystComponent [headercolor: #10b981] {\n  component_id integer [pk, note: 'Unique identifier for the catalyst component.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst sample containing this component.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state containing this component, when the component is state-specific.']\n  component_name text [note: 'Name of the component.']\n  component_role text [note: 'Functional role of the component, such as active metal, support, zeolite framework, cation, promoter, or binder.']\n  structural_role text [note: 'Structural role, such as core, shell, dispersed phase, matrix, or external surface.']\n  composition_formula text [note: 'Chemical formula or phase label when available.']\n  amount_real real [note: 'Numeric amount, loading, or proportion of the component when reported. (Unit: variable; see amount_unit)']\n  amount_unit text [note: 'Unit used for the component amount, such as wt%, mol fraction, mass fraction, or sites per unit cell.']\n  description text [note: 'Additional description of component morphology, distribution, or function.']\n  notes text [note: 'Additional component-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the component amount or presence.']\n\n  Note: 'One component of a catalyst formulation, such as a metal, support, zeolite framework, metal oxide, modifier, core, or shell.'\n}\n\nTable ActivePhase [headercolor: #10b981] {\n  phase_id integer [pk, note: 'Unique identifier for the active phase.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst containing the active phase.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state containing the active phase, when phase state is sample-specific.']\n  phase_name text [note: 'Name of the phase, such as Ni, Cu, Mo4C2, ZnO, or reduced Cu.']\n  phase_type text [note: 'Chemical phase type, such as metal, oxide, carbide, or alloy.']\n  composition_formula text [note: 'Chemical formula or compositional description of the phase.']\n  nominal_loading_wt_percent real [note: 'Nominal loading of the phase in the catalyst when reported. (Unit: wt%)']\n  measured_phase_fraction real [note: 'Measured or inferred fraction of a phase state, such as metallic versus oxide fraction. (Unit: fraction)']\n  particle_size_nm real [note: 'Particle or crystallite size of the phase when reported. (Unit: nm)']\n  crystal_structure text [note: 'Crystal structure or structural phase, such as fcc, bcc, metallic, or oxide structure.']\n  location_text text [note: 'Location of the phase, such as core, shell, external surface, pore, or framework anchoring site.']\n  notes text [note: 'Additional information about the phase, including alloying or reduction state.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the active phase.']\n\n  Note: 'One metal, oxide, carbide, or alloy phase on or within a catalyst.'\n}\n\nTable CatalystStructure [headercolor: #10b981] {\n  structure_id integer [pk, note: 'Unique identifier for the structural description.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst to which the structure applies.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state to which the structure applies, when state-specific.']\n  framework_code text [note: 'Zeolite framework code or topology code, such as MFI, BEA, CHA, or FAU.']\n  framework_name text [note: 'Framework name, such as ZSM-5, Beta, SSZ-13, or SBA-15.']\n  framework_class text [note: 'Class of porous material, such as zeolite, aluminophosphate, or ordered mesoporous silica.']\n  pore_system text [note: 'Description of the pore system, such as 3D 12-ring channels, 1D 10-ring channels, or mixed micro/mesoporous structure.']\n  pore_dimensionality text [note: 'Dimensionality of the pore system, such as 1D, 2D, 3D, or mixed.']\n  ring_size integer [note: 'Ring size relevant to the catalytic site or pore window when numeric. (Unit: ring atoms)']\n  limiting_ring text [note: 'Limiting ring type or ring size that controls access, such as 10-ring or 12-ring.']\n  window_or_pore_size_nm real [note: 'Reported window, pore diameter, or nominal mesopore size when given numerically. (Unit: nm)']\n  cavity_size_text text [note: 'Reported cavity or supercage dimensions when given qualitatively or with mixed units.']\n  channel_type text [note: 'Relevant channel or pore geometry, such as straight channel, sinusoidal channel, or 8-membered ring.']\n  unit_cell_atom_count integer [note: 'Number of atoms in the modeled or reported unit cell when available. (Unit: atoms per unit cell)']\n  t_site_count_per_unit_cell integer [note: 'Number of tetrahedral framework sites per unit cell when reported. (Unit: sites per unit cell)']\n  al_sites_per_unit_cell integer [note: 'Number of aluminium-substituted framework sites per unit cell when reported. (Unit: sites per unit cell)']\n  si_al_ratio real [note: 'Silicon-to-aluminum ratio or framework composition ratio when reported. (Unit: dimensionless)']\n  has_paired_al_sites boolean [note: 'True when paired or proximal aluminium sites are explicitly considered.']\n  is_calculated boolean [note: 'True when the structural description is inferred or calculated rather than directly observed.']\n  notes text [note: 'Additional structural notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the structural assignment.']\n\n  Note: 'One structural description of the pore or framework architecture relevant to a catalyst or catalyst sample.'\n}\n\nTable CatalystProperty [headercolor: #10b981] {\n  property_id integer [pk, note: 'Unique identifier for the catalyst property.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst to which the property belongs.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state to which the property belongs, when state-specific.']\n  property_type text [note: 'Property category, such as Si/Al ratio, BET surface area, pore volume, acid-site density, ion-exchange degree, metal particle size, or Cu/Al ratio.']\n  value_real real [note: 'Numeric property value when reported. (Unit: variable; see unit)']\n  value_text text [note: 'Qualitative property value when not expressible as a single number.']\n  unit text [note: 'Unit of the numeric property value.']\n  method text [note: 'Characterization method or technique used to obtain the property.']\n  value_status text [note: 'Status of the value, such as reported, calculated, estimated, derived, referenced, or inferred.']\n  notes text [note: 'Additional property-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the property value.']\n\n  Note: 'One quantitative or qualitative characterization property of a catalyst or catalyst sample.'\n}\n\nTable ActiveSite [headercolor: #10b981] {\n  site_id integer [pk, note: 'Unique identifier for the active site.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst containing the active site.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state in which the site is assigned or modeled, when state-specific.']\n  active_phase_id integer [ref: > ActivePhase.phase_id, note: 'Associated active phase when the site is defined by a metal, oxide, or carbide phase.']\n  site_name text [note: 'Site label or name, such as Bronsted acid site, Lewis acid site, Cu site, Mo site, or binuclear Cu site.']\n  site_type text [note: 'Site category, such as Bronsted acid, Lewis acid, metal site, basic site, or multifunctional site.']\n  site_element text [note: 'Heteroatom or element associated with the site, if applicable.']\n  oxidation_state text [note: 'Oxidation-state description of the active-site metals, when applicable.']\n  charge real [note: 'Reported or calculated net charge associated with the site, if available. (Unit: elementary charge)']\n  is_framework_site boolean [note: 'True when the site is a framework site rather than an extra-framework or oxide-phase site.']\n  structural_context text [note: 'Structural context, such as tricoordinated framework Al, paired Al, O-Si-O, ZnO shell, or pore-confined site.']\n  location_text text [note: 'Location of the site, such as pore, external surface, double Al site, cluster position, or shell.']\n  coordination_mode text [note: 'Coordination or binding mode, such as mononuclear, binuclear, bridged, terminal, bidentate, or tridentate.']\n  site_role text [note: 'Role of the site in the reaction network, such as activation, adsorption, proton transfer, C-C coupling, or hydrogen transfer.']\n  value_status text [note: 'Status of the site assignment, such as reported, calculated, estimated, derived, or inferred.']\n  notes text [note: 'Additional description of the site and its relevance to the reaction.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the active-site assignment.']\n\n  Note: 'One catalytic site or site type assigned to a catalyst or catalyst sample.'\n}\n\nTable ActiveSiteProperty [headercolor: #10b981] {\n  site_property_id integer [pk, note: 'Unique identifier for the active-site property.']\n  site_id integer [ref: > ActiveSite.site_id, note: 'Active site to which the property belongs.']\n  property_name text [note: 'Property name, such as site density, deprotonation energy, proton affinity, Cu-Cu distance, Cu-O-Cu angle, or IR band area.']\n  value_real real [note: 'Numeric value of the active-site property. (Unit: variable; see unit)']\n  unit text [note: 'Unit of the property value.']\n  method text [note: 'Measurement or calculation method used to obtain the property.']\n  value_status text [note: 'Status of the value, such as reported, calculated, estimated, derived, or inferred.']\n  notes text [note: 'Additional active-site property notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the property value.']\n\n  Note: 'One quantitative or qualitative property of an active site, such as site density, deprotonation energy, IR area, charge, or geometric metric.'\n}\n\nTable CatalystPreparation [headercolor: #10b981] {\n  preparation_id integer [pk, note: 'Unique identifier for the preparation step.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst to which the preparation step applies.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Catalyst sample state produced or affected by the preparation step, when applicable.']\n  step_order integer [note: 'Sequential order of the preparation step.']\n  step_type text [note: 'Type of preparation step, such as synthesis, ion exchange, calcination, drying, steaming, evacuation, reduction, or hydrogen pretreatment.']\n  temperature_K real [note: 'Temperature of the preparation step. (Unit: K)']\n  duration_h real [note: 'Duration of the preparation step. (Unit: h)']\n  pressure_kPa real [note: 'Pressure during the preparation step when reported. (Unit: kPa)']\n  atmosphere text [note: 'Atmosphere or gas environment used during the preparation step.']\n  reagent text [note: 'Reagent or chemical used in the preparation step.']\n  notes text [note: 'Additional preparation notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the preparation condition.']\n\n  Note: 'One preparation, pretreatment, or conditioning step applied to a catalyst or catalyst sample.'\n}\n\nTable Reaction [headercolor: #f59e0b] {\n  reaction_id integer [pk, note: 'Unique identifier for the reaction or reaction system.']\n  paper_id integer [ref: > Paper.paper_id, note: 'Paper in which the reaction is studied.']\n  reaction_name text [note: 'Short name or label for the reaction, such as hydrodeoxygenation, disproportionation, alkylation, methanol-to-olefins, or methane dehydroaromatization.']\n  reaction_class text [note: 'Reaction class, such as hydrodeoxygenation, hydrogen exchange, dehydrogenation, aromatization, cracking, or ketonic decarboxylation.']\n  mechanism_name text [note: 'Mechanistic family or pathway label when the overall reaction is tied to a mechanism.']\n  overall_stoichiometry_text text [note: 'Overall stoichiometry or pathway description as text.']\n  feed_description text [note: 'Feed or initial species description for the reaction context.']\n  product_description text [note: 'Description of the product or product group of interest for the research question.']\n  claim_status text [note: 'Status of the reaction claim, such as reported, calculated, proposed, inferred, or literature.']\n  notes text [note: 'Additional reaction-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the reaction definition.']\n\n  Note: 'One overall reaction, reaction system, or reaction network studied in a paper.'\n}\n\nTable ReactionPathway [headercolor: #f59e0b] {\n  pathway_id integer [pk, note: 'Unique identifier for the reaction pathway.']\n  reaction_id integer [ref: > Reaction.reaction_id, note: 'Overall reaction to which the pathway belongs.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst or catalyst model on which the pathway is considered, when specified.']\n  pathway_name text [note: 'Name or label used for the pathway in the paper.']\n  pathway_type text [note: 'Type of pathway, such as proposed mechanism, computational pathway, inferred experimental network, or background pathway.']\n  mechanistic_class text [note: 'Mechanistic class, such as direct, indirect, associative, dissociative, Bronsted acid, Lewis acid, metal-acid tandem, or bifunctional.']\n  site_configuration text [note: 'Site configuration relevant to the pathway, such as isolated Al, paired Al, Lewis site, metal site, or Zn site.']\n  description text [note: 'Short description of the pathway and its proposed role.']\n  notes text [note: 'Additional pathway-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the pathway definition.']\n\n  Note: 'One proposed, calculated, or experimentally inferred reaction pathway within a reaction system.'\n}\n\nTable ReactionStep [headercolor: #f59e0b] {\n  step_id integer [pk, note: 'Unique identifier for the reaction step.']\n  pathway_id integer [ref: > ReactionPathway.pathway_id, note: 'Pathway containing this step.']\n  step_order integer [note: 'Sequential order of the step within the pathway.']\n  step_name text [note: 'Short name or label for the step.']\n  step_type text [note: 'Type of elementary event, such as adsorption, desorption, protonation, deprotonation, C-H activation, C-C coupling, isomerization, hydrogen transfer, decarboxylation, or hydrogen exchange.']\n  mechanism_description text [note: 'Description of the mechanistic event and participating site or species.']\n  is_rate_determining boolean [note: 'True when the paper identifies this step as rate-determining or rate-controlling in at least one context.']\n  transition_state_label text [note: 'Label used in the paper for the transition state, if provided.']\n  reference_state_text text [note: 'Reference state used for free-energy or barrier values, such as gaseous reactant plus clean zeolite.']\n  viability_assessment text [note: 'Paper\\'s qualitative assessment of whether the step or pathway is viable, unlikely, dominant, or background.']\n  notes text [note: 'Additional step-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the step definition.']\n\n  Note: 'One elementary or lumped mechanistic step within a reaction pathway.'\n}\n\nTable ReactionParticipant [headercolor: #f59e0b] {\n  participant_id integer [pk, note: 'Unique identifier for the reaction participant record.']\n  reaction_id integer [ref: > Reaction.reaction_id, note: 'Reaction to which the participant belongs.']\n  species_id integer [ref: > ChemicalSpecies.species_id, note: 'Chemical species participating in the reaction.']\n  role text [note: 'Role in the reaction, such as reactant, product, intermediate, acid site, base, or co-reactant.']\n  stoichiometric_coefficient real [note: 'Stoichiometric coefficient or amount, if reported. (Unit: dimensionless)']\n  state_text text [note: 'State of the species in the reaction, such as gas, adsorbed, zeolite-bound, or surface-bound.']\n  description text [note: 'Short explanation of the participant\\'s role.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the participation or stoichiometry.']\n\n  Note: 'One species participating in an overall reaction with a stoichiometric or mechanistic role.'\n}\n\nTable StepParticipant [headercolor: #f59e0b] {\n  participant_id integer [pk, note: 'Unique identifier for the step participant record.']\n  step_id integer [ref: > ReactionStep.step_id, note: 'Reaction step in which the species participates.']\n  species_id integer [ref: > ChemicalSpecies.species_id, note: 'Participating species.']\n  role text [note: 'Role of the species in the step, such as reactant, product, intermediate, acid site, conjugate base, or leaving group.']\n  stoichiometric_coefficient real [note: 'Stoichiometric coefficient in the step description. (Unit: dimensionless)']\n  state_text text [note: 'State of the species in this step, such as gas, adsorbed, zeolite-bound, or surface-bound.']\n  is_key_species boolean [note: 'True when the species is a key reactant, intermediate, or product for the step.']\n  notes text [note: 'Additional notes on the species role or binding state.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting the participation or stoichiometry.']\n\n  Note: 'One species participating in a reaction step with a stoichiometric or mechanistic role.'\n}\n\nTable Experiment [headercolor: #ef4444] {\n  experiment_id integer [pk, note: 'Unique identifier for the experiment or calculation case.']\n  paper_id integer [ref: > Paper.paper_id, note: 'Paper reporting the experiment or calculation.']\n  catalyst_id integer [ref: > Catalyst.catalyst_id, note: 'Catalyst or catalyst model used in the experiment or calculation.']\n  sample_id integer [ref: > CatalystSample.sample_id, note: 'Specific catalyst sample state used, when the catalyst is represented by multiple states.']\n  reaction_id integer [ref: > Reaction.reaction_id, note: 'Overall reaction or reaction system studied in the experiment or calculation.']\n  method_id integer [ref: > Method.method_id, note: 'Primary computational, kinetic, or analytical method used for the experiment.']\n  experiment_name text [note: 'Label or name assigned to the experiment or calculation case.']\n  experiment_type text [note: 'Experimental or computational purpose, such as activity test, stability test, time-on-stream study, temperature variation, batch NMR, DFT energy path, TST rate calculation, or kinetic simulation.']\n  reactor_type text [note: 'Reactor or measurement cell type, such as fixed-bed reactor, continuous-flow microreactor, sealed NMR cell, or computational model.']\n  operation_mode text [note: 'Operating mode, such as continuous flow, batch, sealed-cell, flushing, periodic calculation, or cluster calculation.']\n  temperature_K real [note: 'Nominal reaction temperature or calculation temperature. (Unit: K)']\n  pressure_kPa real [note: 'Nominal total pressure when applicable. (Unit: kPa)']\n  space_velocity_h_inv real [note: 'Weight, gas, or liquid hourly space velocity when reported on a per-hour basis. (Unit: h^-1)']\n  catalyst_mass_g real [note: 'Mass of catalyst charged to the reactor or cell. (Unit: g)']\n  flow_rate_mL_min real [note: 'Total or relevant gas flow rate when reported. (Unit: mL/min)']\n  nominal_time_h real [note: 'Fixed reaction duration or nominal time window when the experiment is not represented as a time series. (Unit: h)']\n  feed_description text [note: 'Short description of the feed or reactant mixture.']\n  pretreatment_text text [note: 'Reduction, activation, or pre-reaction treatment description immediately relevant to the run.']\n  model_system_text text [note: 'Description of the computational or kinetic model system, such as cluster size, framework, active-site model, or kinetic network.']\n  notes text [note: 'Additional experiment-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the experimental or computational setup.']\n\n  Note: 'One experimental operating setup, spectroscopic campaign, kinetic simulation, or computational calculation case.'\n}\n\nTable ExperimentCondition [headercolor: #ef4444] {\n  condition_id integer [pk, note: 'Unique identifier for the condition.']\n  experiment_id integer [ref: > Experiment.experiment_id, note: 'Experiment to which the condition applies.']\n  condition_type text [note: 'Condition category, such as partial pressure, carrier flow, reactant loading, flushing time, gas ratio, cluster size, site concentration, or maximum carbon number.']\n  condition_order integer [note: 'Sequential order of the condition within the experiment when time-resolved or discrete periods are used.']\n  start_time_h real [note: 'Start time of the condition period relative to the experiment. (Unit: h)']\n  end_time_h real [note: 'End time of the condition period relative to the experiment. (Unit: h)']\n  value_real real [note: 'Numeric condition value when reported. (Unit: variable; see unit)']\n  value_text text [note: 'Qualitative condition value when not expressible as a single number.']\n  unit text [note: 'Unit of the numeric condition value.']\n  description text [note: 'Explanation of the condition and its role in the experiment.']\n  notes text [note: 'Additional condition-level notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the condition.']\n\n  Note: 'One additional experimental or computational condition not represented by a dedicated Experiment column.'\n}\n\nTable FeedComponent [headercolor: #ef4444] {\n  feed_component_id integer [pk, note: 'Unique identifier for the feed component.']\n  experiment_id integer [ref: > Experiment.experiment_id, note: 'Experiment using this feed component.']\n  species_id integer [ref: > ChemicalSpecies.species_id, note: 'Chemical species present in the feed or loaded into the cell.']\n  component_role text [note: 'Role in the experiment, such as reactant, co-reactant, carrier gas, probe, tracer, internal standard, or introduced product.']\n  amount_real real [note: 'Numeric feed amount, partial pressure, flow, concentration, or loading when reported. (Unit: variable; see amount_unit)']\n  amount_unit text [note: 'Unit or basis for the feed amount, such as mol%, mL/min, kPa, molecule per unit cell, or stoichiometric count.']\n  isotope_label text [note: 'Isotopic label on the component, such as 13C or 13CO, when applicable.']\n  isotope_enrichment_percent real [note: 'Isotopic enrichment when reported. (Unit: %)']\n  description text [note: 'Additional description of the feed component or loading basis.']\n  notes text [note: 'Additional feed-component notes.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence for the feed component.']\n\n  Note: 'One reactant, co-reactant, carrier, tracer, or introduced species in an experimental feed, sealed-cell loading, or computational reactant set.'\n}\n\nTable Measurement [headercolor: #ef4444] {\n  measurement_id integer [pk, note: 'Unique identifier for the measurement.']\n  experiment_id integer [ref: > Experiment.experiment_id, note: 'Experiment or calculation case from which the measurement was obtained or to which it applies.']\n  reaction_id integer [ref: > Reaction.reaction_id, note: 'Overall reaction to which the measurement belongs, if applicable.']\n  pathway_id integer [ref: > ReactionPathway.pathway_id, note: 'Reaction pathway to which the measurement belongs, if applicable.']\n  step_id integer [ref: > ReactionStep.step_id, note: 'Specific mechanistic step to which the measurement belongs, if applicable.']\n  species_id integer [ref: > ChemicalSpecies.species_id, note: 'Primary species associated with the measurement, such as a reactant, product, intermediate, adsorbate, or coke species.']\n  reactant_species_id integer [ref: > ChemicalSpecies.species_id, note: 'Reactant species for which conversion is reported.']\n  product_species_id integer [ref: > ChemicalSpecies.species_id, note: 'Product species for which selectivity, yield, or product fraction is reported.']\n  reference_species_id integer [ref: > ChemicalSpecies.species_id, note: 'Species used as reference or denominator for conversions, selectivities, yields, or carbon-basis accounting.']\n  active_site_id integer [ref: > ActiveSite.site_id, note: 'Catalytic site to which the measurement applies, when site-specific.']\n  method_id integer [ref: > Method.method_id, note: 'Method used to obtain or compute the measurement, if different from the experiment method.']\n  method text [note: 'Analytical or measurement method, such as GC, GC-MS, NMR, TGA, TPD, IR, XRD, or calculation.']\n  metric_type text [note: 'Measured or calculated metric, such as conversion, selectivity, yield, product fraction, rate, rate_constant, activation_barrier, free_energy, adsorption_energy, chemical_shift, mass_to_charge, TPD_peak, isotopic_fraction, or coke_fraction.']\n  target_property_text text [note: 'Specific property or quantity being measured, such as a named transition state, bond, spectral band, selectivity basis, or site population.']\n  basis_text text [note: 'Basis for ratios or selectivities, such as carbon basis, molecule basis, feed basis, pathway basis, or reported product distribution basis.']\n  value_real real [note: 'Numeric measured, observed, derived, or calculated value when reported. (Unit: variable; see unit)']\n  unit text [note: 'Unit of the numeric measurement value.']\n  uncertainty_real real [note: 'Reported uncertainty, error bar, or range width for the value. (Unit: same as value_real)']\n  uncertainty_type text [note: 'Type of uncertainty, such as experimental error, method spread, estimated range, or none reported.']\n  time_on_stream_h real [note: 'Reaction, flushing, or simulation time at which the measurement applies, when time-resolved. (Unit: h)']\n  temperature_K real [note: 'Measurement-specific temperature when it differs from or refines the experiment nominal value. (Unit: K)']\n  pressure_kPa real [note: 'Measurement-specific pressure when it differs from or refines the experiment nominal value. (Unit: kPa)']\n  observed boolean [note: 'True when the species or signal was reported as present or detected; useful for qualitative observations.']\n  value_status text [note: 'Status of the value, such as reported, observed, calculated, simulated, derived, extrapolated, estimated, fitted, referenced, or inferred.']\n  notes text [note: 'Additional measurement-level notes, including reference state or comparison context.']\n  evidence_id integer [ref: > Evidence.evidence_id, note: 'Primary evidence supporting this measurement.']\n\n  Note: 'One reported, observed, derived, or calculated quantitative result, including conversion, selectivity, yield, barrier, rate, concentration, spectral feature, or energy.'\n}\n"};
+
+const DOMAIN_MAP = {
+  'Paper': 'Provenance & Methods',
+  'Evidence': 'Provenance & Methods',
+  'Method': 'Provenance & Methods',
+  'Catalyst': 'Catalyst & Active Sites',
+  'CatalystSample': 'Catalyst & Active Sites',
+  'CatalystComponent': 'Catalyst & Active Sites',
+  'ActivePhase': 'Catalyst & Active Sites',
+  'CatalystStructure': 'Catalyst & Active Sites',
+  'CatalystProperty': 'Catalyst & Active Sites',
+  'ActiveSite': 'Catalyst & Active Sites',
+  'ActiveSiteProperty': 'Catalyst & Active Sites',
+  'CatalystPreparation': 'Catalyst & Active Sites',
+  'Reaction': 'Reaction & Mechanism',
+  'ReactionPathway': 'Reaction & Mechanism',
+  'ReactionStep': 'Reaction & Mechanism',
+  'ReactionParticipant': 'Reaction & Mechanism',
+  'StepParticipant': 'Reaction & Mechanism',
+  'Experiment': 'Testing & Measurement',
+  'ExperimentCondition': 'Testing & Measurement',
+  'FeedComponent': 'Testing & Measurement',
+  'Measurement': 'Testing & Measurement',
+  'ChemicalSpecies': 'Species & Theory'
+};
+
+const DOMAIN_COLORS = {
+  'Provenance & Methods': '#3b82f6',
+  'Catalyst & Active Sites': '#10b981',
+  'Reaction & Mechanism': '#f59e0b',
+  'Testing & Measurement': '#ef4444',
+  'Species & Theory': '#8b5cf6'
+};
+
+// Initial layered coordinates (normalized 0..1000 x 0..720)
+const INITIAL_POS = {
+  'Evidence':            { x: 300, y: 70 },
+  'Paper':               { x: 500, y: 70 },
+  'Method':              { x: 700, y: 70 },
+
+  'CatalystPreparation': { x: 110, y: 200 },
+  'Catalyst':            { x: 280, y: 200 },
+  'CatalystSample':      { x: 280, y: 320 },
+  'CatalystComponent':   { x: 110, y: 320 },
+  'CatalystStructure':   { x: 280, y: 440 },
+  'CatalystProperty':    { x: 430, y: 320 },
+  'ActivePhase':         { x: 110, y: 460 },
+  'ActiveSite':          { x: 280, y: 560 },
+  'ActiveSiteProperty':  { x: 280, y: 660 },
+
+  'Reaction':            { x: 560, y: 200 },
+  'ReactionParticipant': { x: 430, y: 200 },
+  'ReactionPathway':     { x: 560, y: 340 },
+  'ReactionStep':        { x: 560, y: 470 },
+  'StepParticipant':     { x: 560, y: 590 },
+
+  'Experiment':          { x: 780, y: 220 },
+  'ExperimentCondition': { x: 920, y: 320 },
+  'FeedComponent':       { x: 920, y: 460 },
+  'Measurement':         { x: 780, y: 470 },
+
+  'ChemicalSpecies':     { x: 740, y: 640 }
+};
+
+let nodes = {};
+let selectedTable = 'Measurement';
+let showEvidenceEdges = false;
+let searchQuery = '';
+let domainFilter = 'ALL';
+
+// Init metadata
+document.getElementById('rq-text').textContent = `Research Question: "${SCHEMA.research_question}" | Model: ${SCHEMA.model}`;
+document.getElementById('dbml-code').textContent = SCHEMA.dbml;
+
+// Populate notes and papers
+const notesListEl = document.getElementById('schema-notes-list');
+SCHEMA.schema_notes.forEach((n, idx) => {
+  const d = document.createElement('div');
+  d.className = 'notes-card';
+  d.innerHTML = `<strong>Note ${idx+1}:</strong> ${n}`;
+  notesListEl.appendChild(d);
+});
+
+const papersListEl = document.getElementById('papers-list');
+SCHEMA.source_papers.forEach((p, idx) => {
+  const d = document.createElement('div');
+  d.className = 'notes-card';
+  d.innerHTML = `<strong>#${idx+1}:</strong> ${p}`;
+  papersListEl.appendChild(d);
+});
+
+function initPositions() {
+  Object.keys(SCHEMA.tables).forEach(t => {
+    nodes[t] = {
+      x: INITIAL_POS[t] ? INITIAL_POS[t].x : 500,
+      y: INITIAL_POS[t] ? INITIAL_POS[t].y : 350
+    };
+  });
+}
+initPositions();
+
+// Render Sidebar
+function renderSidebar() {
+  const listEl = document.getElementById('table-list');
+  listEl.innerHTML = '';
+  const q = searchQuery.toLowerCase();
+  let visibleCount = 0;
+
+  Object.entries(SCHEMA.tables).forEach(([tName, tInfo]) => {
+    const dom = DOMAIN_MAP[tName];
+    if (domainFilter !== 'ALL' && dom !== domainFilter) return;
+
+    const cols = Object.entries(tInfo.columns);
+    const matchesTable = tName.toLowerCase().includes(q) || (tInfo.description || '').toLowerCase().includes(q);
+    const matchingCols = cols.filter(([cName, cInfo]) =>
+      cName.toLowerCase().includes(q) || (cInfo.description || '').toLowerCase().includes(q)
+    );
+
+    if (q && !matchesTable && matchingCols.length === 0) return;
+    visibleCount++;
+
+    const item = document.createElement('div');
+    item.className = 'table-item' + (tName === selectedTable ? ' selected' : '');
+    item.style.borderLeftColor = DOMAIN_COLORS[dom];
+    item.innerHTML = `
+      <div>
+        <div class="table-item-name">${tName}</div>
+        <div style="font-size:0.72rem; color:var(--muted);">${dom}</div>
+      </div>
+      <div class="table-item-meta">
+        <span>${cols.length} cols</span>
+      </div>
+    `;
+    item.onclick = () => selectTable(tName);
+    listEl.appendChild(item);
+  });
+
+  document.getElementById('table-count-label').textContent = `${visibleCount} / ${Object.keys(SCHEMA.tables).length}`;
+}
+
+// Render Inspector
+function renderInspector(tName) {
+  const tInfo = SCHEMA.tables[tName];
+  if (!tInfo) return;
+  const dom = DOMAIN_MAP[tName];
+  const cols = Object.entries(tInfo.columns);
+  document.getElementById('col-count-label').textContent = `${cols.length} columns`;
+
+  const outRels = SCHEMA.relationships.filter(r => r.from.startsWith(tName + '.'));
+  const inRels = SCHEMA.relationships.filter(r => r.to.startsWith(tName + '.'));
+
+  const q = searchQuery.toLowerCase();
+
+  let html = `
+    <div class="table-title-bar">
+      <h2>
+        <span class="dot" style="background:${DOMAIN_COLORS[dom]}; width:14px; height:14px;"></span>
+        ${tName}
+      </h2>
+      <div style="font-size:0.75rem; color:${DOMAIN_COLORS[dom]}; font-weight:700; margin-top:2px;">${dom}</div>
+      <p class="table-desc">${tInfo.description}</p>
+    </div>
+  `;
+
+  if (outRels.length > 0) {
+    html += `<div style="font-size:0.75rem; color:var(--muted); margin-bottom:6px; font-weight:700;">OUTGOING FOREIGN KEYS (${outRels.length})</div><div class="rel-chips">`;
+    outRels.forEach(r => {
+      const targetTable = r.to.split('.')[0];
+      const srcCol = r.from.split('.')[1];
+      html += `<span class="rel-chip" onclick="selectTable('${targetTable}')">${srcCol} &rarr; <strong>${targetTable}</strong></span>`;
+    });
+    html += `</div>`;
+  }
+
+  if (inRels.length > 0) {
+    html += `<div style="font-size:0.75rem; color:var(--muted); margin-bottom:6px; font-weight:700;">REFERENCED BY (${inRels.length})</div><div class="rel-chips">`;
+    inRels.forEach(r => {
+      const srcTable = r.from.split('.')[0];
+      const srcCol = r.from.split('.')[1];
+      html += `<span class="rel-chip" onclick="selectTable('${srcTable}')"><strong>${srcTable}</strong>.${srcCol}</span>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div style="font-size:0.75rem; color:var(--muted); margin: 12px 0 8px; font-weight:700;">COLUMNS (${cols.length})</div>`;
+
+  cols.forEach(([cName, cInfo]) => {
+    const isPk = tInfo.primary_key && tInfo.primary_key.name === cName;
+    const isMatch = q && (cName.toLowerCase().includes(q) || (cInfo.description || '').toLowerCase().includes(q));
+    const highlightStyle = isMatch ? 'border-color: #38bdf8; background: rgba(56, 189, 248, 0.08);' : '';
+    const refTarget = cInfo.references ? cInfo.references.split('.')[0] : null;
+
+    html += `
+      <div class="col-card" style="${highlightStyle}">
+        <div class="col-header">
+          <div>
+            <span class="col-name">${cName}</span>
+            ${isPk ? '<span class="pk-tag">PK</span>' : ''}
+          </div>
+          <span class="type-pill type-${cInfo.type}" ${refTarget ? `onclick="selectTable('${refTarget}')" title="Jump to ${refTarget}"` : ''}>
+            ${cInfo.type}${refTarget ? ' &rarr; ' + refTarget : ''}
+          </span>
+        </div>
+        <div class="col-desc">${cInfo.description || ''}</div>
+        ${cInfo.unit ? `<span class="unit-tag">Unit: ${cInfo.unit}</span>` : ''}
+      </div>
+    `;
+  });
+
+  document.getElementById('inspector-content').innerHTML = html;
+}
+
+// Render SVG Graph
+const svg = document.getElementById('erd-svg');
+const edgesLayer = document.getElementById('edges-layer');
+const nodesLayer = document.getElementById('nodes-layer');
+const zoomLayer = document.getElementById('zoom-layer');
+
+let panX = 0, panY = 0, scale = 1;
+let isPanning = false, startPanX = 0, startPanY = 0;
+let dragNode = null, dragOffsetX = 0, dragOffsetY = 0;
+
+function updateTransform() {
+  zoomLayer.setAttribute('transform', `translate(${panX}, ${panY}) scale(${scale})`);
+}
+
+function renderGraph() {
+  edgesLayer.innerHTML = '';
+  nodesLayer.innerHTML = '';
+
+  const activeRels = SCHEMA.relationships.filter(r => {
+    const src = r.from.split('.')[0];
+    const dst = r.to.split('.')[0];
+    if (!showEvidenceEdges && dst === 'Evidence') return false;
+    return true;
+  });
+
+  // Draw edges
+  activeRels.forEach(r => {
+    const src = r.from.split('.')[0];
+    const dst = r.to.split('.')[0];
+    if (src === dst) return;
+    const p1 = nodes[src];
+    const p2 = nodes[dst];
+    if (!p1 || !p2) return;
+
+    const isConnected = (src === selectedTable || dst === selectedTable);
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const cx = (p1.x + p2.x) / 2 - dy * 0.08;
+    const cy = (p1.y + p2.y) / 2 + dx * 0.08;
+
+    path.setAttribute('d', `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`);
+    path.setAttribute('class', 'edge-path ' + (isConnected ? 'highlighted' : (selectedTable ? 'dimmed' : '')));
+    path.setAttribute('marker-end', isConnected ? 'url(#arrow-hi)' : 'url(#arrow)');
+    edgesLayer.appendChild(path);
+  });
+
+  // Draw nodes
+  Object.entries(SCHEMA.tables).forEach(([tName, tInfo]) => {
+    const pos = nodes[tName];
+    const dom = DOMAIN_MAP[tName];
+    const colCount = Object.keys(tInfo.columns).length;
+    const isSelected = tName === selectedTable;
+
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+
+    const w = Math.max(125, tName.length * 7.8 + 20);
+    const h = 42;
+
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', -w / 2);
+    rect.setAttribute('y', -h / 2);
+    rect.setAttribute('width', w);
+    rect.setAttribute('height', h);
+    rect.setAttribute('fill', DOMAIN_COLORS[dom]);
+    rect.setAttribute('fill-opacity', isSelected ? '1' : '0.85');
+    rect.setAttribute('stroke', isSelected ? '#ffffff' : '#0f172a');
+    rect.setAttribute('stroke-width', isSelected ? '3' : '1.5');
+    rect.setAttribute('class', 'node-rect');
+
+    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    label.setAttribute('y', -2);
+    label.setAttribute('class', 'node-label');
+    label.textContent = tName;
+
+    const sub = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    sub.setAttribute('y', 12);
+    sub.setAttribute('class', 'node-sub');
+    sub.textContent = `${colCount} cols`;
+
+    g.appendChild(rect);
+    g.appendChild(label);
+    g.appendChild(sub);
+
+    g.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      dragNode = tName;
+      const pt = getSvgPoint(e);
+      dragOffsetX = pt.x - nodes[tName].x;
+      dragOffsetY = pt.y - nodes[tName].y;
+      selectTable(tName);
+    });
+
+    nodesLayer.appendChild(g);
+  });
+}
+
+function getSvgPoint(e) {
+  const rect = svg.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left - panX) / scale,
+    y: (e.clientY - rect.top - panY) / scale
+  };
+}
+
+svg.addEventListener('mousedown', (e) => {
+  isPanning = true;
+  startPanX = e.clientX - panX;
+  startPanY = e.clientY - panY;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (dragNode) {
+    const pt = getSvgPoint(e);
+    nodes[dragNode].x = pt.x - dragOffsetX;
+    nodes[dragNode].y = pt.y - dragOffsetY;
+    renderGraph();
+  } else if (isPanning) {
+    panX = e.clientX - startPanX;
+    panY = e.clientY - startPanY;
+    updateTransform();
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  dragNode = null;
+  isPanning = false;
+});
+
+svg.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const zoomFactor = e.deltaY < 0 ? 1.1 : 0.9;
+  scale = Math.min(2.5, Math.max(0.4, scale * zoomFactor));
+  updateTransform();
+});
+
+function selectTable(tName) {
+  selectedTable = tName;
+  renderSidebar();
+  renderInspector(tName);
+  renderGraph();
+}
+
+// Controls & Event Listeners
+document.getElementById('search-input').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderSidebar();
+  renderInspector(selectedTable);
+});
+
+document.getElementById('domain-filter').addEventListener('change', (e) => {
+  domainFilter = e.target.value;
+  renderSidebar();
+});
+
+document.getElementById('toggle-evidence-edges').addEventListener('change', (e) => {
+  showEvidenceEdges = e.target.checked;
+  renderGraph();
+});
+
+document.getElementById('reset-zoom-btn').addEventListener('click', () => {
+  initPositions();
+  panX = 0; panY = 0; scale = 1;
+  updateTransform();
+  renderGraph();
+});
+
+// View switching tabs
+document.querySelectorAll('.tab-group .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-group .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.getAttribute('data-view');
+    document.getElementById('view-graph').style.display = view === 'graph' ? 'block' : 'none';
+    document.getElementById('view-dbml').classList.toggle('active', view === 'dbml');
+    document.getElementById('view-notes').classList.toggle('active', view === 'notes');
+  });
+});
+
+document.getElementById('copy-dbml-btn').addEventListener('click', (e) => {
+  navigator.clipboard.writeText(SCHEMA.dbml);
+  e.target.textContent = 'Copied!';
+  setTimeout(() => { e.target.textContent = 'Copy DBML to Clipboard'; }, 1800);
+});
+
+// Initial render
+selectTable('Measurement');
+</script>
+</body>
+</html>
