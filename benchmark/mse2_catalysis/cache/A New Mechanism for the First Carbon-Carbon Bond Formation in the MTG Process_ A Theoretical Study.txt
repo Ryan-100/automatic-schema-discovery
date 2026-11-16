@@ -1,0 +1,538 @@
+[Page 1]
+A New Mechanism for the First Carbon-Carbon Bond Formation in
+the MTG Process: A Theoretical Study
+Nobuo Tajima, Takao Tsuneda, Fuminori Toyama, and Kimihiko Hirao*
+Contribution from the Department of Applied Chemistry, Graduate School of Engineering,
+The UniVersity of Tokyo, Tokyo 113-8656, Japan
+ReceiVed December 8, 1997. ReVised Manuscript ReceiVed March 26, 1998
+Abstract: The formation of the first carbon-carbon bond in the methanol to gasoline (MTG) process has
+been examined with density functional theory. Two reaction pathways survive. One is the CO-catalyzed
+mechanism and the other is the new mechanism that involves the reaction of methane and formaldehyde. The
+new mechanism is one of the most energetically favorable and is consistent with available experiments.
+1. Introduction
+The methanol to gasoline (MTG) process is a zeolite-
+catalyzed route for the conversion of methanol to hydrocarbons
+in the gasoline boiling range (300-470 K). The mechanism
+of this process has attracted considerable interest because zeolite
+is a unique catalyst that selectively yields hydrocarbons of C2
+-C10. Experimental studies have established that this process
+goes through three reaction steps:
+(i) the dehydration of
+methanol to dimethyl ether (DME), (ii) the conversion of an
+equilibrium mixture of methanol and DME to olefins, and (iii)
+the bond chain polymerization of olefins and isomerization. A
+number of theoretical studies have already been reported for
+the process preceding carbon-carbon (C-C) bond formation.1-3
+However, the mechanism for the first C-C bond formation of
+step (ii) is not fully understood.
+Recently, Blaszkowski and van Santen1 have theoretically
+investigated two main different pathways for step (i):
+(a) methanol is adsorbed on the active site of zeolite H-Z to
+form surface methoxy CH3-Z, and then another methanol
+approaches this surface-bonded methyl group to form DME
+(called the Rideal-Eley mechanism),
+(b) two methanol molecules are adsorbed simultaneously on the
+active site and are then dehydrated to form DME directly,
+By analyzing the calculated energy diagrams using a cluster
+model of the active site, they concluded that path (b) is
+preferable to path (a). The calculated low activation barriers
+in path (b) support the experimentally observed rapid creation
+of DME in the initial step of the MTG process. It is also
+suggested that two methanol molecules rapidly attain an
+equilibrium with DME on the active site.
+According to calculated results, the Rideal-Eley mechanism
+is not the most preferable pathway for step (i), but this
+mechanism is noteworthy since the surface methoxy appears
+to be an important intermediate in step (ii). Ono and Mori4
+exposed H-ZSM-5 to deuterated methanol CD3 OH, then
+evacuated the specimen at 423 K. In the associated infrared
+spectra, they assigned two new bands at 2220 and 2070 cm-1
+to the antisymmetric and symmetric vibrations of C-D bonds
+in the CD3 group of surface methoxy. They also found that
+these new bands disappeared at 512 K as hydrocarbons were
+formed,
+These results suggest that surface methoxy is an intermediate
+in C-C bond formation. The remaining question is by what
+route the first C-C bond is formed from the surface methoxy
+intermediate.
+In this study, we propose a new mechanism for step (ii) called
+“the methane-formaldehyde mechanism”, where methane and
+formaldehyde are formed from the surface methoxy intermediate
+and react to form ethanol. This mechanism is a modification
+of the carbonium ion mechanism where methanol attaches to
+the carbenium ion CH3+ from surface methoxy to form ethanol,
+The carbonium ion mechanism was proposed by Ono and Mori4
+and Kagi5 in an analogy of this type of hydrocarbon formation
+under superacidic conditions.6 However, we found that the
+methyl group of the surface methoxy attaches to the hydrogen
+atom in the methyl group of methanol in place of the carbon
+(1) Blaszkowski, S. R.; van Santen, R. A. J. Am. Chem. Soc. 1996, 118,
+5152. Blaszkowski, S. R.; van Santen, R. A. J. Phys. Chem. 1997, 101,
+2292.
+(2) Sinclair, P. E.; Catlow, C. R. A. J. Chem. Soc., Faraday Trans. 1996,
+92, 2099. Zicovich-Wilson, C. M.; Viruela, P.; Corma, A. J. Phys. Chem.
+1995, 99, 13224. Shah, R.; Payne, M. C.; Lee, M.-H.; Gale, J. D. Science
+1996, 271, 1996.
+(3) Shah, R.; Gale, J. D.; Payne, M. C. J. Phys. Chem. 1997, 101, 4787.
+(4) Ono, Y.; Mori, T. J. Chem. Soc., Faraday Trans. 1981, 77, 2209.
+(5) Kagi, D. J. Catal. 1981, 69, 242.
+CH3OH + H-Z f (CH3
++‚‚‚OH2‚‚‚Z-)q f CH3-Z + H2O
+(1a)
+CH3OH + CH3-Z f
+(CH3OH‚‚‚CH3
++‚‚‚Z-)q f CH3OCH3 + H-Z (1b)
+2CH3OH + H-Z f
+(CH3OH‚‚‚CH3
++‚‚‚OH2‚‚‚Z-)q f CH3OCH3 + H-Z + H2O
+(2)
+CD3OH + H-Z f CD3-Z + H2O
+(at 423 K),
+(3a)
+CD3-Z f D-Z + hydrocarbons
+(at 512 K)
+(3b)
+CH3OH + CH3-Z f
+(HOCH3‚‚‚CH3
++‚‚‚Z-)q f CH3CH2OH + H-Z (4)
+8222
+J. Am. Chem. Soc. 1998, 120, 8222-8229
+S0002-7863(97)04148-6 CCC: $15.00
+© 1998 American Chemical Society
+Published on Web 07/30/1998
+
+[Page 2]
+atom to form methane and formaldehyde, and subsequently, the
+methane reacts with the formaldehyde to form ethanol as
+illustrated in Figure 1. By measurements in a flow reactor,
+Hutchings et al.7 observed that methane is formed in the initial
+conversion of methanol at 543 K and methane decreases as
+hydrocarbon increases. Nova´kova´ et al.8 revealed the equivalent
+production of methane and formaldehyde above 630 K under
+low-pressure conditions. Moreover, Blaszkowski et al.9 have
+theoretically found a transition state for hydride transfer between
+methanol and surface methoxy to form methane. Since methane
+is very slow to react, almost all conventional experimental and
+theoretical studies have supposed methane to be independent
+of the first C-C bond formation.8
+In addition to the new mechanism, a variety of other
+mechanisms have been suggested for the first C-C bond
+formation in the MTG process.
+Typical mechanisms are
+illustrated in Figure 1.
+Mechanism (II) is called “the carbene mechanism” where the
+C-C bond is formed through methylene CH2 production.11 In
+this mechanism, methylene reacts with methanol or DME on
+(6) Olah, G. A.; Schilling, P.; Staral, J. S.; Halpern, Y.; Olah, J. A. J.
+Am. Chem. Soc. 1975, 97, 6807.
+(7) Hutchings, G. J.; Gottschalk, F.; Hall, M. V. M.; Hunter, R. J. Chem.
+Soc., Faraday Trans. 1987, 83, 571.
+(8) Nova´kova´, J.; Kubelkova´, L.; Habersberger, K.; Dolejsˇek, Z. J. Chem.
+Soc., Faraday Trans. 1984, 80, 1457.
+(9) Blaszkowski, S. R.; Nascimento, M. A. C.; van Santen, R. A. J. Phys.
+Chem. 1996, 100, 3463.
+(10) Forester, T. R.; Howe, R. F. J. Am. Chem. Soc. 1987, 109, 5076.
+Figure 1. Schematic illustrations of reaction schemes proposed for the first C-C bond formation in the MTG process. Surface methoxy CH3-Z
+is assumed as the only methylating agent.
+Carbon-Carbon Bond Formation in the MTG Process
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+8223
+
+[Page 3]
+the active site through a carbenoid species that is easily
+converted to ethanol or methyl ethyl ether, respectively. Lee
+and Wu12 demonstrated hydrocarbon formation from diazo-
+methane, CH2N2, which is a good carbene donor, over H-ZSM-5
+at 470 K and confirmed the participation of methylene as a
+source of the C-C bond. No direct evidence, however, has
+been reported for the existence of methylene in the process,
+because methylene may be too labile to exist independently in
+these conditions.
+Sinclair et al.13 have recently proposed
+theoretically that the carbene mechanism proceeds through a
+surface-stabilized carbene.
+In oxonium ylide mechanisms (III) and (IV), the C-C bond
+is formed by an intermolecular transfer of the CH3 group from
+surface methoxy to methylenedimethyloxonium ylide, (CH3)2-
+OCH2, and an intramolecular rearrangement within the oxonium
+ylide (called the Stevens-type rearrangement mechanism),
+respectively. These mechanisms were suggested in the experi-
+ment by Olah et al.14 where hydrocarbons are formed from
+trimethyloxonium (TMO) salt in the presence of strong bases.
+However, Sommer et al.15 have proposed that this mechanism
+cannot be applied to the MTG process, and Munsen et al.16 have
+reported on an in situ solid-state NMR study which showed
+that little methyl ethyl ether is formed from methanol over
+H-ZSM-5 zeolite, although it is the initial product of the first
+C-C bond formation according to this mechanism. Moreover,
+Shah et al.3 have recently found theoretically that no local
+minimum for the ylide species exists within the microporous
+environment.
+Mechanism (V), which is called “the CO-catalyzed mecha-
+nism”, has been proposed by Jackson and Bertsch17 from the
+high cation affinity of carbon monoxide, CO. In this mecha-
+nism, CO associates with protonated methanol, DME, or surface
+methoxy to form ketene (the first step), and then ethylene is
+constituted from the reaction of ketene and another methanol
+(the second step). CO acts only as a catalyst in this mechanism.
+Jackson and Bertsch calculated the energy diagram leaving the
+active site of zeolite, and estimated the highest energy barrier
+as only 15.0 kcal/mol. However, NMR studies18 suggest that
+the further addition of CO results in a slight decrease in the
+conversion of methanol and no increase in the initial reaction
+rate. Hutchings et al.19 have reported that ketene reacts with
+potent methylating agents to yield only the expected products
+for the methylation of the oxygen atom of ketene.
+We also investigate the possibilities of these mechanisms by
+examining the energy variations along the corresponding
+reaction paths, using theoretical calculations.
+2. Calculations
+We determine the reaction paths illustrated in Figure 1 by optimizing
+equilibrium and transition state structures as well as the active site
+structures of H-Z and CH3-Z. Surface methoxy is assumed as the
+methylating agent of all mechanisms.
+The active site of H-ZSM-5 is approximated by an atom cluster20
+(SiH3)-O-Al(OH)2-O-(SiH3)- as shown in Figure 2. This cluster
+is picked out from the 10-ring structure of the siliciferous zeolite ZSM-
+521. In the cluster, the central Si atom is replaced by an Al atom and
+the terminal bonds are capped by H atoms. The Si and hydroxyl O
+atoms are fixed at the experimental atomic positions in the following
+calculations.
+Geometry optimizations of the cluster and the complexes are carried
+out by the Hartree-Fock method employing the 3-21G22 basis set for
+all atoms except the STO-6G23 basis set for the H atoms in the zeolite
+cluster. No symmetry constraints were assumed in any procedure.
+Energy diagrams are calculated by using the density functional method
+with nonlocal exchange-correlation corrections due to Becke24 and Lee,
+Yang, and Parr25 (BLYP), employing the Hay-Wadt effective core
+potential26 plus the valence double-ú basis set for Al and Si atoms and
+the cc-pVDZ27 for H, C, and O atoms, and the STO-6G23 for the H
+atoms in the cluster. It should be noted here that we have already
+confirmed for several significant states that the use of inexpensive basis
+set in geometry optimizations has little effect on reaction energy
+diagrams within a few kilocalories per mole.
+All calculations are
+performed with the GAUSSIAN 94 program package.28
+(11) Chang, C. D.; Silvestri, A. J. J. Catal. 1977, 47, 249. Venuto, P.
+B.; Landis, P. S. J. Catal. 1971, 21, 330.
+(12) Lee, C. S.; Wu, M. M. J. Chem. Soc., Chem. Commun. 1985, 250.
+(13) Sinclair, P. E.; Catlow, C. R. A. J. Phys. Chem. 1997, B101, 295.
+(14) Olah, G. A.; Prakash, G. K. S.; Ellis, R. W.; Olah, J. A. J. Chem.
+Soc., Chem. Commun. 1986, 9. Olah, G. A.; Doggweiler, H.; Felberg, J. D.
+J. Org. Chem. 1984, 49, 2112.
+(15) Rimmelin, P.; Brenner, A.; Fischer, K.; Sommer, J. J. Chem. Soc.,
+Chem. Commun. 1986, 1497.
+(16) Munsen, E. J.; Kheir, A. A.; Haw, J. F. J. Phys. Chem. 1993, 97,
+7321.
+(17) Jackson, J. E.; Bertsch, F. M. J. Am. Chem. Soc. 1990, 112, 9085.
+(18) Nagy, J. B.; Gilson, J. P.; Derouane, E. G. J. Mol. Catal. 1979, 5,
+393.
+(19) Hutching, G. J.; Hunter, R.; Johnston, P.; van Rensburg, L. J. J.
+Catal. 1993, 142, 602.
+(20) Sauer, J.; Ugliengo, P.; Garrone, E.; Saunders, V. R. Chem. ReV.
+1994, 94, 2095.
+(21) van Koningsveld, H. Acta Crystallogr. 1990, B46, 731.
+(22) Gordon, M. S.; Binkley, J. S.; Pople, J. A.; Pietro, W. J.; Hehre,
+W. J. J. Am. Chem. Soc. 1982, 104, 2797. Pietro, W. J.; Francl, M. M.;
+Hehre, W. J.; Defrees, D. J.; Pople, J. A.; Binkley, J. S. J. Am. Chem. Soc.
+1982, 104, 5039.
+(23) Hehre, W. J.; Stewart, R. F.; Pople, J. A. J. Chem. Phys. 1969, 51,
+2657. Collins, J. B.; Schleyer, P. v. R.; Binkley, J. S.; Pople, J. A. J. Chem.
+Phys. 1976, 64, 5142.
+(24) Becke, A. D. Phys. ReV. 1988, A38, 3098.
+(25) Lee, S.; Yang, W.; Parr, R. G. Phys. ReV. 1988, B37, 785.
+(26) Hay, P. J.; Wadt, W. R. J. Chem. Phys. 1985, 82, 270.
+(27) Woon, D. E.; Dunning, T. H., Jr. J. Chem. Phys. 1993, 98, 1358.
+(28) Frisch, M. J.; Trucks, G. W.; Schlegel, H. B.; Gill, P. M. W.;
+Johnson, B. G.; Robb, M. A.; Cheeseman, J. R.; Keith, T.; Petersson, G.
+A.; Montgomery, J. A.; Raghavachari, K.; Al-Laham, M. A.; Zakrzewski,
+V. G.; Ortiz, J. V.; Foresman, J. B.; Cioslowski, J.; Stefanov, B. B.;
+Nanayakkara, A.; Challacombe, M.; Peng, C. Y.; Ayala, P. Y.; Chen, W.;
+Wong, M. W.; Andres, J. L.; Replogle, E. S.; Gomperts, R.; Martin, R. L.;
+Fox, D. J.; Binkley, J. S.; Defrees, D. J.; Baker, J.; Stewart, J. P.; Head-
+Gordon, M.; Gonzalez, C.; Pople, J. A., Gaussian, Inc.: Pittsburgh, PA,
+1995.
+Figure 2. The 10-ring structure of zeolite H-ZSM-5 and the equilibrium
+structure of the atom cluster. The central Si atom of the cluster is
+replaced by an Al atom and the terminal bonds are capped by H atoms.
+The Si and hydroxyl O atoms are fixed at the experimental atomic
+positions in all calculations.
+8224
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+Tajima et al.
+
+[Page 4]
+3. Calculated Results
+The energy diagrams for the calculated reaction paths and
+the detailed geometries are given in Figures 3-8 with BLYP
+energies.
+A.
+The Methane-Formaldehyde Mechanism (I).
+The
+energy diagram for the methane-formaldehyde mechanism is
+shown in Figure 3. The C-C bond formation proceeds in two
+elementary steps. The first step is the formation of methane
+and formaldehyde through H- transfer from methanol to CH3-
+Z. The second step is the formation of ethanol through the
+decomposition of methane into H+ and CH3- followed by their
+transfers to the basic oxygen atom of H-Z and the carbon atom
+of formaldehyde, respectively. Ethanol is dehydrated to ethylene
+through the transition state of the ethyl cation, C2H5+.
+As
+mentioned in the Introduction, the carbonium ion, CH4CH2OH+,
+type intermediate does not appear in this mechanism, instead,
+methane is identified as a product assisting the exchange of H+
+and CH3+ between methanol and H-Z. The rate-determining
+energy barrier for this mechanism is in the formation of methane
+and formaldehyde. The transition state lies 25.7 kcal/mol above
+the dissociation limit of methanol and surface methoxy. This
+energy can be compared to the activation energy of about 30
+kcal/mol reported by Blaszkowski and van Santen for the
+formation of surface methoxy from methanol through the Rideal-
+Eley mechanism, which certainly occurs in the primary stage
+of the MTG process. Hence this energy barrier seems accessible
+in this process. The low activation barriers in this mechanism
+are due to the hydrogen bond that is formed in every transition
+state.
+The energy barrier of the methane consumption step is lower
+than that of the methane formation step by 3.2 kcal/mol,
+indicating that methane and formaldehyde are converted more
+easily than formed. The low energy barrier seems curious in
+view of the poor reactivity of methane. However, it can be
+understood in view of the high reactivity of formaldehyde
+because the nucleophilic addition of anionic species to the
+carbon atom of formaldehyde is a typical reaction under acidic
+conditions. The active site also seems to contribute to this step
+by offering the proton on the acidic oxygen atom and assisting
+the cleavage of the C-H bond of methane on the basic oxygen
+atom.
+B. The Carbene Mechanism(II) and the Oxonium Ylide
+Mechanism (III) via the Stevens-Type Rearrangement.
+Energy diagrams for mechanisms (II) and (III) in Figure 5 show
+that the formation of methylene CH2 and methylenedimethyl-
+oxonium ylide, CH2O(CH3)2, from DME adsorbed on CH3-Z
+is highly endothermic; the formation energies are 86.5 and 77.2
+kcal/mol, respectively. These values are comparable to the
+dissociation energies of ordinary chemical bonds. The CH2-O
+bond length of the ylide is calculated to be 1.757 Å. Thus, the
+oxonium ylide is a weakly bound complex of methylene and
+DME. The formation of the ylide requires a large amount of
+energy due to its structural characteristics. The reaction of free
+methylene and oxonium ylide is thus found to be unlikely even
+on H-Z. There may be a surface-stabilized carbene13 in the
+carbene mechanism. However, we consider that it may not
+essentially affect this argument, since we have calculated the
+reaction energy barrier as 45.9 kcal/mol from the dissociation
+Figure 3. Calculated energy diagram for mechanism I called the methane-formaldehyde mechanism. Relative energy values to the dissociation
+limit of methanol and CH3-Z are calculated by the BLYP method (kcal/mol). For detailed geometries, see Figure 4.
+Carbon-Carbon Bond Formation in the MTG Process
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+8225
+
+[Page 5]
+limit of H2O and surface methoxy to the product, H2O adsorbed
+on a surface-stabilized carbene.
+The adsorption structure of the oxonium ylide was optimized
+in relation to the mechanism for the formation of free methylene
+and oxonium ylide. The expected structure, however, was not
+found as an energy minimum, instead, an adsorption structure
+of TMO was obtained as a result of proton donation from the
+acidic oxygen atom in H-Z to the carbon side of the oxonium
+ylide (Figure 5). This implies that the basicity of the active
+site is not strong enough to cleave the C-H bond of TMO.
+Calculations with optimized isolated geometries for oxonium
+ylide and H-Z lead to a hypothetical adsorption structure of 43.3
+kcal/mol, which is 33.9 kcal/mol lower than the dissociation
+limit. The energy barrier is much higher than that of the rate-
+determining step in the methane-formaldehyde mechanism.
+C. The Oxonium Ylide Mechanism (IV) via the Inter-
+molecular CH3+ Transfer. For mechanism (IV), the calculated
+transition state structure of the intramolecular CH3+ transfer is
+quite different from the expected structure given in Figure 1.
+In this mechanism, the CH2 group of the oxonium ylide changes
+into CH3+ by abstracting H+ from H-Z, and then the CH3-O
+bond of the ylide is completely broken to form CH3+ (Figure
+5). Through geometrical optimization from a transition state
+structure, we found that two carbon atoms do not bind directly
+to form ethanol; instead, the CH3+ abstracts H- from the methyl
+group of DME to form methane and surface bonding ether,
+Z-CH2OCH3, that might be converted into formaldehyde on H-Z.
+Backward optimization of this transition state leads to the
+adsorption structure of DME, but it does not go through the
+oxonium ylide type adsorption structure mentioned in the
+previous section. These results show that the mechanism does
+not follow the proposed pathway of the Stevens-type rearrange-
+ment shown in Figure 1, but passes through the intermediate of
+methane and formaldehyde. As to the origin of the C-C bond,
+Hutchings et al.19 have concluded from D/H isotope labeling
+experiments that the Stevens-type rearrangement may be a small
+contribution. The calculated mechanism seems to be consistent
+with their conclusion. The energy barrier was calculated as 35.3
+kcal/mol, which indicates that methane formation from DME
+also may be an energetically favorable process.
+D. The CO-Catalyzed Mechanism (V). Mechanism (V)
+proceeds through five elementary steps, as shown in Figure 7.
+The methylation of CO and ketene proceeds in the same way
+as the expected route in Figure 1, and is followed by two
+additional steps of the formation of surface ethoxy CH3CH2-Z
+from methylketene and the CH2-H bond cleavage through ethyl
+cation to form ethylene. Jackson and Bertsch17 have suggested
+this mechanism on the basis of model calculations of CO +
+CH3 OH2+ and CH2CO + CH3OH2+, that is, the CH3+ transfer
+from CH3OH2+ to CO and ketene. The energy diagram in
+Figure 7 shows an energetically favorable route for this
+mechanism taking the active site of zeolite into consideration.
+It also includes the C-H bond cleavage of acylium ion CH3-
+CO+ and the dissociation of CO. The rate-determining step is
+the formation of ketene and methylketene where the energy
+barriers are 28.7 and 25.6 kcal/mol, respectively. The highest
+energy barrier is almost the same as that of the methane-
+formaldehyde mechanism with the difference of 3.0 kcal/mol.
+4. Discussion
+As a result of the calculated energy profiles of the mechanism
+for the first C-C bond formation, we found that the methane-
+formaldehyde mechanism (I) and the CO-catalyzed mechanism
+(V) are possible candidates. We investigate the possibility of
+these two mechanisms by a comparison with experimental
+results.
+The most striking characteristic of mechanism (I) is the
+formation of methane and formaldehyde. Methane formation
+Figure 4. Calculated geometries of equilibrium and transition state structures for mechanism I. For structure numbers, see Figure 3.
+8226
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+Tajima et al.
+
+[Page 6]
+has been reported in many experimental studies. In addition,
+the equivalent formation of formaldehyde has been reported by
+Nova´kova´ et al.8 However, these formations have been regarded
+as a reaction of methanol under acidic conditions. The key
+feature is the presence of the relatively weak O-CH3+ bond of
+surface methoxy, that is, the CH3+ group receives H- from the
+methyl group of the neighboring methanol to form methane.
+Ono and Mori4 and others8 have shown that methane is formed
+simultaneously with the appearance of surface methoxy as well
+as the C-C bond species. Ono and Mori have also found from
+infrared analysis that adsorption spectra due to surface methoxy
+disappear with the formation of hydrocarbons. These experi-
+ments give direct evidence for the consumption of surface
+methoxy as a source of methane.
+Experimentally detected
+methane must be supplied through the first step of mechanism
+(I).
+In previously proposed mechanisms, methane has never been
+considered as a source of the first C-C bond in the MTG
+process because of its poor reactivity. However, the energy
+diagram of mechanism (I) shows that once methane is formed
+through the reaction of methanol and surface methoxy, the C-C
+bond is easily formed by the reaction of methane and formal-
+dehyde because the energy barrier of C-C bond formation is
+lower than that of methane formation. There is experimental
+evidence that methane decreases as hydrocarbons increase.7
+From the experimental point of view, mechanism (I) seems to
+be one of the most favorable routes.
+There are possibly two relevant D/H labeling studies against
+the new mechanism. One is the study on CH3OD conversion
+by Hutchings et al.19 and the other is the study on CH3OH/D2O
+conversion by Mole and Whiteside.29 These studies show that
+deuterium is incorporated in ethylene and methane about twice
+as much as in DME, while in the new mechanism there is no
+process for proton transfer from the hydroxy groups of methanol
+or water into methane and ethylene.
+These results can be
+interpreted by assuming that hydrogen atoms in the methyl group
+of surface methoxy are exchanged with deuterium atoms under
+this condition.
+Note that the second plausible route in the
+methanol-to-DME process, the Rideal-Eley mechanism, also
+proceeds through the surface methoxy intermediate, as men-
+tioned in the Introduction. We will wait for further experimental
+evidence that supports this hypothesis.
+Another possible experimental result against this mechanism
+is the appearance of DME prior to the hydrocarbon formation.
+It seems to imply that the first C-C bond should be formed
+from DME, although DME does not participate in mechanism
+(I). The most likely explanation is that C-C bond formation
+reaches detectable amounts after the equilibrium of methanol
+and DME is reached. According to this explanation, DME
+formation is a side reaction. It is also interesting to note that
+DME adsorbed on H-Z is converted to form methanol adsorbed
+on surface methoxy that corresponds to state 1 in mechanism
+(I) (Figure 3), in the energy diagram for the Rideal-Eley
+mechanism proposed by Blaszkowski and van Santen.1
+The only inconsistency with mechanism (I) is that ethanol is
+the initial product of the first C-C bond formation while it has
+never been explicitly reported as a product except in the
+(29) Mole, T.; Whiteside, J. A. J. Catal. 1982, 75, 284.
+Figure 5. Calculated energy diagrams for mechanisms II-IV. Relative energy values to the dissociation limit of DME and CH3-Z are calculated
+by the BLYP method (kcal/mol). For detailed geometries, see Figure 6.
+Carbon-Carbon Bond Formation in the MTG Process
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+8227
+
+[Page 7]
+experiment by Nova´kova´ et al.8 Since the calculated energy
+diagram shows that ethanol is converted to ethylene more easily
+than it is formed from methane and formaldehyde, the absence
+of ethanol may be due to the rapid conversion into ethylene in
+this condition. This could be verified by further experimental
+analysis.
+Figure 6. Calculated geometries of equilibrium and transition state structures for mechanisms II-IV. For structure numbers, see Figure 5.
+Figure 7. Calculated energy diagram for mechanism V called the CO-catalyzed mechanism. Relative energy values to the dissociation limit of CO
+and CH3-Z are calculated by the BLYP method (kcal/mol). For detailed geometries, see Figure 8.
+8228
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+Tajima et al.
+
+[Page 8]
+For the participation of CO, several negative experimental
+results have been reported. By a 13 C NMR shift analysis, Nagy
+et al.18 found that additional CO has little effect on the
+conversion rate of methanol. Hutchings et al.19 concluded from
+mass spectra analysis that further addition of CO does not
+change either the conversion rate or the product distribution.
+These observations imply that the CO-catalyzed mechanism (V)
+is not involved in hydrocarbon formation despite an energy
+profile competitive with the methane-formaldehyde mechanism.
+There are three probable interpretations as to why the CO-
+catalyzed mechanism does not participate in the process. (1)
+As seen in Figure 7, the adsorption energy of methanol molecule
+to surface methoxy, 9.7 kcal/mol, is much larger than that of
+the CO molecule to surface methoxy, 0.5 kcal/mol. Although
+we have no definite information on the difference in reactivity
+between the strongly adsorbed and weakly adsorbed states, it
+is clear that there are many more adsorption states of methanol
+than of CO in the initial step of this process. (2) CO may react
+with molecules other than methanol and surface methoxy at low
+temperature, and after all, CO may be consumed without
+participating in forming hydrocarbons. (3) Even if CO reacts
+with methanol or surface methoxy to form ketene, we expect
+that no ketene may be concerned with the hydrocarbon formation
+because Hutchings et al.19 observed that ketene reacts with
+potent methylating agents to yield only the expected products
+for the methylation of the oxygen atom of ketene.
+5. Conclusions
+We have proposed a new mechanism for the first C-C bond
+formation in the MTG process that proceeds through the reaction
+of methane and formaldehyde. Energy diagrams were calculated
+for five mechanisms of the first C-C bond formation from the
+surface methoxy intermediate. As a result, we found that the
+new mechanism is the most energetically preferable route of
+all mechanisms. The new mechanism is consistent with all
+available experiments.
+This mechanism also indicates that
+methane is not a byproduct in the MTG process and ethanol is
+the initial product in the first C-C bond formation.
+Acknowledgment. We are grateful to the Genesis Research
+Institute, Inc. for financial support for this research. The present
+research has been supported in part by a grant-in-aid for
+scientific research from the Ministry of Education, Science and
+Culture, Japan. The authors would also like to thank Professor
+Kaoru Fujimoto for valuable discussions. One of the authors
+(N. Tajima) is indebted to the research fellowship of the Japan
+Society of the Promotion of Science.
+JA9741483
+Figure 8. Calculated geometries of equilibrium and transition state structures for mechanism V. For structure numbers, see Figure 7.
+Carbon-Carbon Bond Formation in the MTG Process
+J. Am. Chem. Soc., Vol. 120, No. 32, 1998
+8229

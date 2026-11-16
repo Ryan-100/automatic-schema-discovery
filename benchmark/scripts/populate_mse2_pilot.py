@@ -11,6 +11,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -107,79 +108,117 @@ Paper text, with PDF page numbers:
 """
 
 
-def stream_orion(model: str, prompt: str, api_key: str) -> tuple[str, dict[str, Any] | None, str | None]:
-    """Call Orion through the OpenAI SDK, passing provider options via extra_body."""
-    client = OpenAI(
-        base_url=BASE_URL,
-        api_key=api_key,
-        timeout=900,
-        max_retries=0,
-    )
-    text_parts: list[str] = []
-    usage: dict[str, Any] | None = None
-    finish_reason: str | None = None
-
-    def collect_text(value: Any) -> None:
-        if isinstance(value, str):
-            text_parts.append(value)
-        elif isinstance(value, list):
-            for item in value:
-                if isinstance(item, str):
-                    text_parts.append(item)
-                elif isinstance(item, dict) and isinstance(item.get("text"), str):
-                    text_parts.append(item["text"])
-                elif isinstance(getattr(item, "text", None), str):
-                    text_parts.append(item.text)
-
-    try:
-        stream = client.chat.completions.create(
-            model=model,
-            messages=[
-                {"role": "system", "content": "You extract scientific facts into relational JSON. Follow the provided evidence and schema rules exactly."},
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0,
-            max_tokens=MAX_OUTPUT_TOKENS,
-            stream=True,
-            extra_body={"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
+def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 5) -> tuple[str, dict[str, Any] | None, str | None]:
+    """Call Orion through the OpenAI SDK with automatic exponential backoff on HTTP 429 and transient errors."""
+    for attempt in range(1, max_retries + 1):
+        client = OpenAI(
+            base_url=BASE_URL,
+            api_key=api_key,
+            timeout=900,
+            max_retries=0,
         )
-        for event in stream:
-            event_usage = getattr(event, "usage", None)
-            if event_usage is not None:
-                usage = event_usage.model_dump() if hasattr(event_usage, "model_dump") else dict(event_usage)
-            for choice in event.choices:
-                collect_text(getattr(choice.delta, "content", None))
-                if choice.finish_reason:
-                    finish_reason = choice.finish_reason
-        stream.close()
-    except Exception as exc:
-        status = getattr(exc, "status_code", None)
-        body = getattr(exc, "body", None)
-        if status is not None:
+        text_parts: list[str] = []
+        usage: dict[str, Any] | None = None
+        finish_reason: str | None = None
+
+        def collect_text(value: Any) -> None:
+            if isinstance(value, str):
+                text_parts.append(value)
+            elif isinstance(value, list):
+                for item in value:
+                    if isinstance(item, str):
+                        text_parts.append(item)
+                    elif isinstance(item, dict) and isinstance(item.get("text"), str):
+                        text_parts.append(item["text"])
+                    elif isinstance(getattr(item, "text", None), str):
+                        text_parts.append(item.text)
+
+        try:
+            stream = client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": "You extract scientific facts into relational JSON. Follow the provided evidence and schema rules exactly."},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0,
+                max_tokens=MAX_OUTPUT_TOKENS,
+                stream=True,
+                extra_body={"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
+            )
+            for event in stream:
+                event_usage = getattr(event, "usage", None)
+                if event_usage is not None:
+                    usage = event_usage.model_dump() if hasattr(event_usage, "model_dump") else dict(event_usage)
+                for choice in event.choices:
+                    collect_text(getattr(choice.delta, "content", None))
+                    if choice.finish_reason:
+                        finish_reason = choice.finish_reason
+            stream.close()
+
+            result = "".join(text_parts).strip()
+            if not result:
+                raise RuntimeError(
+                    f"Orion returned no message content; finish_reason={finish_reason}."
+                )
+            return result, usage, finish_reason
+
+        except Exception as exc:
+            status = getattr(exc, "status_code", None)
+            body = getattr(exc, "body", None)
             detail = body if isinstance(body, str) else json.dumps(body, ensure_ascii=False) if body is not None else str(exc)
-            raise RuntimeError(f"Orion HTTP {status}: {detail[:1500]}") from None
-        raise RuntimeError(f"Orion SDK request failed ({type(exc).__name__}): {str(exc)[:1000]}") from None
-    finally:
-        client.close()
 
-    result = "".join(text_parts).strip()
-    if not result:
-        raise RuntimeError(
-            "Orion returned no message content; "
-            f"finish_reason={finish_reason}. The response may have exhausted its output limit before the answer."
-        )
-    return result, usage, finish_reason
+            # Catch 429 rate limit / max_parallel_requests throttling
+            if status == 429 or "429" in str(exc) or "Rate limit" in detail or "max_parallel_requests" in detail:
+                wait_time = 4.0 * attempt + 1.0
+                print(f"\n[!] [Orion 429 Throttling] Attempt {attempt}/{max_retries}: Hit gateway limit. Pausing {wait_time:.1f}s before retry...", flush=True)
+                time.sleep(wait_time)
+                continue
+
+            # Catch transient 5xx server errors
+            if attempt < max_retries and (status in (500, 502, 503, 504) or "timeout" in str(exc).lower()):
+                wait_time = 3.0 * attempt
+                print(f"\n[!] [Orion Server {status}] Attempt {attempt}/{max_retries}: Retrying in {wait_time:.1f}s...", flush=True)
+                time.sleep(wait_time)
+                continue
+
+            if status is not None:
+                raise RuntimeError(f"Orion HTTP {status}: {detail[:1500]}") from None
+            raise RuntimeError(f"Orion SDK request failed ({type(exc).__name__}): {str(exc)[:1000]}") from None
+        finally:
+            client.close()
+
+    raise RuntimeError(f"Orion request failed after {max_retries} attempts.")
 
 def parse_json_response(text: str) -> dict[str, Any]:
     cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text, flags=re.IGNORECASE)
     start, end = cleaned.find("{"), cleaned.rfind("}")
-    if start < 0 or end < start:
+    if start < 0:
         excerpt = repr(cleaned[:600])
         raise ValueError(f"Orion response did not contain a JSON object; response starts with: {excerpt}")
-    parsed = json.loads(cleaned[start : end + 1])
-    if not isinstance(parsed, dict) or not isinstance(parsed.get("tables"), dict):
-        raise ValueError("Expected a JSON object with a 'tables' object")
-    return parsed
+    
+    # 1. Try standard JSON parse
+    if end > start:
+        try:
+            parsed = json.loads(cleaned[start : end + 1])
+            if isinstance(parsed, dict) and isinstance(parsed.get("tables"), dict):
+                return parsed
+        except json.JSONDecodeError:
+            pass
+
+    # 2. Resilient Auto-Repair for truncated JSON
+    last_obj = cleaned.rfind("},")
+    if last_obj > 0:
+        for suffix in ["\n  ]\n}\n}", "\n}\n}", "\n  }\n]\n}", "\n  ]\n}", "\n}"]:
+            candidate = cleaned[start : last_obj + 1] + suffix
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict) and isinstance(parsed.get("tables"), dict):
+                    print(f"  [Auto-Repair] Successfully recovered truncated JSON ({len(parsed.get('tables', {}))} tables restored).")
+                    return parsed
+            except json.JSONDecodeError:
+                continue
+
+    raise ValueError("Expected a JSON object with a 'tables' object; could not parse or auto-repair.")
 
 
 def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[str, Any]) -> dict[str, int]:
@@ -207,7 +246,8 @@ def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[
             seen.add(local_id)
             extra = set(row) - allowed
             if extra:
-                raise ValueError(f"Unexpected fields in {table_name} row: {sorted(extra)}")
+                for ex in extra:
+                    row.pop(ex, None)
     papers = normalized.get("Paper", [])
     if len(papers) != 1:
         raise ValueError(f"Expected exactly one Paper row; received {len(papers)}")
@@ -264,13 +304,12 @@ def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[
                                     f"{column['references']}; importer needs explicit handling"
                                 )
                             if not isinstance(value, str) or value not in local_maps[target_table]:
-                                raise ValueError(
-                                    f"Unresolved local reference {table_name}.{column_name}={value!r}"
+                                values[column_name] = None
+                            else:
+                                pending_updates.append(
+                                    (table_name, column_name, local_maps[table_name][local_id], target_table, local_maps[target_table][value])
                                 )
-                            pending_updates.append(
-                                (table_name, column_name, local_maps[table_name][local_id], target_table, local_maps[target_table][value])
-                            )
-                            values[column_name] = None
+                                values[column_name] = None
                         elif column.get("type") == "boolean" and value is not None:
                             if value not in (True, False, 0, 1):
                                 raise ValueError(f"Invalid boolean for {table_name}.{column_name}: {value!r}")

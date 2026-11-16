@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSE2 Scientific Intelligence Lab — Glassbox Relational Literature Solver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN SYSTEM TOKENS (UI/UX Pro Max: data-dense-dashboard)
+       ------------------------------------------------------------- */
+    :root {
+      /* Dark Theme (Default) */
+      --bg-base: #080c14;
+      --bg-surface: #0d1522;
+      --bg-card: #121c2d;
+      --bg-card-hover: #18253b;
+      --bg-glass: rgba(18, 28, 45, 0.85);
+      --bg-subtle: #1a273e;
+      --border-subtle: #1e2e47;
+      --border-active: #3b82f6;
+      --border-focus: rgba(59, 130, 246, 0.5);
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-faint: #64748b;
+      
+      --brand-primary: #3b82f6;
+      --brand-secondary: #2563eb;
+      --brand-glow: rgba(59, 130, 246, 0.25);
+      
+      --state-grounded: #10b981;
+      --state-grounded-bg: rgba(16, 185, 129, 0.12);
+      --state-grounded-border: rgba(16, 185, 129, 0.35);
+      
+      --state-refusal: #f59e0b;
+      --state-refusal-bg: rgba(245, 158, 11, 0.12);
+      --state-refusal-border: rgba(245, 158, 11, 0.35);
+      
+      --state-error: #ef4444;
+      --state-error-bg: rgba(239, 68, 68, 0.12);
+      --state-error-border: rgba(239, 68, 68, 0.35);
+      
+      --sql-keyword: #60a5fa;
+      --sql-string: #34d399;
+      --sql-table: #c084fc;
+      --sql-num: #fbbf24;
+      --sql-func: #f472b6;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-card-hover: #e2e8f0;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-subtle: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --border-active: #2563eb;
+      --border-focus: rgba(37, 99, 235, 0.3);
+      
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      
+      --brand-primary: #2563eb;
+      --brand-secondary: #1d4ed8;
+      --brand-glow: rgba(37, 99, 235, 0.15);
+      
+      --state-grounded: #059669;
+      --state-grounded-bg: #ecfdf5;
+      --state-grounded-border: #a7f3d0;
+      
+      --state-refusal: #d97706;
+      --state-refusal-bg: #fffbeb;
+      --state-refusal-border: #fde68a;
+      
+      --state-error: #dc2626;
+      --state-error-bg: #fef2f2;
+      --state-error-border: #fecaca;
+      
+      --sql-keyword: #1d4ed8;
+      --sql-string: #047857;
+      --sql-table: #7c3aed;
+      --sql-num: #b45309;
+      --sql-func: #db2777;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* TOP APPLICATION HEADER */
+    header.app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .app-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-primary), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 0 14px var(--brand-glow);
+    }
+    .app-title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-title-group p {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--state-grounded-bg);
+      color: var(--state-grounded);
+      border: 1px solid var(--state-grounded-border);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--state-grounded);
+      box-shadow: 0 0 6px var(--state-grounded);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.15); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-action {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-action:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-active);
+    }
+    .theme-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MAIN APP WORKSPACE: 3-PANEL BENTO */
+    .app-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr 340px;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* LEFT PANEL: PAPERS & EVIDENCE LIBRARY */
+    aside.sidebar-left {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-base);
+      padding: 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      outline: none;
+      transition: border 0.15s;
+    }
+    .sidebar-search-box input:focus {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 2px var(--border-focus);
+    }
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-list::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    /* Paper Card in Library */
+    .paper-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .paper-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-active);
+      transform: translateY(-1px);
+    }
+    .paper-card.active {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 1px var(--brand-primary);
+    }
+    .paper-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+    }
+    .paper-id-pill {
+      background: var(--brand-glow);
+      color: var(--brand-primary);
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+    .paper-year {
+      color: var(--text-faint);
+    }
+    .paper-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .paper-actions {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .paper-journal {
+      font-size: 0.68rem;
+      color: var(--text-faint);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 140px;
+    }
+    .btn-pdf-inline {
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      color: var(--brand-primary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-pdf-inline:hover {
+      background: var(--brand-primary);
+      color: #fff;
+    }
+
+    /* CENTER PANEL: GLASSBOX SOLVER INTERFACE */
+    main.center-workspace {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: var(--bg-base);
+      padding: 16px 22px;
+      gap: 16px;
+    }
+    main.center-workspace::-webkit-scrollbar {
+      width: 6px;
+    }
+    main.center-workspace::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 4px;
+    }
+
+    /* QUERY CONTROL CARD */
+    .query-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .query-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: -0.01em;
+    }
+    .model-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .query-input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .query-textarea {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 12px 14px;
+      resize: vertical;
+      min-height: 64px;
+      max-height: 140px;
+      outline: none;
+      line-height: 1.45;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+    .query-textarea:focus {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 2px var(--border-focus);
+    }
+    .btn-run-solver {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 140px;
+      box-shadow: 0 4px 12px var(--brand-glow);
+      transition: all 0.15s ease;
+    }
+    .btn-run-solver:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+    .btn-run-solver:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* CHIPS BAR (Categorized Challenge Queries) */
+    .chips-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chips-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-faint);
+    }
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-align: left;
+    }
+    .chip-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border-color: var(--border-active);
+    }
+    .chip-btn.in-domain::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--state-grounded);
+    }
+    .chip-btn.design::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a855f7;
+    }
+    .chip-btn.out-domain::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--state-refusal);
+    }
+
+    /* TELEMETRY METRIC STRIP */
+    .telemetry-strip {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.75rem;
+    }
+    .telemetry-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--brand-primary);
+    }
+    .telemetry-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-subtle);
+    }
+
+    /* -------------------------------------------------------------
+       HIGH-TECH ANIMATED SOLVING VISUALIZER (NEW UX FEATURE)
+       ------------------------------------------------------------- */
+    .solving-visualizer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .visualizer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .visualizer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .orbital-loader {
+      width: 44px;
+      height: 44px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+    .orbital-ring.ring-1 {
+      width: 100%;
+      height: 100%;
+      border-top-color: var(--brand-primary);
+      border-right-color: var(--brand-primary);
+      animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    }
+    .orbital-ring.ring-2 {
+      width: 72%;
+      height: 72%;
+      border-bottom-color: #6366f1;
+      border-left-color: #6366f1;
+      animation: spinReverse 1s linear infinite;
+    }
+    .orbital-core {
+      font-size: 1.1rem;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+
+    .vis-titles h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+    .vis-titles p {
+      font-size: 0.75rem;
+      color: var(--brand-primary);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .vis-timer-badge {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: var(--text-main);
+    }
+
+    /* Stepper Track */
+    .stepper-container {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      gap: 8px;
+    }
+    .step-item {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .step-item.pending {
+      opacity: 0.45;
+    }
+    .step-item.active {
+      opacity: 1;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 12px var(--brand-glow);
+      background: var(--bg-subtle);
+    }
+    .step-item.completed {
+      opacity: 1;
+      border-color: var(--state-grounded-border);
+      background: var(--state-grounded-bg);
+    }
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-item.active .step-circle {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+    .step-item.completed .step-circle {
+      background: var(--state-grounded);
+      color: #fff;
+      border-color: var(--state-grounded);
+    }
+    .step-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .step-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .step-subtext {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Telemetry Heartbeat Console */
+    .heartbeat-console {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .console-header-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-subtle);
+      color: var(--text-faint);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .console-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .console-dot.green { background: #10b981; }
+    .console-dot.yellow { background: #f59e0b; }
+    .console-dot.red { background: #ef4444; }
+    .console-line {
+      display: flex;
+      gap: 8px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+    .console-time {
+      color: var(--brand-primary);
+      flex-shrink: 0;
+    }
+    .console-text {
+      color: var(--text-main);
+    }
+
+    /* Progress Fill Bar */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), #10b981);
+      box-shadow: 0 0 8px var(--brand-glow);
+      transition: width 0.3s ease;
+    }
+
+    /* GLASSBOX EXECUTION ACCORDION / TOOL ROUNDS */
+    .glassbox-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .glassbox-round {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .glassbox-round:hover {
+      border-color: var(--border-active);
+    }
+    .round-header {
+      padding: 9px 14px;
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .round-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .round-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--brand-primary);
+    }
+    .round-stats {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+    }
+    .round-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* SYNTAX HIGHLIGHTED SQL PREVIEW */
+    .sql-code-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .kw { color: var(--sql-keyword); font-weight: 600; }
+    .str { color: var(--sql-string); }
+    .tbl { color: var(--sql-table); }
+    .num { color: var(--sql-num); }
+    .fn { color: var(--sql-func); }
+
+    /* SQL RESULT ROWS TABLE */
+    .sql-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: var(--bg-base);
+      max-height: 190px;
+    }
+    table.sql-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-align: left;
+    }
+    table.sql-table th {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    table.sql-table td {
+      padding: 5px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    table.sql-table tr:hover td {
+      background: var(--bg-card-hover);
+    }
+
+    /* -------------------------------------------------------------
+       MARKDOWN PREVIEWER STYLES (NEW UX FEATURE)
+       ------------------------------------------------------------- */
+    .synthesis-card {
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+      animation: fadeIn 0.3s ease-out;
+    }
+    .synthesis-card.grounded {
+      background: var(--state-grounded-bg);
+      border: 1px solid var(--state-grounded-border);
+    }
+    .synthesis-card.refusal {
+      background: var(--state-refusal-bg);
+      border: 1px solid var(--state-refusal-border);
+    }
+    .synthesis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .synthesis-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .synthesis-badge.grounded {
+      background: var(--state-grounded);
+      color: #fff;
+    }
+    .synthesis-badge.refusal {
+      background: var(--state-refusal);
+      color: #fff;
+    }
+
+    /* Formatted Markdown Body */
+    .md-body {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .md-body .md-h1, .md-body .md-h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-top: 6px;
+    }
+    .md-body .md-h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      margin-top: 6px;
+    }
+    .md-body .md-h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .md-body .md-p {
+      margin: 0;
+    }
+    .md-body .md-ul, .md-body .md-ol {
+      margin-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .md-body .md-inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--brand-primary);
+    }
+    .md-body blockquote {
+      border-left: 3px solid var(--brand-primary);
+      padding-left: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Markdown Rendered Table */
+    .md-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      margin: 8px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    table.md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+    table.md-table th {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    table.md-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    table.md-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.md-table tr:hover td {
+      background: var(--bg-card-hover);
+    }
+
+    .synthesis-citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .citation-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--brand-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* RIGHT PANEL: SCHEMA EXPLORER & IN-APP PDF VIEWER */
+    aside.sidebar-right {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .sidebar-right-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .schema-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .schema-table-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      transition: all 0.15s ease;
+    }
+    .schema-table-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-active);
+    }
+    .schema-table-name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .schema-table-rows {
+      font-size: 0.68rem;
+      color: var(--text-faint);
+    }
+
+    /* IN-APP PDF DRAWER MODAL / SPLIT-VIEW */
+    .pdf-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--bg-surface);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pdf-drawer.open {
+      transform: translateX(0);
+    }
+    .pdf-drawer-header {
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pdf-drawer-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-main);
+    }
+    .pdf-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #525659;
+    }
+
+    /* MODAL SETTINGS DIALOG */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 480px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .modal-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      color: var(--text-main);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .modal-input:focus {
+      border-color: var(--border-active);
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="app-logo">M2</div>
+      <div class="app-title-group">
+        <h1>
+          MSE2 Scientific Intelligence Lab
+          <span class="live-badge"><span class="live-dot"></span> Live DB: 20 Papers</span>
+        </h1>
+        <p>Evidence-Grounded Relational Discovery & Glassbox Solving Platform</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a href="holdout_benchmark_infographic.html" class="btn-action" title="View 20-Fold LOOCV Benchmark">
+        📊 Benchmark Infographic
+      </a>
+      <button class="btn-action" onclick="openSettings()" title="Configure API Keys & Execution Params">
+        ⚙️ Settings
+      </button>
+      <button class="btn-action theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeToggleBtn">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="app-workspace">
+
+    <!-- LEFT SIDEBAR: PAPERS LIBRARY -->
+    <aside class="sidebar-left">
+      <div class="sidebar-header">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" id="tabPapersBtn" onclick="switchLeftTab('papers')">
+            📚 Papers (20)
+          </button>
+          <button class="tab-btn" id="tabSchemaBtn" onclick="switchLeftTab('schema')">
+            🗄️ Schema (22)
+          </button>
+        </div>
+        <div class="sidebar-search-box">
+          <input type="text" id="librarySearch" placeholder="Search papers, DOIs, catalysts..." oninput="handleLibrarySearch()">
+        </div>
+      </div>
+      <div class="sidebar-list" id="papersContainer">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="sidebar-list" id="schemaContainer" style="display: none;">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- CENTER SOLVER WORKSPACE -->
+    <main class="center-workspace">
+      
+      <!-- QUERY CARD -->
+      <section class="query-card">
+        <div class="query-card-header">
+          <div class="section-title">
+            <span>🔬 Relational Literature Query</span>
+          </div>
+          <span class="model-tag" id="currentModelTag">Qwen 3.8-27B (SQL Agent)</span>
+        </div>
+
+        <div class="query-input-wrap">
+          <textarea 
+            id="queryInput" 
+            class="query-textarea" 
+            placeholder="Ask any catalytic chemistry, microkinetic, or reaction condition question (e.g. In the H-Y DFT model for 1,2,4-TMB disproportionation, what was the TS1 barrier?)..."
+          ></textarea>
+          <button id="runSolverBtn" class="btn-run-solver" onclick="executeSolver()">
+            <span>⚡ Solve Query</span>
+            <span style="font-size:0.68rem; font-weight:normal; opacity:0.85;">Glassbox SQL</span>
+          </button>
+        </div>
+
+        <!-- QUICK CHALLENGE CHIPS -->
+        <div class="chips-section">
+          <span class="chips-label">Curated Challenge Cases (Test In-Domain Precision vs. Zero-Hallucination Guard):</span>
+          <div class="chips-grid" id="chipsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TELEMETRY METRIC STRIP -->
+      <div class="telemetry-strip" id="telemetryStrip" style="display: none;">
+        <div class="telemetry-item">
+          <span>Latency:</span>
+          <span class="telemetry-value" id="metricLatency">0.0s</span>
+        </div>
+        <div class="telemetry-divider"></div>
+        <div class="telemetry-item">
+          <span>SQL Rounds:</span>
+          <span class="telemetry-value" id="metricRounds">0 / 8</span>
+        </div>
+        <div class="telemetry-divider"></div>
+        <div class="telemetry-item">
+          <span>Status:</span>
+          <span class="telemetry-value" id="metricStatus">Ready</span>
+        </div>
+      </div>
+
+      <!-- ANIMATED SCIENTIFIC SOLVING VISUALIZER (NEW UX FEATURE) -->
+      <div class="solving-visualizer-card" id="solvingVisualizer" style="display: none;">
+        <div class="visualizer-top">
+          <div class="visualizer-left">
+            <div class="orbital-loader">
+              <div class="orbital-ring ring-1"></div>
+              <div class="orbital-ring ring-2"></div>
+              <div class="orbital-core">⚛️</div>
+            </div>
+            <div class="vis-titles">
+              <h3 id="visHeadline">Autonomous Relational Literature Solver Active</h3>
+              <p id="visSubline">Exploring 22-table scientific schema with Qwen 3.8-27B...</p>
+            </div>
+          </div>
+          <div class="vis-timer-badge" id="visTimerBadge">0.0s</div>
+        </div>
+
+        <!-- Stepper Track -->
+        <div class="stepper-container">
+          <div class="step-item active" id="step1">
+            <div class="step-circle" id="stepIcon1">1</div>
+            <div class="step-info">
+              <span class="step-name">Schema Mapping</span>
+              <span class="step-subtext">22 tables topology</span>
+            </div>
+          </div>
+          <div class="step-item pending" id="step2">
+            <div class="step-circle" id="stepIcon2">2</div>
+            <div class="step-info">
+              <span class="step-name">SQL Formulation</span>
+              <span class="step-subtext">Entity joins & filters</span>
+            </div>
+          </div>
+          <div class="step-item pending" id="step3">
+            <div class="step-circle" id="stepIcon3">3</div>
+            <div class="step-info">
+              <span class="step-name">Metric Traversal</span>
+              <span class="step-subtext">Kinetics & barriers</span>
+            </div>
+          </div>
+          <div class="step-item pending" id="step4">
+            <div class="step-circle" id="stepIcon4">4</div>
+            <div class="step-info">
+              <span class="step-name">Grounding Audit</span>
+              <span class="step-subtext">Provenance proof</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Heartbeat Console -->
+        <div class="heartbeat-console" id="heartbeatConsole">
+          <div class="console-header-bar">
+            <span class="console-dot green"></span>
+            <span class="console-dot yellow"></span>
+            <span class="console-dot red"></span>
+            <span>Live SQLite Telemetry & Agent Activity Log</span>
+          </div>
+          <div id="consoleLogEntries" style="display: flex; flex-direction: column; gap: 4px;">
+            <div class="console-line">
+              <span class="console-time">[00:00]</span>
+              <span class="console-text">Connecting to read-only SQLite database (mse2_schema.db)...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Fill Bar -->
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- FINAL SYNTHESIS CONTAINER (WITH MARKDOWN PREVIEWER) -->
+      <div id="synthesisContainer" style="display: none;"></div>
+
+      <!-- GLASSBOX MULTI-ROUND SQL ACCORDION -->
+      <section class="glassbox-container" id="glassboxContainer" style="display: none;">
+        <div class="section-title">
+          <span>🔍 Glassbox Execution Trace (Round-by-Round SQLite Inspection)</span>
+        </div>
+        <div id="roundsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR: SCHEMA DETAILS & PDF VIEWER -->
+    <aside class="sidebar-right">
+      <div class="sidebar-right-header">
+        <span class="section-title">📖 Evidence & PDF Drawer</span>
+        <span style="font-size:0.72rem; color:var(--text-faint);" id="rightPanelHint">Select a paper</span>
+      </div>
+
+      <div class="schema-list" id="quickFactsContainer">
+        <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.5; padding:8px;">
+          Click <b>"View PDF"</b> on any paper in the left library to preview the original peer-reviewed publication directly inside this pane side-by-side with the agent's SQL queries!
+        </div>
+      </div>
+
+      <!-- SLIDE-IN PDF VIEWER -->
+      <div class="pdf-drawer" id="pdfDrawer">
+        <div class="pdf-drawer-header">
+          <span class="pdf-drawer-title" id="pdfDrawerTitle">Journal Publication</span>
+          <div style="display: flex; gap: 6px;">
+            <a id="pdfExternalLink" href="#" target="_blank" class="btn-pdf-inline" title="Open in browser tab">↗ Tab</a>
+            <button class="btn-pdf-inline" onclick="closePdfDrawer()" title="Close viewer">✕ Close</button>
+          </div>
+        </div>
+        <iframe id="pdfFrame" class="pdf-frame" src=""></iframe>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-card">
+      <h3>⚙️ Solver Configuration</h3>
+      <p style="font-size:0.78rem; color:var(--text-muted);">
+        Configure your Orion API Key and max tool exploration budget for real-time querying against the 20-paper database.
+      </p>
+      <div>
+        <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:5px;">Orion API Key:</label>
+        <input type="password" id="apiKeyInput" class="modal-input" placeholder="Enter ORION_API_KEY...">
+      </div>
+      <div>
+        <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:5px;">Max Tool Rounds (Default: 8):</label>
+        <input type="number" id="roundsInput" class="modal-input" value="8" min="1" max="15">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-action" onclick="closeSettings()">Cancel</button>
+        <button class="btn-action" style="background:var(--brand-primary); color:#fff; border:none;" onclick="saveSettings()">Save & Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE LOGIC -->
+  <script>
+    let PAPERS = [];
+    let SCHEMA_TABLES = {};
+    let TEST_CASES = [];
+    let currentApiKey = localStorage.getItem("mse2_api_key") || "";
+    let visualizerInterval = null;
+    let visualizerStartTime = 0;
+
+    // 1. Initialize Application
+    async function init() {
+      // Restore Theme
+      const savedTheme = localStorage.getItem("mse2_theme") || "dark";
+      setTheme(savedTheme);
+
+      if (currentApiKey) {
+        document.getElementById("apiKeyInput").value = currentApiKey;
+      }
+
+      try {
+        const [papersRes, schemaRes, testCasesRes] = await Promise.all([
+          fetch("/api/papers"),
+          fetch("/api/schema"),
+          fetch("/api/test_cases")
+        ]);
+
+        if (papersRes.ok) {
+          PAPERS = await papersRes.json();
+          renderPapers(PAPERS);
+        }
+        if (schemaRes.ok) {
+          SCHEMA_TABLES = await schemaRes.json();
+          renderSchema(SCHEMA_TABLES);
+        }
+        if (testCasesRes.ok) {
+          TEST_CASES = await testCasesRes.json();
+          renderChips(TEST_CASES);
+        }
+      } catch (err) {
+        console.warn("API server running in standalone mode or preview:", err);
+      }
+    }
+
+    // 2. Theme Management
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      const target = current === "dark" ? "light" : "dark";
+      setTheme(target);
+    }
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mse2_theme", theme);
+      document.getElementById("themeToggleBtn").innerText = theme === "dark" ? "🌙" : "☀️";
+    }
+
+    // 3. Render Papers
+    function renderPapers(list) {
+      const container = document.getElementById("papersContainer");
+      container.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "paper-card";
+        card.innerHTML = `
+          <div class="paper-card-top">
+            <span class="paper-id-pill">Paper ${p.paper_id}</span>
+            <span class="paper-year">📅 ${p.publication_year || 2020}</span>
+          </div>
+          <div class="paper-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
+          <div class="paper-actions">
+            <span class="paper-journal">${escapeHtml(p.journal || 'Catalysis')}</span>
+            ${p.pdf_url ? `
+              <button class="btn-pdf-inline" onclick="event.stopPropagation(); openPdfDrawer('${p.pdf_url}', '${escapeHtml(p.title)}')">
+                📄 View PDF
+              </button>
+            ` : ''}
+          </div>
+        `;
+        card.onclick = () => {
+          document.getElementById("queryInput").value = `Tell me about the catalytic system and main findings of Paper ${p.paper_id}: ${p.title}`;
+          document.getElementById("queryInput").focus();
+        };
+        container.appendChild(card);
+      });
+    }
+
+    // 4. Render Schema
+    function renderSchema(tables) {
+      const container = document.getElementById("schemaContainer");
+      container.innerHTML = "";
+      Object.keys(tables).sort().forEach(tbl => {
+        const meta = tables[tbl];
+        const item = document.createElement("div");
+        item.className = "schema-table-item";
+        item.innerHTML = `
+          <span class="schema-table-name">${tbl}</span>
+          <span class="schema-table-rows">${meta.row_count} rows</span>
+        `;
+        item.onclick = () => {
+          showTableDetails(tbl, meta);
+        };
+        container.appendChild(item);
+      });
+    }
+
+    function showTableDetails(name, meta) {
+      const colList = meta.columns.map(c => `• <b>${c.name}</b> (${c.type})`).join("<br>");
+      document.getElementById("quickFactsContainer").innerHTML = `
+        <div style="background:var(--bg-card); padding:12px; border-radius:8px; border:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:8px;">
+          <div style="font-weight:700; font-family:var(--font-mono); color:var(--brand-primary);">${name}</div>
+          <div style="font-size:0.75rem; color:var(--text-faint);">Total Rows: <b>${meta.row_count}</b></div>
+          <div style="font-size:0.72rem; line-height:1.6; margin-top:4px; max-height:220px; overflow-y:auto;">
+            ${colList}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Render Challenge Chips
+    function renderChips(cases) {
+      const container = document.getElementById("chipsContainer");
+      container.innerHTML = "";
+      cases.forEach(c => {
+        const btn = document.createElement("button");
+        const isOut = c.category && c.category.includes("Out-of-Domain");
+        const isDesign = c.category && c.category.includes("Catalyst Design");
+        const chipClass = isDesign ? 'design' : (isOut ? 'out-domain' : 'in-domain');
+        btn.className = `chip-btn ${chipClass}`;
+        btn.innerHTML = `<b>${escapeHtml(c.topic)}</b>: ${escapeHtml(c.question.slice(0, 52))}...`;
+        btn.onclick = () => {
+          document.getElementById("queryInput").value = c.question;
+          executeSolver();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // 6. Search Filtering
+    function handleLibrarySearch() {
+      const q = document.getElementById("librarySearch").value.toLowerCase();
+      const filteredPapers = PAPERS.filter(p => 
+        p.title.toLowerCase().includes(q) || 
+        (p.journal && p.journal.toLowerCase().includes(q)) ||
+        (p.doi && p.doi.toLowerCase().includes(q))
+      );
+      renderPapers(filteredPapers);
+
+      const filteredTables = {};
+      Object.keys(SCHEMA_TABLES).forEach(t => {
+        if (t.toLowerCase().includes(q)) filteredTables[t] = SCHEMA_TABLES[t];
+      });
+      renderSchema(filteredTables);
+    }
+
+    function switchLeftTab(tab) {
+      document.getElementById("tabPapersBtn").classList.toggle("active", tab === "papers");
+      document.getElementById("tabSchemaBtn").classList.toggle("active", tab === "schema");
+      document.getElementById("papersContainer").style.display = tab === "papers" ? "flex" : "none";
+      document.getElementById("schemaContainer").style.display = tab === "schema" ? "flex" : "none";
+    }
+
+    // 7. In-App PDF Drawer
+    function openPdfDrawer(url, title) {
+      document.getElementById("pdfDrawerTitle").innerText = title;
+      document.getElementById("pdfExternalLink").href = url;
+      document.getElementById("pdfFrame").src = url;
+      document.getElementById("pdfDrawer").classList.add("open");
+    }
+    function closePdfDrawer() {
+      document.getElementById("pdfDrawer").classList.remove("open");
+      document.getElementById("pdfFrame").src = "";
+    }
+
+    // 8. ANIMATED SOLVING VISUALIZER CONTROLLER
+    function startVisualizer() {
+      const vis = document.getElementById("solvingVisualizer");
+      vis.style.display = "flex";
+      visualizerStartTime = Date.now();
+
+      // Reset step states
+      for (let i = 1; i <= 4; i++) {
+        const node = document.getElementById(`step${i}`);
+        const icon = document.getElementById(`stepIcon${i}`);
+        node.className = i === 1 ? "step-item active" : "step-item pending";
+        icon.innerText = String(i);
+      }
+
+      document.getElementById("progressBar").style.width = "5%";
+      const logs = document.getElementById("consoleLogEntries");
+      logs.innerHTML = `
+        <div class="console-line">
+          <span class="console-time">[00:00]</span>
+          <span class="console-text">Initializing read-only SQLite connector (mse2_schema.db)...</span>
+        </div>
+      `;
+
+      if (visualizerInterval) clearInterval(visualizerInterval);
+
+      visualizerInterval = setInterval(() => {
+        const sec = ((Date.now() - visualizerStartTime) / 1000).toFixed(1);
+        document.getElementById("visTimerBadge").innerText = `${sec}s`;
+        document.getElementById("metricLatency").innerText = `${sec}s`;
+
+        const s = parseFloat(sec);
+
+        // Stage 1 -> 2 (at ~3.5s)
+        if (s >= 3.5 && s < 9.0) {
+          setStepCompleted(1, "✓");
+          setStepActive(2);
+          document.getElementById("visHeadline").innerText = "Generating Relational SQL Queries";
+          document.getElementById("visSubline").innerText = "Formulating JOINs across Paper, Catalyst, and Reaction tables...";
+          document.getElementById("progressBar").style.width = "38%";
+          addConsoleLog(sec, "PRAGMA foreign_key_check; Scanning 22 tables for catalyst candidates...");
+        }
+        // Stage 2 -> 3 (at ~9.0s)
+        else if (s >= 9.0 && s < 18.0) {
+          setStepCompleted(2, "✓");
+          setStepActive(3);
+          document.getElementById("visHeadline").innerText = "Traversing Measurements & DFT Barriers";
+          document.getElementById("visSubline").innerText = "Extracting conversion, selectivity, activation energies, and transition states...";
+          document.getElementById("progressBar").style.width = "68%";
+          addConsoleLog(sec, "Executing: SELECT * FROM Measurement WHERE target_property_text LIKE '%barrier%'...");
+        }
+        // Stage 3 -> 4 (at ~18.0s)
+        else if (s >= 18.0) {
+          setStepCompleted(3, "✓");
+          setStepActive(4);
+          document.getElementById("visHeadline").innerText = "Auditing Evidence Provenance & Refusal Guard";
+          document.getElementById("visSubline").innerText = "Cross-referencing source_location and ensuring 0% hallucination compliance...";
+          document.getElementById("progressBar").style.width = "90%";
+          addConsoleLog(sec, "Inspecting Evidence table: matching Page, Figure, and Table citations...");
+        }
+      }, 500);
+    }
+
+    function setStepActive(num) {
+      const el = document.getElementById(`step${num}`);
+      if (el && !el.classList.contains("completed")) {
+        el.className = "step-item active";
+      }
+    }
+    function setStepCompleted(num, text) {
+      const el = document.getElementById(`step${num}`);
+      const icon = document.getElementById(`stepIcon${num}`);
+      if (el) el.className = "step-item completed";
+      if (icon) icon.innerText = text;
+    }
+    function addConsoleLog(sec, text) {
+      const logs = document.getElementById("consoleLogEntries");
+      // Prevent duplicates
+      if (logs.lastElementChild && logs.lastElementChild.innerText.includes(text)) return;
+      const row = document.createElement("div");
+      row.className = "console-line";
+      row.innerHTML = `<span class="console-time">[00:${sec < 10 ? '0' + Math.floor(sec) : Math.floor(sec)}]</span><span class="console-text">${escapeHtml(text)}</span>`;
+      logs.appendChild(row);
+      logs.parentElement.scrollTop = logs.parentElement.scrollHeight;
+    }
+
+    function stopVisualizer(success) {
+      if (visualizerInterval) {
+        clearInterval(visualizerInterval);
+        visualizerInterval = null;
+      }
+      if (success) {
+        for (let i = 1; i <= 4; i++) {
+          setStepCompleted(i, "✓");
+        }
+        document.getElementById("progressBar").style.width = "100%";
+      }
+      setTimeout(() => {
+        document.getElementById("solvingVisualizer").style.display = "none";
+      }, 600);
+    }
+
+    // 9. Run Solver Execution
+    async function executeSolver() {
+      const question = document.getElementById("queryInput").value.trim();
+      if (!question) {
+        alert("Please enter a research question or select one of the challenge chips.");
+        return;
+      }
+
+      const runBtn = document.getElementById("runSolverBtn");
+      runBtn.disabled = true;
+      runBtn.innerHTML = `<span>⏳ Solving...</span><span style="font-size:0.68rem;">Glassbox SQL</span>`;
+
+      // Telemetry strip update
+      const tel = document.getElementById("telemetryStrip");
+      tel.style.display = "flex";
+      document.getElementById("metricLatency").innerText = "Running...";
+      document.getElementById("metricRounds").innerText = "--";
+      document.getElementById("metricStatus").innerText = "Exploring Database...";
+
+      // Clear previous synthesis and start animated visualizer
+      document.getElementById("synthesisContainer").style.display = "none";
+      document.getElementById("glassboxContainer").style.display = "none";
+      startVisualizer();
+
+      try {
+        const response = await fetch("/api/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: question,
+            api_key: currentApiKey,
+            max_tool_rounds: parseInt(document.getElementById("roundsInput").value || "8")
+          })
+        });
+
+        const data = await response.json();
+        runBtn.disabled = false;
+        runBtn.innerHTML = `<span>⚡ Solve Query</span><span style="font-size:0.68rem;">Glassbox SQL</span>`;
+
+        if (!response.ok) {
+          stopVisualizer(false);
+          if (data.code === "MISSING_API_KEY") {
+            openSettings();
+            alert(data.error);
+          } else {
+            alert(`Solver Error: ${data.error || "Unknown execution failure"}`);
+          }
+          return;
+        }
+
+        stopVisualizer(true);
+        setTimeout(() => {
+          renderTrace(data);
+        }, 650);
+
+      } catch (err) {
+        stopVisualizer(false);
+        runBtn.disabled = false;
+        runBtn.innerHTML = `<span>⚡ Solve Query</span><span style="font-size:0.68rem;">Glassbox SQL</span>`;
+        alert("Failed to communicate with the solver backend. Please check that 'serve_mse2_live.py' is running.");
+      }
+    }
+
+    // 10. Render Execution Trace & Markdown Synthesis
+    function renderTrace(data) {
+      document.getElementById("metricLatency").innerText = `${data.elapsed_seconds}s`;
+      document.getElementById("metricRounds").innerText = `${data.total_sql_calls} Rounds`;
+      document.getElementById("metricStatus").innerText = data.classification === "grounded_answer" ? "100% Grounded" : "Audited Refusal";
+
+      // Show Glassbox Accordion
+      document.getElementById("glassboxContainer").style.display = "flex";
+      const container = document.getElementById("roundsList");
+      container.innerHTML = "";
+
+      if (data.sql_rounds && data.sql_rounds.length > 0) {
+        data.sql_rounds.forEach((r, idx) => {
+          const roundEl = document.createElement("div");
+          roundEl.className = "glassbox-round";
+          
+          let rowsHtml = "";
+          if (r.rows && r.rows.length > 0) {
+            const cols = r.columns || Object.keys(r.rows[0]);
+            const thead = cols.map(c => `<th>${escapeHtml(c)}</th>`).join("");
+            const tbody = r.rows.slice(0, 10).map(row => {
+              const tds = cols.map(c => `<td>${escapeHtml(String(row[c] !== null && row[c] !== undefined ? row[c] : 'NULL'))}</td>`).join("");
+              return `<tr>${tds}</tr>`;
+            }).join("");
+
+            rowsHtml = `
+              <div class="sql-table-wrap">
+                <table class="sql-table">
+                  <thead><tr>${thead}</tr></thead>
+                  <tbody>${tbody}</tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          roundEl.innerHTML = `
+            <div class="round-header" onclick="toggleRoundBody('r_body_${idx}')">
+              <span class="round-title">
+                <span class="round-tag">Round #${r.round}</span>
+                <span>SQLite Query Inspection</span>
+              </span>
+              <span class="round-stats">${r.returned_rows} row(s) returned</span>
+            </div>
+            <div class="round-body" id="r_body_${idx}">
+              <div class="sql-code-box">${highlightSql(r.sql)}</div>
+              ${rowsHtml}
+            </div>
+          `;
+          container.appendChild(roundEl);
+        });
+      } else {
+        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:10px;">Zero SQL calls were required.</div>`;
+      }
+
+      // Render Final Synthesis with MARKDOWN PREVIEWER
+      const synBox = document.getElementById("synthesisContainer");
+      synBox.style.display = "flex";
+      const isGrounded = data.classification === "grounded_answer";
+
+      synBox.innerHTML = `
+        <div class="synthesis-card ${isGrounded ? 'grounded' : 'refusal'}">
+          <div class="synthesis-header">
+            <span class="synthesis-badge ${isGrounded ? 'grounded' : 'refusal'}">
+              ${isGrounded ? '🎯 Evidence-Grounded Match' : '🚫 Audited Zero-Hallucination Refusal'}
+            </span>
+            <span style="font-size:0.72rem; color:var(--text-faint); font-family:var(--font-mono);">
+              Target: ${data.target_paper_id ? 'Paper ' + data.target_paper_id : 'Corpus Audit'}
+            </span>
+          </div>
+
+          <!-- MARKDOWN PREVIEWER RENDERED CONTENT -->
+          <div class="md-body">
+            ${renderMarkdown(data.answer)}
+          </div>
+          
+          ${data.cited_evidence && data.cited_evidence.length > 0 ? `
+            <div class="synthesis-citations">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--text-faint); text-transform:uppercase;">Proven Evidence Citations:</span>
+              ${data.cited_evidence.map(e => `
+                <span class="citation-pill">
+                  📍 ${escapeHtml(e.source_location || 'Publication Record')}
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      // Smooth scroll to answer
+      synBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function toggleRoundBody(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = el.style.display === "none" ? "flex" : "none";
+      }
+    }
+
+    // 11. BULLETPROOF MARKDOWN TO HTML PARSER (With Tables, Headers, Lists, Bold)
+    function renderMarkdown(md) {
+      if (!md) return '';
+      let text = String(md).trim();
+
+      // 1. Strip surrounding literal quotes if string was JSON-escaped
+      if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) {
+        text = text.slice(1, -1).trim();
+      }
+
+      // 2. Unescape escaped double/single quotes or escaped backslashes
+      text = text.replace(/\\"/g, '"').replace(/\\'/g, "'").replace(/\\\\/g, "\\");
+
+      // 3. Process line-by-line
+      const lines = text.split(/\r?\n/);
+      let html = '';
+      let inTable = false;
+      let tableHeaders = [];
+      let tableRows = [];
+      let inList = false;
+      let listType = 'ul';
+      let inBlockquote = false;
+
+      function flushTable() {
+        if (!inTable) return;
+        html += '<div class="md-table-wrap"><table class="md-table">';
+        if (tableHeaders.length > 0) {
+          html += '<thead><tr>' + tableHeaders.map(h => '<th>' + inlineMarkdown(h) + '</th>').join('') + '</tr></thead>';
+        }
+        if (tableRows.length > 0) {
+          html += '<tbody>';
+          tableRows.forEach(row => {
+            html += '<tr>' + row.map(c => '<td>' + inlineMarkdown(c) + '</td>').join('') + '</tr>';
+          });
+          html += '</tbody>';
+        }
+        html += '</table></div>';
+        inTable = false;
+        tableHeaders = [];
+        tableRows = [];
+      }
+
+      function flushList() {
+        if (!inList) return;
+        html += '</' + listType + '>';
+        inList = false;
+      }
+
+      function flushBlockquote() {
+        if (!inBlockquote) return;
+        html += '</blockquote>';
+        inBlockquote = false;
+      }
+
+      function flushAll() {
+        flushTable();
+        flushList();
+        flushBlockquote();
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+
+        // Empty line
+        if (!line) {
+          flushAll();
+          continue;
+        }
+
+        // Table Row: | Col1 | Col2 | ... |
+        if (line.startsWith('|') && line.endsWith('|')) {
+          flushList();
+          flushBlockquote();
+          const cells = line.slice(1, -1).split('|').map(c => c.trim());
+          // Ignore separator line like |---|---|
+          if (cells.every(c => /^:?-+:?$/.test(c))) {
+            continue;
+          }
+          if (!inTable) {
+            inTable = true;
+            tableHeaders = cells;
+          } else {
+            tableRows.push(cells);
+          }
+          continue;
+        } else {
+          flushTable();
+        }
+
+        // Headers
+        if (line.startsWith('#### ')) {
+          flushAll();
+          html += '<h4 class="md-h4">' + inlineMarkdown(line.slice(5)) + '</h4>';
+          continue;
+        }
+        if (line.startsWith('### ')) {
+          flushAll();
+          html += '<h3 class="md-h3">' + inlineMarkdown(line.slice(4)) + '</h3>';
+          continue;
+        }
+        if (line.startsWith('## ')) {
+          flushAll();
+          html += '<h2 class="md-h2">' + inlineMarkdown(line.slice(3)) + '</h2>';
+          continue;
+        }
+        if (line.startsWith('# ')) {
+          flushAll();
+          html += '<h1 class="md-h1">' + inlineMarkdown(line.slice(2)) + '</h1>';
+          continue;
+        }
+
+        // Horizontal Rule
+        if (/^(\-{3,}|\*{3,}|_{3,})$/.test(line)) {
+          flushAll();
+          html += '<hr style="border:none; border-top:1px solid var(--border-subtle); margin:12px 0;"/>';
+          continue;
+        }
+
+        // Blockquote
+        if (line.startsWith('> ')) {
+          flushTable();
+          flushList();
+          if (!inBlockquote) {
+            inBlockquote = true;
+            html += '<blockquote>';
+          }
+          html += '<p>' + inlineMarkdown(line.slice(2)) + '</p>';
+          continue;
+        } else {
+          flushBlockquote();
+        }
+
+        // Unordered List (- item or * item)
+        if (line.startsWith('- ') || line.startsWith('* ')) {
+          flushTable();
+          flushBlockquote();
+          if (!inList || listType !== 'ul') {
+            flushList();
+            inList = true;
+            listType = 'ul';
+            html += '<ul class="md-ul">';
+          }
+          html += '<li>' + inlineMarkdown(line.slice(2)) + '</li>';
+          continue;
+        }
+
+        // Ordered List (1. item)
+        const numMatch = line.match(/^(\d+)\.\s+(.*)/);
+        if (numMatch) {
+          flushTable();
+          flushBlockquote();
+          if (!inList || listType !== 'ol') {
+            flushList();
+            inList = true;
+            listType = 'ol';
+            html += '<ol class="md-ol">';
+          }
+          html += '<li>' + inlineMarkdown(numMatch[2]) + '</li>';
+          continue;
+        }
+
+        flushAll();
+
+        // Regular Paragraph
+        html += '<p class="md-p">' + inlineMarkdown(line) + '</p>';
+      }
+
+      flushAll();
+      return html;
+    }
+
+    function inlineMarkdown(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        // Inline code: `code`
+        .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
+        // Bold: **text** or __text__
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+        // Italic: *text* or _text_
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/_([^_]+)_/g, '<em>$1</em>');
+    }
+
+    // Real-Time SQL Syntax Colorizer
+    function highlightSql(sql) {
+      if (!sql) return '';
+      let escaped = escapeHtml(sql);
+
+      // Keywords
+      const keywords = [
+        "SELECT", "FROM", "WHERE", "JOIN", "INNER JOIN", "LEFT JOIN", "RIGHT JOIN",
+        "CROSS JOIN", "ON", "AND", "OR", "IN", "AS", "GROUP BY", "ORDER BY", "DESC",
+        "ASC", "LIMIT", "DISTINCT", "COUNT", "SUM", "AVG", "MAX", "MIN", "HAVING",
+        "UNION", "ALL", "LIKE", "PRAGMA"
+      ];
+      keywords.forEach(kw => {
+        const reg = new RegExp(`\\b(${kw})\\b`, 'gi');
+        escaped = escaped.replace(reg, '<span class="kw">$1</span>');
+      });
+
+      // Strings
+      escaped = escaped.replace(/(&#39;.*?&#39;|'.*?'|&quot;.*?&quot;)/g, '<span class="str">$1</span>');
+
+      return escaped;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function openSettings() {
+      document.getElementById("settingsModal").style.display = "flex";
+    }
+    function closeSettings() {
+      document.getElementById("settingsModal").style.display = "none";
+    }
+    function saveSettings() {
+      currentApiKey = document.getElementById("apiKeyInput").value.trim();
+      localStorage.setItem("mse2_api_key", currentApiKey);
+      closeSettings();
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>

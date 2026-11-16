@@ -1,0 +1,826 @@
+[Page 1]
+This is an Accepted Manuscript, which has been through the  
+Royal Society of Chemistry peer review process and has been 
+accepted for publication.
+Accepted Manuscripts are published online shortly after 
+acceptance, before technical editing, formatting and proof reading. 
+Using this free service, authors can make their results available 
+to the community, in citable form, before we publish the edited 
+article. We will replace this Accepted Manuscript with the edited 
+and formatted Advance Article as soon as it is available.
+You can find more information about Accepted Manuscripts in the 
+author guidelines.
+Please note that technical editing may introduce minor changes 
+to the text and/or graphics, which may alter content. The journal’s 
+standard Terms & Conditions and the ethical guidelines, outlined 
+in our author and reviewer resource centre, still apply. In no 
+event shall the Royal Society of Chemistry be held responsible 
+for any errors or omissions in this Accepted Manuscript or any 
+consequences arising from the use of any information it contains. 
+Accepted Manuscript
+rsc.li/pccp
+PCCP
+Physical Chemistry Chemical Physics
+www.rsc.org/pccp
+ISSN 1463-9076
+PERSPECTIVE
+Darya Radziuk and Helmuth Möhwald
+Ultrasonically treated liquid interfaces for progress in cleaning and 
+separation processes
+Volume 18 Number 1 7 January 2016 Pages 1–636
+PCCP
+View Article Online
+View Journal
+This article can be cited before page numbers have been issued, to do this please use:  X. Dong, J. Lu, Y.
+Yu and M. Zhang, Phys. Chem. Chem. Phys., 2018, DOI: 10.1039/C7CP08620B.
+
+[Page 2]
+A DFT study on Zr-SBA-15 catalyzed ethanol to 
+1, 3-butadiene 
+Jia Lu a,b  Xiuqin Dong a,b Yingzhe Yu a,b Minhua Zhang a,b, * 
+a Key Laboratory for Green Chemical Technology of Ministry of Education, R&D 
+Center for Petrochemical Technology, Tianjin University, Tianjin 300072, P. R. China 
+b Collaborative Innovation Center of Chemical Science and Engineering (Tianjin), 
+Tianjin 300072, P. R. China 
+*Corresponding author 
+Tel: +86-22-27405972 
+Fax: +86-22-27406119 
+E-mail address: mhzhang@tju.edu.cn 
+ 
+Abstract  
+Density functional theory (DFT) calculations have been used to elucidate the 
+influence of the surface properties of Zr-SBA-15 on the conversion of ethanol to 1, 
+3-butadiene on the molecular level. To identify the critical reactive intermediates of 
+ethanol catalysis to catalytically form 1, 3-butadiene on Zr-SBA-15 surface, the model 
+of Zr-SBA-15 was built firstly. The overall enthalpy energy surface was explored for 
+the highly-debated reaction mechanisms, including Toussaint’s aldol condensation 
+mechanism and Fripiat’s Prins mechanism. It was found that ethanol dehydration to 
+form ethylene possessed lower energy barrier than dehydrogenation to yield 
+acetaldehyde, which means they are competing reactive pathways. C-C bond coupling 
+to form acetaldol (3-hydroxybutanal) is preceded with 2.15 eV forward reaction 
+barrier. Direct reaction of ethylene and acetaldehyde proceeds with a free energy 
+barrier of  2.90 eV suggesting that Prins condensation is hardly carried out. The 
+results here provide a first glimpse into the overall 1,3-butadiene formation 
+mechanism on Zr-SBA-15 reactive sites in light of the two discussing variety of the 
+proposed mechanistic pathways mostly based on conventional homogenous organic 
+chemistry reactions. 
+Keywords: ethanol; 1, 3-butadiene; Zr-SBA-15; DFT 
+1. Introduction  
+1, 3-butadiene, one of the most important olefins, can be used as an intermediate 
+for rubber synthesis via substitution, polymerization, and cyclization reactions.[1-3] 
+Traditionally, 1,3-butadiene can be produced as a side-product in steam cracking 
+process.[4] In addition to that, oxidizing butene is considered as another route to 
+produce 1,3-butadiene.[1, 5] However, these two methods may cause huge 
+environmental pollution, and the petroleum resources are also limited. Therefore, it is 
+crucial to find ways to produce 1, 3-butadiene from the renewable resources. It is 
+well-known that ethanol is an environment-friendly and sustainable alternative to the 
+polluted use of crude oil.[6, 7] So producing 1, 3-butadiene from ethanolhas attracted 
+Page 1 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 3]
+attention due to the increasing use of bioethanol as a biofuel and the lack of 1, 
+3-butadiene.[1, 2, 8] 
+Formation of 1, 3-butadiene from ethanol is expressed by the following overall 
+stoichiometric reaction:  
+2CH3CH2OH → CH2=CH-CH=CH2 + 2H2O + H2 (1) 
+This conversion consists of a series of successive reactions. The yield and 
+selectivity of 1, 3-butadiene are generally influenced by the production processes, 
+reaction conditions and the choice of catalyst. The acidic and basic property of 
+catalyst and its corresponding number and strength are the crucial factors in this 
+reaction [9-11]. The Ostromislensky[12] and the Lebedev process[13] were developed 
+last century. So far, various materials have been tested as catalysts to perform this 
+reaction[1-5, 8, 9, 11] and the most promising results have been achieved with silica 
+as the support[1]. The catalyst performance was found to be strongly influenced by 
+the type of catalyst support[14]. The mesoporous silica SBA-15 has been postulated 
+as a promising catalyst support due to its distinguished structures and properties[15, 
+16]. On the one hand, SBA-15 modified by transition metal oxides has shown high 
+activity and selectivity in catalysis[17]. On the other hand, it was found that the 
+effective heterogeneous materials for the formation of 1,3-butadiene from ethanol are 
+those containing isolated Lewis acid centers, such as zeolites substituted by Sn- or Zr- 
+[18].   
+The unique porous structure of the material, in combination with the Zr Lewis 
+acid sites, brings about a remarkable catalytic performance in many important 
+industrial processes,[19-22] including the formation of 1,3-butadiene from ethanol.[21, 
+22] It was found that SBA-15-supported catalyst possessed better longevity and 
+reactivity than other porous silica supported ones, because SBA-15 with large pore 
+size is harder to be coked by deactivation .[23] Coming in pairs instead of singly, The 
+SBA-15 modified through isomorphic substitutions shows better acidic properties on 
+the surface and better dispersion of supported active phases.[15] Thus, Zr-SBA-15 
+results in an unrivaled catalytic performance in a number of important industrial 
+processes. 
+The reaction mechanism and the determination of the key reaction steps leading 
+to the target product are important in designing high performance catalysts. There has 
+been substantial work on the reaction mechanism.[5, 11, 21, 24-26] , and the generally 
+accepted catalytic mechanisms were proposed by Toussaint and Fripiat,[26] as shown 
+in Fig. 1 and Fig.2. In this paper, dehydrogenation of ethanol to acetaldehyde, aldol 
+condensation and Meerwein–Ponndorf–Verley–Oppenauer (MPVO) reduction of 
+crotonaldehyde with ethanol, were considered as the key reaction steps in the 
+beginning. Then we studied the ethanol dehydration and Prins condensation. We 
+aimed to elucidate the detailed mechanism of the key reaction steps and understand 
+both the role and the nature of the active sites. 
+The overview of the reaction network is depicited in Fig.1 and Fig.2. In order to 
+express clearly, the elementary steps listed in Fig.1 are numbered, and we used these 
+Page 2 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 4]
+numbers to reference the appropriate reaction in the discussion. 
+ 
+ 
+Fig.1 The elementary steps (R1-16) 
+Page 3 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 5]
+Fig.2 The reaction mechanisms proposed for ethanol to 1,3-butadiene:Toussaint’s mechanism 
+(the left:R1-R6, R12,R13-R15), Fripiat’s Prins mechanism (the right:R1,R2,R7,R11,R16) 
+Motivated by the need of rational design of novel supports for the formation of 1, 
+3-butadiene, here we reported DFT calculations to study the structural properties on 
+SBA-15 surface with Zr substitution. In earlier works, the DFT method has been used 
+for studying Sn-beta and Zr-beta zeolites,[18, 22] and it was indicated that the catalyst 
+with open sites are much more active than fully integrated framework. Rather than 
+modeling of diffusion or confinement effects inside the pore structure, this work 
+focuses on studying the atomistic level structural properties on the surface, so only the 
+pore surface was modeled in our study. In this work, the flat film models with 
+periodic boundary conditions (PBC) were used to model the SBA-15 pore surface, 
+and similar observations were made previously on Al-SBA-15 and Ti-SBA-15.[15] 
+Key reactions in 1, 3-butadiene synthesis on the Zr-SBA-15 surface were studied and 
+all the transition states had a single imaginary frequency. This work willimprove the 
+comprehension of the catalytic mechanism of 1, 3-butadiene formation over 
+Zr-SBA-15 on the molecular level and provide theoretical guidance for further 
+applications and development of efficient commercial catalysts. 
+Page 4 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 6]
+2. Computational models and methods 
+2.1. Computational surface models 
+  
+    
+ 
+Fig. 3 Structures of the Zr-SBA-15 model used in the computational study 
+A periodic film of hydroxylated amorphous silica has been used, as shown in Fig. 
+3.[27] The structure was taken from earlier works, and details of its structural 
+characterization are published in these works.[15, 28] In addition, Wang et al.[16] 
+systematically studied the geometries of silica rings in SBA-15, and found that 
+6-membered ring and 5-membered ring were the main structural elements. Given that 
+the catalyst with open sites are much more active, the Si atom, which is substituted by 
+Zr atom, was surrounded by 6-membered and 5-membered rings and attached by one 
+hydroxyl. The unit cell dimensions are 17.6 Å × 12.8 Å × 25.2 Å. The total number of 
+atoms is 120 (ZrSi26O67H26).  
+2.2. Computational details 
+The DFT calculations were performed using the program package Dmol3 in the 
+Materials Studio of Acelrys Inc. The generalized gradient approximation (GGA) with 
+the Perdew– Burke–Ernzerhof (PBE) functional was used to describe the exchange 
+Page 5 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 7]
+and correlation potential and the basis set was set as double numerical plus (DNP). To 
+maintain the balance between the computational efficiency and accuracy, the core 
+treatment was set to DFT Semi-core Pseudo-potential (DSPP). A generalized 
+Gaussian smearing technique with the default smearing width of 0.005 Ha was used to 
+accelerate convergence. The convergence standard of the electron density was 1.0 × 
+10−6 eV and the geometry was optimized until the force on each atom was less than 
+0.004 Ha Å−1 .The k-point sampling consists of 3 × 3 × 1 Monkhorst–Pack points. The 
+convergence criteria for self-consistent field (SCF) and energy were set as 1.0 × 10-6 
+Ha and 2.0 × 10-5 Ha. The global cut-off was set as 5.3 Å. 
+The complete linear synchronous transit/quadratic synchronous transition 
+(LST/QST) method was used to search transition states (TS) of reactions. The 
+adsorption energy Eads is defined as:  
+  
+Eads = Eabs+s - Es – Eabs 
+ 
+Where Eabs+s, Es and Eabs are the total energy of adsorbates, the bare catalyst 
+surface and the free adsorbates on Zr-SBA-15 surface, respectively. 
+The activation barrier Ea and reaction energy ∆E are defined as: 
+Ea = E(TS) - E(IS) 
+∆E = E(FS) - E(IS) 
+Where E(IS), E(TS) and E(FS) refer to the total energy of the initial, transition 
+and final states, respectively. Positive value of ∆E represents endothermic reaction. 
+3. Results and discussion 
+3.1. Adsorption geometries and energies 
+Here we focus on the energetic features of all intermediates involved in 
+Toussaint’s  and Fripiat’s Prins mechanism. The geometry structures of them were 
+illustrated in Fig. 4 and Fig. 5 , Fig. 6. 
+The adsorption of alcohol and aldehyde have been studied in previous works. It 
+is shown that the O atom of alcohol and aldehyde prefers to adsorb on the active site. 
+CH3CH2OH and CH3CHO adsorb through their oxygen in the alcohol group on the 
+Lewis acidic Zr site. In the superscript, we use a site identifier to indicate on which 
+type of site an adsorbate sits (e.g., CH3CH2OHZr indicates CH3CH2OH sits on the Zr 
+site). As seen in Fig. 4.   
+Page 6 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 8]
+(a)                       (b) 
+    
+ 
+                      (c) 
+Fig. 4 The adsorption of alcohol and aldehyde on the Lewis acidic Zr site: (a) 
+CH3CH2OHZr (b) CH3CHOZr+CH3CHOOa (c) CH3CHCHCHOZr+CH3CH2OHZr 
+ 
+   
+    
+ 
+Fig. 5. The adsorption of intermediates of ethanol conversion on the Lewis acidic 
+Zr site: (a) CH3CH2OZr + HOa (b) CH3CH2OZr + HOb (c) CH3CH2
+Ob+OHZr 
+ 
+Fig. 6 The adsorption of intermediates of MPVO reduction on the Lewis acidic Zr site: 
+CH3CHCHCHOZr+CH3CH2OZr+ HOa 
+To examine the energetic preference of these adsorbates formation from ethanol, 
+we use one gas-phase ethanol molecule as the reference state in Fig. 5. CH3CH2OZr + 
+Page 7 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 9]
+HOa is more stable than CH3CH2OHgas by 0.99 eV, while CH3CH2OZr + HOb is more 
+stable than CH3CH2OHgas by 0.87 eV. CH3CH2
+Ob+OHZr is not as stable as the first two 
+kinds of configurations but is still stable compared to CH3CH2OHgas (0.71eV). In Fig. 
+6, one gas-phase ethanol and one gas-phase aldehyde are used as the reference state. 
+The 
+CH3CHOZr+CH3CH2OZr+HOa 
+adsorbed 
+state 
+is 
+similar 
+to 
+CH3CHCHCHOZr+CH3CH2OHZr and is greatly more stable than CH3CHCHCHOgas 
++CH3CHOgas by 2.19 eV. Which means that CH3CH2OZr+HOa becomes more stable 
+after coadsorbing with CH3CHCHCHO.  
+3.2. Ethanol dehydrogenation 
+For acetaldehyde formation, both of αC-H and O-H scission of ethanol were 
+explored and αC-H scission was found impossible because CH3CHOHZr is unstable 
+and can not form. Multiple attempts to locate transition states for αC-H scission were 
+unsuccessful. Reactions involving O-H scission (R1and R2) were found to be 
+endothermic. R1 needs to overcome a barrier of 1.27 eV and adsorbs 0.54 eV of heat, 
+whereas for R2 the barrier is 1.03 eV and the reaction energy is 0.66 eV. 
+To convert ethanol to acetaldehyde, the αC-H bond of ethanol must be broken. It 
+was found that the H atom of αC-H can not stay at Oa or Ob sites. Then R3-R6 were 
+explored. For the H atom of αC-H, adsorbing on the Zr atom was exhibited by R3 and 
+R4. In R5 and R6, the H atom of αC-H goes to form a new bond with the H atom 
+adsorbed on Oa or Ob sites. To have an intuitive feeling for the differences between 
+these reactions, the configurations of the initial states, transition states and final states 
+and energy profiles of acetaldehyde from Ethanol on Zr-SBA-15 surface are shown in 
+Fig. 7.  
+  
+   
+ 
+(a)IS of R1                 (b)TS of R1                (c)FS of R1 
+  
+  
+ 
+(d)IS of R2                 (e)TS of R2                (f)FS of R2 
+Page 8 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 10]
+(g)IS of R3                 (h)TS of R3                (i)FS of R3 
+   
+  
+ 
+(j)IS of R4                 (k)TS of R4                (l)FS of R4 
+    
+   
+ 
+(m)IS of R5                 (n)TS of R5                (o)FS of R5 
+  
+  
+ 
+(p)IS of R6                 (q)TS of R6                (r)FS of R6 
+Page 9 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 11]
+Fig. 7 Geometric structures of the initial state (IS), transition state (TS), and final state (FS) and 
+energy profiles of acetaldehyde from Ethanol on Zr-SBA-15 surface.  
+In the previous discussion, we calculated the activation barriers of all the 
+intermediate steps of ethanol dehydrogenation. Among them, we can see that the O-H 
+scission has two pathways and they are comparable. The second step, which is the 
+break of αC-H bond, were designed as R3, R4, R5 and R6. It is obvious that R5 and 
+R6 are more likely to happen than R3 and R4. Therefore, we can conclude that 
+ethanol prefers to form H2 while dehydrogenating on the surface of Zr-SBA-15. So 
+the complex reaction network of ethanol dehydrogenation can be simplified into one 
+possible pathway: R1→R5. 
+3.3. Ethanol dehydration 
+For ethanol dehydration, we focus firstly on R7. In R7, there is no initial O-H 
+scission, ethylene and H2OZr form directly from ethanol with a barrier of 2.49 eV. As 
+for the pathways of “R1→R8” and “R2→R9”, the O-H bond breaks to form 
+CH3CH2OZr firstly, then the βH transferred to the O of CH3CH2OZr while the C-O bond 
+is broken. In this section, multiple attempts to locate transition states for βH adsorbing 
+on Oa or Ob sites were unsuccessful. So βC-H breaking to Oa or Ob sites were not 
+displayed and discussed. In the pathway of R10→R11, the C-O bond first breaks with 
+a barrier of 3.4 eV, and βC-H scission occurs subsequently with a barrier of 1.82 eV. 
+The configurations of the initial states, transition states and final states and energy 
+profiles obtained through the transition-state search of ethanol dehydration are shown 
+in Fig. 8. 
+   
+  
+ 
+Page 10 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 12]
+(a)IS of R7                 (b)TS of R7                (c)FS of R7 
+  
+   
+ 
+(d)IS of R8                 (e)TS of R8                (f)FS of R8 
+    
+  
+ 
+(g)IS of R9                 (h)TS of R9                (i)FS of R9 
+  
+  
+ 
+(j)IS of R10                 (k)TS of R10                (l)FS of R10 
+ 
+ 
+ 
+(m)IS of R11                 (n)TS of R11                (o)FS of R11 
+Page 11 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 13]
+Fig. 8 Geometric structures of the initial state (IS), transition state (TS), and final state (FS) and 
+energy profiles of ethylene from Ethanol on Zr-SBA-15 surface 
+ As we can see from the profiles, the breaking of C-O bond is extremely difficult 
+for the barrier is 3.4 eV. So here we considered the O-H scission as the first step of 
+ethanol dehydration. When it comes to the second step, we noticed that the barrier of 
+R9 is much higher than that of R8. Compared with R7, the pathway of R1→R8 is 
+more likely to happen because of the lower barrier. After the energy barrier 
+comparison, we found that R1→R8 is the most possible pathway of ethanol 
+dehydration. 
+3.4. Aldol condensation 
+Aldol condensation has been widely investigated[29-31], and an alternative 
+mechanism that absence of the extra enolization step was demonstrated to be 
+reasonable because of the LUMO of Zr site is a dz2 orbital[29]. The OH group of Zr 
+site was involved in this reaction mechanism. At the beginning of the reaction, the two 
+acetaldehyde molecules were absorbed on different sites: one was absorbed directly 
+on the Zr site, the other formed a complex hydrogen bond with the OH group of the 
+Zr site and the α-H of the first aldehyde molecule. It can be seen from the TS state, the 
+α-H of the first aldehyde molecule was abstracted by the O of the second 
+acetaldehyde. In the end, 3-hydroxybutanal was formed.  
+   
+   
+ 
+(a)IS of R12                 (b)TS of R12                (c)FS of R12 
+Page 12 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 14]
+Fig. 9 Geometric structures of the initial state (IS), transition state (TS), and final state (FS) and 
+energy profiles of R12 on Zr-SBA-15 surface 
+As can be seen from the energy profiles, the energy barrier of aldol condensation 
+is 2.15 eV, which indicates that it is advantageous thermodynamically. 
+The reaction mechanism for the homogeneously catalyzed aldol reaction is still 
+puzzling. In the generally accepted mechanism, the lone pair of carbonyl O interacts 
+with the Lewis-acid Zr site while the a-H interacts with the nearest neighboring 
+Lewis-base O, and forming an enolate-like species adsorbed at the Lewis acid site. 
+[31] So here we calculate and discuss this suggested mechanism to clarify the 
+mechanism acetaldehyde condensation. In order to express clearly, the elementary 
+steps are listed as R12’-1 ( CH3CH2OZr → CH2CH2OZr + HOb ) and 
+R12’-2( CH2CH2OZr + HOb CH3CH2OZr → CH3CHO(OH)CH2CHOZr).  
+At the beginning of the reaction, the acetaldehyde molecule is co-absorbed on 
+the Zr site. Then the α-H of formaldehyde is abstracted by the O basic site of 
+framework Zr−O−Si fragment, forming an Si−OH group and a metal-coordinated 
+enolate. After that, one adsorbed formaldehyde and one enolate are able to bind to the 
+Zr site forming a six-membered ring complex transition state. In the end, 
+3-hydroxybutanal was formed. 
+  
+   
+ 
+(a)IS of R12’-1              (b)TS of R12’-1            (c)FS of R12’-1 
+Page 13 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 15]
+(d)IS of R12’-2              (e)TS of R12’-2            (f)FS of R12’-2 
+ 
+Fig. 10 Geometric structures of the initial state (IS), transition state (TS), and final state (FS) 
+and energy profiles of step-by-step aldol condensation on Zr-SBA-15 surface 
+As can be seen from the energy profiles, the abstraction of α-H is the key step, 
+and the energy barrier is 2.66 eV. The results means that the enolization pathway 
+requires overcoming very large transition state barrier, which renders this reaction 
+mechanism unlikely. Compared with the alternative mechanism that absence of the 
+extra enolization step, the latter seems more possible. This results agree well with the 
+previous study.[32] 
+ 
+3.5. MPVO reduction of 2-butenal and acetaldehyde 
+The mechanism of the MPV reduction catalyzed by Zr-beta zeolite has been 
+investigated by Mercedes Boronat et.al through computer simulations[20]. Finally, the 
+computational study indicates that the mechanism of Zr-beta catalysis involves the 
+following steps: at first, both of the reactants adsorbed on the Zr site, followed by the 
+deprotonation of the alcohol, hydride shifting through a six-membered cyclic 
+transition state, and proton transferring from the catalyst. In the end, products 
+exchanged. The energy profile of MPVO reduction has been displayed in Fig.11 It is 
+obvious that the second step is the key step compared with the other two steps for it 
+Page 14 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 16]
+needs to overcome the highest activation barrier.  
+  
+ 
+  
+(a)IS of R13                 (b)TS of R13                (c)FS of R13 
+  
+  
+  
+(d)IS of R14                 (e)TS of R14                (f)FS of R14 
+  
+  
+ 
+(g)IS of R15                 (h)TS of R15                (i)FS of R15 
+ 
+Fig. 11 Geometric structures of the initial state (IS), transition state (TS), and final state (FS) and 
+energy profiles of MPVO reduction on Zr-SBA-15 surface 
+According to the data we calculated, we can see that the activation barriers are 
+Page 15 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 17]
+consistent with former theoretical results. The three steps need to overcome barriers 
+of 0.02 eV, 2.14 eV and 0.49 eV, respectively, which means the second step is the 
+most important and difficult for MPVO reduction of 2-butenal and acetaldehyde.  
+3.6. Prins condensation 
+Our data shown in Fig. 6 and Fig. 7 suggest that on Zr-SBA-15 the ethylene 
+formation from ethanol will compete with the formation of acetaldehyde. Prins 
+condensation is one of the early proposed mechanisms for the formation of 1, 
+3-butadiene from ethanol. The configurations of the initial state, transition state and 
+final state are shown in Fig.11 whereas the energy profiles are displayed in Fig.12 The 
+reaction needs to overcome a barrier of 2.90 eV, and will release 0.60 eV of heat.  
+    
+    
+ 
+(a)IS of R16                (b)TS of R16              (c)FS of R16 
+ 
+Fig.12  Geometric structures of the initial state (IS), transition state (TS), and final state (FS) and 
+energy profiles of MPV reduction on Zr-SBA-15 surface 
+3.7. Comparison of ethanol dehydrogenation and dehydration 
+On the surface of Zr-SBA-15, the reaction of ethanol dehydrogenation through 
+R1→R5 is most reasonable, when compared with the ethanol dehydration through R1
+→R8,we found that they were comparable reactions from ethanol on Zr-SBA-15. 
+Both of the reactions begin with the hydroxyl dehydrogenation of ethanol (R1). 
+And it shows that ethanol dehydrogenation is energy preferable to dehydration. So we 
+came into the conclusion that ethanol dehydrogenation will happen more easily than 
+Page 16 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 18]
+dehydration. 
+3.8. Comparison of the two proposed mechanisms 
+In order to directly compare and perceive the difficulty of each mechanism 
+through the senses, energy profiles of various steps of 1, 3-butadiene formation from 
+ethanol on Zr-SBA-15 are shown in Fig.13. 
+ 
+Fig 13 Energy profiles of the conversion of ethanol to 1, 3-butadiene on Zr-SBA-15
+Page 17 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 19]
+According to the data we calculated, we can see that the activation energy 
+barriers of Toussaint’s mechanism are lower than those of Fripiat’s Prins mechanism. 
+It seems that the steps of Toussaint’s mechanism are easier to happen than Fripiat’s 
+Prins mechanism. In this case, we conclude that the Toussaint’s mechanism is more 
+possible than Fripiat’s Prins mechanism on Zr-SBA-15. 
+3.9  The role of the Zr Lewis acidity 
+ 
+     
+ 
+(a)                         (b) 
+Fig.14 The adsorption of formaldehyde and ethanol on the Lewis acidic: (a) CH3CH2OHZr (b) 
+CH3CHOZr  
+From the figure we can see that the distance between the O atom of the 
+absorbed species and Zr-SBA-15 is close because of interaction. The adsorption 
+energy of formaldehyde and ethanol on Zr-SBA-15 are 1.11 eV and 1.53 eV, 
+respectively. The adsorption energy on Zr-SBA-15 is far greater than that on SiO2 [], 
+which means that there is a strong interaction between the absorbed species and 
+Zr-SBA-15. 
+The structural parameters of formaldehyde and ethanol before and after 
+adsorption are shown in table 1. As can be seen from table 1, the adsorption structure 
+parameters of the adsorbates have been greatly changed. The covalent bonds between 
+the carbon and oxygen atoms in the adsorbate are both extended. It shows that, clearly, 
+the C-O bonds have been activated after adsorption. 
+ 
+    Table 1 Geometric parameters of formaldehyde and ethanol before and after adsorption on 
+Zr-SBA-15 
+Structural parameter 
+CH3CH2O
+H 
+CH3CH2OHZr 
+CH3CH
+O 
+CH3CHOZ
+r 
+D(C-O)/Å 
+1.43 
+1.46 
+1.21 
+1.23 
+ 
+In order to understand the number and direction of the electron transfer on the 
+active center Zr before and after adsorption, we calculated the Mulliken electron 
+distribution. Before adsorption, the charge of Zr atom in Zr-SBA-15 is 1.926 |e|. After 
+adsorption, the charge decreases to 1.800 |e| ( CH3CH2OHZr ) and 1.914 |e| 
+( CH3CHOZr ). It means that the Lewis acid-base interaction of formaldehyde and 
+ethanol with the Zr-SBA-15 active site (Zr) involves the electron density transfer from 
+Page 18 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 20]
+the catalyst to the adsorbates. We also calculated the Mulliken population of 
+formaldehyde and ethanol before and after adsorption on Zr-SBA-15, as shown in 
+table 2. We can see that after adsorption, the charge of every atom changed. The data 
+indicates that the C-O bond is activated again because of a back-donation from the 
+catalyst to the antibonding π*(CO) orbital of formaldehyde and ethanol. To conclude, 
+the role of the Zr Lewis acidity is important for the reactions, since the activation of 
+CH3CH2OH and CH3CHO is the first step of the reactions.  
+ 
+Table 2 Mulliken population of formaldehyde and ethanol before and after adsorbed on 
+Zr-SBA-15 
+Atoms (|e|) 
+CH3CH2OH 
+CH3CH2OHZr 
+CH3CHO 
+CH3CHOZr 
+O 
+-0.498 
+-0.577 
+-0.373 
+-0.400 
+αC 
+0.269 
+0.032 
+0.339 
+0.297 
+βC 
+-0.023 
+-0.311 
+-0.049 
+-0.370 
+OH 
+0.234 
+0.366 
+- 
+- 
+ 
+ 
+Fig. 15. Scheme of EtOH transformation 
+ 
+The possible reaction scheme of the main molecular transformations is 
+summarized again in Fig. 15. Based on the Toussaint’s mechanism, we can see that 
+such complex reaction network of different reaction types entails a multifunctional 
+heterogeneous catalyst with a subtle balance of the the ideal proximity, and amount 
+and strength of acid/base sites, in order to provide the ideal activity. Which means the 
+Page 19 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 21]
+ideal catalyst should contain both basic and acidic sites distributed throughout the 
+catalyst surface. The best heterogeneous materials found up to now are zeolites 
+containing well-defined and isolated Lewis acid centers, such as Zr-substituted 
+zeolites.[32] In addition, it obvious that almost all reactants and intermediates are 
+directly coordinated to the Lewis acid metal center. In some steps (e.g., dehydration, 
+MPVO reduction), basic site is required. So that we can conclude that not only the 
+role of the Zr Lewis acidity but also the O basic site is important for the reactions. 
+ 
+4. Conclusions 
+A complex reactive mechanism of ethanol to form 1, 3-butadiene was explored 
+using periodic quantum chemical methods. We identified the rate limiting steps in the 
+overall process. The results presented here provides a first glimpse into the 1, 
+3-butadiene 
+formation 
+mechanism 
+on 
+Zr-SBA-15 
+in 
+light 
+of 
+the 
+vast 
+literature-discussing variety of the proposed mechanistic pathways. It was found that 
+ethanol dehydration to form ethylene possessed lower energy barrier than 
+dehydrogenation to yield acetaldehyde, which means they compete reactive pathways. 
+C-C bond coupling to form acetaldol (3-hydroxybutanal) is preceded with 2.15 eV 
+forward reaction barrier. Direct reaction of ethylene and acetaldehyde proceeds with a 
+free energy barrier of  2.90 eV suggesting that Prins condensation is hardly carried 
+out.                                                                                  
+Based on the present calculations alone, the Toussaint’s mechanism appears to be 
+possible. Reactivity experiments are needed to discriminate between the different 
+hypotheses, and we hope that our calculations will stimulate such studies. 
+ 
+ 
+ 
+ 
+[1] E.V. Makshina, M. Dusselier, W. Janssens, J. Degreve, P.A. Jacobs, B.F. Sels, 
+Review of old chemistry and new catalytic advances in the on-purpose synthesis of 
+butadiene, Chemical Society Reviews, 43 (2014) 7917-7953. 
+[2] J. Sun, Y. Wang, Recent advances in catalytic conversion of ethanol to 
+chemicals, ACS Catalysis, 4 (2014) 1078-1090. 
+[3] M.D. Jones, Catalytic transformation of ethanol into 1, 3-butadiene, 
+Chemistry Central Journal, 8 (2014) 53. 
+[4] A. Klein, K. Keisers, R. Palkovits, Formation of 1, 3-butadiene from ethanol 
+in a two-step process using modified zeolite-β catalysts, Applied Catalysis A: General, 
+514 (2016) 192-202. 
+[5] S.C. Arnold, A.M. Gaffney, L.J. Karas, P.J. Angevine, C.Y. Yeh, R. Song, 
+Process for the production of butadiene, in, Google Patents, 2015. 
+[6] E.S. Lipinsky, Chemicals from biomass: petrochemical substitution options, 
+Science, 212 (1981) 1465-1471. 
+[7] F. Cherubini, The biorefinery concept: using biomass instead of oil for 
+producing energy and chemicals, Energy Conversion and Management, 51 (2010) 
+Page 20 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 22]
+1412-1421. 
+[8] C. Angelici, B.M. Weckhuysen, P.C. Bruijnincx, Chemocatalytic conversion 
+of ethanol into butadiene and other bulk chemicals, ChemSusChem, 6 (2013) 
+1595-1614. 
+[9] M. León, E. Díaz, S. Ordóñez, Ethanol catalytic condensation over Mg–Al 
+mixed oxides derived from hydrotalcites, Catalysis today, 164 (2011) 436-442. 
+[10] V. Tret’yakov, R. Talyshinskii, A. Ilolov, A. Maksimov, S. Khadzhiev, 
+Initiated conversion of ethanol to divinyl by the Lebedev reaction, Petroleum 
+chemistry, 54 (2014) 195-206. 
+[11] V. Gruver, A. Sun, J. Fripiat, Catalytic properties of aluminated sepiolite in 
+ethanol conversion, Catalysis letters, 34 (1995) 359-364. 
+[12] J. Ostromislenskiy, Production of butadiene, Journal of Russian Physical 
+Chemistry Society, (1915) 1472-1506. 
+[13] S.V. Lebedev, A.O. Yakubchik, XXX.—The catalytic hydrogenation of 
+different types of unsaturated compounds. Part IV. The hydrogenation of conjugated 
+systems: piperic acid, Journal of the Chemical Society (Resumed), (1929) 220-225. 
+[14] H.-J. Chae, T.-W. Kim, Y.-K. Moon, H.-K. Kim, K.-E. Jeong, C.-U. Kim, 
+S.-Y. Jeong, Butadiene production from bioethanol and acetaldehyde over tantalum 
+oxide-supported ordered mesoporous silica catalysts, Applied Catalysis B: 
+Environmental, 150 (2014) 596-604. 
+[15] S. Perez-Beltran, P.B. Balbuena, G.E. Ramírez-Caballero, Surface Structure 
+and Acidity Properties of Mesoporous Silica SBA-15 Modified with Aluminum and 
+Titanium: First-Principles Calculations, The Journal of Physical Chemistry C, 120 
+(2016) 18105-18114. 
+[16] Z. Wang, D. Wang, Z. Zhao, Y. Chen, J. Lan, A DFT study of the structural 
+units in SBA-15 mesoporous molecular sieve, Computational and Theoretical 
+Chemistry, 963 (2011) 403-411. 
+[17] L. Laskowski, M. Laskowska, Functionalization of SBA-15 mesoporous 
+silica by Cu-phosphonate units: Probing of synthesis route, Journal of Solid State 
+Chemistry, 220 (2014) 221-226. 
+[18] M. Boronat, P. Concepcion, A. Corma, M. Renz, S. Valencia, Determination 
+of the catalytically active oxidation Lewis acid sites in Sn-beta zeolites, and their 
+optimisation by the combination of theoretical and experimental studies, Journal of 
+Catalysis, 234 (2005) 111-118. 
+[19] J. Wang, S. Jaenicke, G.-K. Chuah, Zirconium-Beta zeolite as a robust 
+catalyst for the transformation of levulinic acid to gamma-valerolactone via 
+Meerwein-Ponndorf-Verley reduction, Rsc Advances, 4 (2014) 13481-13489. 
+[20] 
+V.L. 
+Sushkevich, 
+I.I. 
+Ivanova, 
+S. 
+Tolborg, 
+E. 
+Taarning, 
+Meerwein-Ponndorf-Verley-Oppenauer reaction of crotonaldehyde with ethanol over 
+Zr-containing catalysts, Journal of Catalysis, 316 (2014) 121-129. 
+[21] V.L. Sushkevich, I.I. Ivanova, E. Taarning, Ethanol conversion into 
+butadiene over Zr-containing molecular sieves doped with silver, Green Chemistry, 17 
+(2015) 2552-2559. 
+[22] V.L. Sushkevich, D. Palagin, I.I. Ivanova, With Open Arms: Open Sites of 
+Page 21 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B
+
+[Page 23]
+ZrBEA Zeolite Facilitate Selective Synthesis of Butadiene from Ethanol, ACS 
+Catalysis, 5 (2015) 4833-4836. 
+[23] H.-J. Chae, T.-W. Kim, Y.-K. Moon, H.-K. Kim, K.-E. Jeong, C.-U. Kim, 
+S.-Y. Jeong, Butadiene production from bioethanol and acetaldehyde over tantalum 
+oxide-supported 
+ordered 
+mesoporous 
+silica 
+catalysts, 
+Applied 
+Catalysis 
+B-Environmental, 150 (2014) 596-604. 
+[24] J. Delacaillerie, V. Gruver, J.J. Fripiat, Modification of the surface 
+properties of natural phyllosilicate sepiolite by secondary isomorphic substitution, 
+Journal of Catalysis, 151 (1995) 420-430. 
+[25] S. Bhattacharyya, S. Sanyal, Kinetic study on the mechanism of the catalytic 
+conversion of ethanol to butadiene, Journal of Catalysis, 7 (1967) 152-158. 
+[26] W. Quattlebaum, W. Toussaint, J. Dunn, Deoxygenation of certain aldehydes 
+and ketones: preparation of butadiene and styrene1, Journal of the American Chemical 
+Society, 69 (1947) 593-599. 
+[27] F. Tielens, C. Gervais, J.F. Lambert, F. Mauri, D. Costa, Ab initio study of 
+the hydroxylated surface of amorphous silica: A representative model, Chem. Mat., 20 
+(2008) 3336-3344. 
+[28] S. Perez-Beltran, G.E. Ramirez-Caballero, P.B. Balbuena, First-Principles 
+Calculations of Lithiation of a Hydroxylated Surface of Amorphous Silicon Dioxide, J. 
+Phys. Chem. C, 119 (2015) 16424-16431. 
+[29] D. Palagin, V.L. Sushkevich, I.I. Ivanova, C–C Coupling Catalyzed by 
+Zeolites: Is Enolization the Only Possible Pathway for Aldol Condensation?, The 
+Journal of Physical Chemistry C, 120 (2016) 23566-23575. 
+[30] M. Boronat, A. Corma, M. Renz, G. Sastre, P.M. Viruela, A multisite 
+molecular mechanism for Baeyer-Villiger oxidations on solid catalysts using 
+environmentally friendly H2O2 as oxidant, Chemistry, 11 (2005) 6905-6915. 
+[31] W. An, The role of synergic interaction in transition state formation for the 
+aldol reaction on a metal oxide catalyst: a DFT investigation, Physical chemistry 
+chemical physics : PCCP, 17 (2015) 22529-22532. 
+[32] Y. Zhu, G. Chuah, S. Jaenicke, Selective Meerwein–Ponndorf–Verley 
+reduction of α,βα,β-unsaturated aldehydes over Zr-zeolite beta, Journal of Catalysis, 
+241 (2006) 25-33. 
+[33]Zhang M, Gao M, Chen J, et al. Study on key step of 1, 3-butadiene 
+formation from ethanol on MgO/SiO 2[J]. RSC Advances, 2015, 5(33): 25959-25966. 
+ 
+ 
+Page 22 of 22
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 09 April 2018. Downloaded by Fudan University on 15/04/2018 17:59:25. 
+View Article Online
+DOI: 10.1039/C7CP08620B

@@ -1,0 +1,1530 @@
+[Page 1]
+1,2,4-Trimethylbenzene disproportionation over large-pore zeolites:
+An experimental and theoretical study
+Seung Hyeok Cha, Youngchul Byun, Hyung-Ki Min, Suk Bong Hong ⇑
+Center for Ordered Nanoporous Materials Synthesis, School of Environmental Science and Engineering, POSTECH, Pohang 790-784, Republic of Korea
+a r t i c l e
+i n f o
+Article history:
+Received 23 June 2014
+Revised 4 October 2014
+Accepted 24 December 2014
+Keywords:
+Zeolites
+1,2,4-Trimethylbenzene disproportionation
+Reaction intermediates
+GC–MS
+DFT calculations
+a b s t r a c t
+While 1,2,4-trimethylbenzene (TMB) disproportionation is one of the potential technologies for p-xylene
+production, its reaction intermediates have been neither experimentally observed nor identiﬁed yet. Here
+we present GC–MS evidence that not only pentamethylated diphenylmethane (5mDPM) derivatives but
+also hexamethylated diphenylmethane (6mDPM) ones are serving as key reaction intermediates of 1,2,
+4-TMB disproportionation over large-pore zeolites. We also propose a new bimolecular diphenylme-
+thane-mediated reaction pathway for the formation of tetramethylbenzenes (TeMBs) and xylenes over
+large-pore zeolites based on the GC–MS results obtained. Comparison with the GC–MS results from
+LaNa-Y after transalkylation reactions of three different TeMB isomers with three xylene and three
+TMB isomers, respectively, allows us to rationally identify most of the seven 5mDPM and three 6mDPM
+derivatives at their isomer level. A combination of GC–MS and DFT calculation results demonstrates that
+the bimolecular 1,2,4-TMB disproportionation over LaNa-mordenite, a practically one-dimensional
+12-ring zeolite with regard to this reaction, is a new example of transition state shape selectivity in
+zeolite catalysis.
+ 2014 Elsevier Inc. All rights reserved.
+1. Introduction
+Although aluminosilicate zeolites are widely used as catalysts
+in a broad spectrum of petrochemical and reﬁning processes
+[1–3],
+there
+is
+still
+a
+keen
+interest
+in
+understanding
+the
+mechanisms of many hydrocarbon conversion catalyzed by this
+important class of solid acid catalysts [4–7]. As in other areas of
+heterogeneous catalysis, undoubtedly, the key to elucidating the
+mechanisms of zeolite catalysis is the observation and identiﬁca-
+tion of reaction intermediates being formed on a working catalyst
+under practical reaction conditions.
+The transalkylation of alkylated aromatic hydrocarbons is one
+of the most important petrochemical technologies. 1,2,4-Trimeth-
+ylbenzene (TMB) disproportionation to the three xylene and three
+tetramethylbenzene (TeMB) isomers is of potential industrial
+importance due to the high demand of p-xylene as a raw material
+mainly for the production of polyester ﬁbers [4,5]. From an aca-
+demic point of view, in addition, this special case of aromatic trans-
+alkylation is often employed as a probe reaction to estimate the
+pore structure of zeolites [8,9]. It has long been expected that the
+formation of bulky diphenylmethane-type reaction intermediates
+within medium-pore zeolites such as H-ZSM-5 (framework type
+MFI) during 1,2,4-TMB disproportionation is severely restricted
+due to the spatial constraints imposed by the critical dimensions
+of their internal void spaces [8,10], whereas such bimolecular
+reaction intermediates can be formed in large-pore materials.
+To our knowledge, Wang and co-workers were the ﬁrst to focus
+on the mechanism of 1,2,4-TMB disproportionation over large-pore
+zeolites such as H-Y (FAU) or H-beta (⁄BEA) [11]. The formation of
+TeMB species, as well as xylene ones, at low conversion levels has
+led them to propose a bimolecular reaction pathway in which the
+formation of nine different pentamethylated diphenylmethane
+(5mDPM) isomers as reaction intermediates is possible. However,
+selectivities to TeMB and xylene isomers over both H-Y and H-beta
+at low conversion levels were found to be quite different from their
+thermodynamic equilibrium values [11]. This implies that the for-
+mation of particular 5mDPM derivatives as reaction intermediates
+is favored even over large-pore zeolite catalysts.
+The aim of this contribution is to provide unprecedented
+insights into the mechanism of zeolite-catalyzed 1,2,4-TMB dispro-
+portionation. Here we present the gas chromatography–mass spec-
+trometry (GC–MS) results from a series of used LaNa-Y catalysts in
+order to show that hexamethylated diphenylmethane (6mDPM)
+derivatives, as well as 5mDPM ones, are acting as key reaction
+intermediates of 1,2,4-TMB disproportionation, which could also
+http://dx.doi.org/10.1016/j.jcat.2014.12.029
+0021-9517/ 2014 Elsevier Inc. All rights reserved.
+⇑Corresponding author. Fax: +82 54 2798299.
+E-mail address: sbhong@postech.ac.kr (S.B. Hong).
+Journal of Catalysis 323 (2015) 145–157
+Contents lists available at ScienceDirect
+Journal of Catalysis
+journal homepage: www.elsevier.com/locate/jcat
+
+[Page 2]
+be the case of other large-pore zeolites such as LaNa-beta and
+LaNa-mordenite (MOR). The GC–MS technique, although ex situ
+in nature, has been extensively employed to characterize the
+organic compounds accumulated within the void spaces of zeolite
+catalysts during many hydrocarbon conversions and thus to unra-
+vel their reaction mechanisms [6,12–20]. On the basis of the over-
+all GC–MS results of our study, we were able to propose a new
+bimolecular reaction mechanism of 1,2,4-TMB disproportionation
+over large-pore zeolites. Also, we were able to accurately identify
+six out of the seven 5mDPM isomers and one out of the three
+6mDPM ones observed in the GC–MS chromatogram from LaNa-
+Y after 1,2,4-TMB disproportionation by comparing with the GC–
+MS results from the same catalyst after transalkylations of three
+different TeMB isomers with three xylene and three TMB ones,
+respectively.
+While the density functional theory (DFT) calculations are quite
+useful for evaluating the stability of carbenium ions in a number of
+zeolite-catalyzed hydrocarbon conversions and hence for elucidat-
+ing the mechanisms of zeolite catalysis [21–28], on the other hand,
+no theoretical efforts have thus far been devoted to the dispropor-
+tionation of 1,2,4-TMB. In the present study, we have carried out
+the relative energy calculations on all species (i.e., the reactant,
+reaction intermediates, transition states, and products) involved
+in the bimolecular pathway of this reaction over the 84T H-Y
+model, as well as on all nine possible 5mDPM isomers and three
+different 6mDPM ones embedded in the constraint-free 8T, 168T
+H-beta, and 68T H-mordenite (H-MOR) models, using the mixed
+quantum-mechanical and semi-empirical ONIOM techniques. The
+calculation results obtained will allow us not only to further under-
+stand the mechanism of 1,2,4-TMB disproportionation, but also to
+more accurately identify the types of 5mDPM and 6mDPM isomers
+determined by GC–MS analyses. To our knowledge, no studies have
+been successful for unambiguously ascertaining the reaction inter-
+mediates of any alkylaromatic hydrocarbon conversions at their
+isomer level.
+2. Experimental
+2.1. Catalyst preparation
+Zeolites Na-Y (Si/Al = 2.6, Tosoh), NH4-beta (Si/Al = 13, PQ),
+and Na-mordenite (Si/Al = 5, Clariant) were reﬂuxed twice in
+1.0 M NaNO3 solutions overnight in order to ensure that they
+were in their complete Na+ form. Then, each zeolite was con-
+verted into the La3+-exchanged form by reﬂuxing four times in
+0.1 M La(NO3)3 solutions (2.0 g solid per 100 mL solution) for
+6 h. Prior to use as catalysts, zeolites were granulated by press-
+ing without a binder under a maximum pressure of 2.8  107 Pa,
+crushed, and sieved to obtain particles with a diameter of
+0.2–0.3 mm.
+2.2. Analytical methods
+Powder X-ray diffraction patterns were collected on a PANalyt-
+ical X’Pert diffractometer (Cu Ka radiation) with an X’Celerator
+detector. All zeolites employed in this work are highly crystalline,
+and no reﬂections other than those from each material are
+observed (Supplementary Fig. S1). Elemental analysis was carried
+out on a Jarrell-Ash Polyscan 61E inductively coupled plasma spec-
+trometer in combination with a Perkin–Elmer 5000 atomic absorp-
+tion spectrophotometer. N2 sorption experiments were made with
+a Mirae SI nanoPorosity-XQ analyzer. Crystal morphology and size
+were determined by a JEOL JSM-6510 scanning electron micro-
+scope. Thermogravimetric analyses (TGA) were performed in air
+on an SII EXSTAR 6000 thermal analyzer, where the weight loss
+related to the combustion of organic species formed during 1,2,4-
+TMB disproportionation was further conﬁrmed by differential ther-
+mal analyses (DTA) using the same analyzer. The acidic properties
+of all zeolites employed here were characterized by IR spectros-
+copy using pyridine as a probe molecule. Details of the IR measure-
+ments with adsorbed pyridine can be found in our previous papers
+[19,20]. After desorption at 473 K for 2 h, the concentrations of
+Brønsted and Lewis acid sites in zeolites were determined from
+the intensities of the IR bands around 1550 and 1450 cm1, respec-
+tively, using the equations of Emeis [29]. The characterization data
+for zeolite catalysts studied here are given in Table 1.
+GC–MS analyses of the organic compounds formed on zeolite
+catalysts after 1,2,4-TMB disproportionation and transalkylations
+between three different TeMB isomers and xylene or TMB isomers
+were carried out following the procedure described in our previous
+papers [20,30]. The GC–MS total ion chromatograms were recorded
+on an Agilent 7890A gas chromatograph equipped with an Agilent
+5975C mass selective detector, and the organic compounds
+extracted were identiﬁed by comparing with the NIST database [31].
+2.3. Catalytic experiments
+All the catalytic experiments were conducted under atmo-
+spheric pressure in a continuous-ﬂow apparatus with a ﬁxed-bed
+microreactor. Prior to the experiments, the zeolite catalyst was
+routinely activated under ﬂowing N2 (50 mL min1) at 523 K for
+12 h and kept at the desired reaction temperature, allowing time
+for the reactant/carrier gas distribution to be stabilized. 1,2,4-
+TMB disproportionation was performed by feeding 1,2,4-TMB
+(98%, Aldrich) with a partial pressure of 12.2 kPa in N2 into a mic-
+roreactor containing 0.3 g of zeolite catalyst at a weight hourly
+space velocity (WHSV) of 5.2 h1. The reaction products were ana-
+lyzed online in a Varian CP-3800 gas chromatograph equipped
+with a CP-Chirasil-Dex CB capillary column (0.25 mm  25 m)
+and a ﬂame ionization detector.
+Flushing
+experiments,
+in
+which
+the
+1,2,4-TMB-containing
+stream was replaced by a pure N2 feed, were also performed as a
+Table 1
+Physicochemical properties of all zeolite catalysts employed in this study.
+Catalyst
+Si/Ala
+Crystal shape and
+sizeb (lm)
+Degree of La3+ ion
+exchangea (%)
+BET surface areac (m2 g1)
+Acidityd (lmol pyridine g1)
+Amount of organics
+depositede (wt%)
+Total
+Microporous
+External
+Brønsted
+Lewis
+Total
+LaNa-Y
+2.6
+Polygonal platelets, 0.7  0.7  0.2
+78
+620
+550
+70
+289
+12
+301
+12.8
+LaNa-beta
+12.5
+Grains, 0.1
+67
+540
+360
+180
+157
+59
+216
+18.1
+LaNa-MOR
+5.0
+Rods, 0.3  1.0
+58
+400
+350
+50
+140
+41
+181
+12.2
+a Determined by elemental analysis.
+b Determined by SEM.
+c Calculated from N2 adsorption data.
+d Determined from the intensities of the IR bands of retained pyridine at 1545 and 1455 cm1 after desorption at 473 K after 2 h, respectively, by using the extinction
+coefﬁcients given by Emeis [29].
+e The exothermic weight loss by TGA/DTA at 523-1073 K after 1,2,4-TMB disproportionation at 473 K and 5.2 h1 WHSV for 10 h on stream.
+146
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 3]
+function of time at a given temperature. Prior to these experi-
+ments, the catalyst was reacted with 1,2,4-TMB at 403 K for 10 h,
+cooled quickly to room temperature, and divided into a series of
+batches with exactly the same amount (50 mg). Then, each batch
+was ﬂushed in a pure N2 stream (40 mL min1) at 403 K for times
+ranging from 0 to 360 min. The ﬂushed catalyst was subjected to
+exactly the same HF dissolution procedures given elsewhere
+[19,20,30] in order to follow the evolution of the organic com-
+pounds accumulated within zeolite pores with increasing ﬂushing
+time.
+In an attempt to identify the 5mDPM and 6mDPM derivatives
+detected here, in addition, a total of 18 different transalkylation
+reactions of three TeMB isomers with each of three xylene or of
+three TMB isomers were carried out under atmospheric pressure
+in the same microreactor with 0.3 g of catalyst. Typically, a reac-
+tant stream with an identical partial pressure (12.9 kPa) of
+1,2,4,5-TeMB (99%, Aldrich), 1,2,3,5-TeMB (99%, TCI), or 1,2,3,
+4-TeMB (99%, Santa Cruz) and of a particular type of xylene or
+TMB isomers in N2 as a balance gas was passed over the catalyst
+at the desired reaction temperature for 3 h. All xylene and TMB iso-
+mers were obtained from Aldrich and used without further puriﬁ-
+cation. The organic compounds formed on the zeolite catalyst
+during each transalkylation, as well as the reaction products, were
+analyzed with the procedures similar to those described above.
+2.4. Computational details
+The 84T, 168T, and 68T cluster models, which were extracted
+from their crystallographic data [32], were employed to calculate
+the relative energies of a reactant, reaction intermediates, and/or
+products of 1,2,4-TMB disproportionation over zeolites H-Y, H-
+beta, and H-MOR, respectively. The theoretical hybrid model, that
+is, a combination of a B3LYP theory with a semi-empirical MNDO
+level, was applied to carry out all calculations using the Gaussian
+09 software package [33]. This approach has previously been evi-
+denced to accurately predict the structure of adsorbed aromatic
+hydrocarbon species in zeolites and their relative energies [34].
+The terminal Si atoms at each cluster edge were capped with H
+atoms at a Si–H bond length of 1.47 Å oriented along the direction
+of the corresponding Si–O bond.
+Since the zeolite Y structure has only one crystallographically
+distinct tetrahedral site (T-site), there are only four distinct O sites
+at which the proton can be located upon Al substitution. Among
+these O sites, thermodynamically the most stable site was selected
+as the proton location of Brønsted acid sites in H-Y. Among the 9
+and 4 crystallographically distinct T-sites in H-beta and H-MOR,
+respectively, on the other hand, one Al atom was located at the
+T-site with the easiest access to aromatic hydrocarbons. The
+alkylated aromatic hydrocarbon molecule and the 8T-atoms in
+the zeolite framework surrounding the adsorbed species were han-
+dled using the B3LYP theory with a 6-31G(d,p) basis set [33] and
+allowed to relax during the calculations. The rest of T-atoms in
+each zeolite model were ﬁxed at their crystallographic positions
+and
+treated
+with
+the
+semi-empirical
+MNDO
+theory.
+The
+single-point energy calculations were further reﬁned at the
+B3LYP/6-31G(d,p) level of theory using optimized structures.
+Frequency calculations were not carried out here because of the
+high computational cost.
+3. Results and discussion
+3.1. Catalytic activity
+Fig. 1 shows 1,2,4-TMB conversion as a function of time on
+stream (TOS) in 1,2,4-TMB disproportionation over LaNa-Y, LaNa-
+beta, and LaNa-mordenite (LaNa-MOR) measured at 403–573 K
+and 5.2 h1 WHSV. An induction period in 1,2,4-TMB conversion,
+that is, an increase in conversion at early TOS, is observable for
+all three zeolite catalysts. However, its duration is longer in the
+order LaNa-MOR < LaNa-beta < LaNa-Y. When the reaction is car-
+ried out at 473 K, in addition, the extent of a TeMB deﬁcit during
+the induction period, which can be attributed to the intrazeolitc
+formation of polyalkylated aromatics [35,36], is higher again in
+the same order. These results suggest that the contribution of the
+bimolecular reaction pathway to the overall catalytic action of
+large-pore zeolite catalysts is greater in the order LaNa-MOR <
+LaNa-beta < LaNa-Y. It is worth noting that the steady state ratio
+of TeMBs yield to xylenes yield over LaNa-beta at 473 K is
+considerably smaller than the ratio over LaNa-Y, but is slightly
+higher than the value observed for LaNa-MOR, an effectively
+Fig. 1. 1,2,4-TMB conversion (top) in 1,2,4-TMB disproportionation at 5.2 h1 WHSV over LaNa-Y (left), LaNa-beta (middle), and LaNa-MOR (right) at 403 (j), 423 (d), 473
+(N), 493 (.), 523 (), and 543 K (J) and their TeMBs yield/xylenes yield ratios (bottom) at 473 K.
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+147
+
+[Page 4]
+one-dimensional (1D) 12-ring zeolite concerning this reaction
+because of its small 8-ring (3.5  4.8 Å) channels. For example,
+LaNa-Y, LaNa-beta, and LaNa-MOR are characterized by the ratios
+of 0.85, 0.70, and 0.65 at 10 h on stream, respectively (Supplemen-
+tary Table S1). Therefore, the 12-ring pore size of these zeolites
+appears to be a more critical factor governing the diffusion of the
+reactant and products of 1,2,4-TMB disproportionation than their
+pore dimensionality. This can be further supported by comparing
+the amounts of organic species accumulated on our zeolite cata-
+lysts during 1,2,4-TMB disproportionation at 473 K for 10 h on
+stream (Table 1).
+It is also remarkable that the steady state fraction (17–18 mol%)
+at 473 K of 1,2,3,5-TeMB, the largest molecule among the three
+TeMB isomers, over all zeolites employed here is considerably
+smaller than the thermodynamic equilibrium value (51 mol%) at
+the same temperature [37], whereas the opposite (79–80 vs
+35 mol%) holds for the formation of the smallest 1,2,4,5-TeMB iso-
+mer (Supplementary Table S1 and Fig. S2). Because the 12-ring size
+(67.4 Å) of any of these large-pore zeolites is not large enough to
+allow for the free exit of 1,2,3,5-TeMB with a kinetic diameter of
+7.9 Å, product shape selectivity may in our view be responsible
+for their high 1,2,4,5-TeMB selectivity.
+3.2. GC–MS analyses and reaction mechanism
+Fig. 2 shows the GC–MS total ion chromatogram of the CH2Cl2
+extract from LaNa-Y after 1,2,4-TMB disproportionation at 403 K
+and
+5.2 h1
+WHSV
+for
+10 h
+on
+stream,
+where
+1,2,4-TMB
+Fig. 2. (a) GC–MS total ion chromatogram of the CH2Cl2 extract from LaNa-Y after 1,2,4-TMB disproportionation at 403 K and 5.2 h1 WHSV for 10 h on stream. The structures
+annotated above the chromatogram are peak identiﬁcations made by comparing the mass spectra with those in the NIST database [30], and the peak indicated by an asterisk
+is the mass signal of C2Cl6 used as an internal standard. (b) GC–MS chromatograms of the CH2Cl2 extracts from LaNa-Y after 1,2,4-TMB disproportionation at 403 K for 10 h on
+stream followed by ﬂushing with N2 (40 mL min1) at the same temperature for (from rear to front) 0, 2, 5, 10, 20, 40, 80, 160, 240, and 360 min, respectively. (c) GC–MS
+chromatograms of the CH2Cl2 extracts from LaNa-Y after 1,2,4-TMB disproportionation at 423 K for (from front to rear) 5, 10, 20, 40, 180, 300, 600, 720, 900, and 1200 min on
+stream, respectively.
+148
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 5]
+conversions around 1% in steady state were achieved. This low
+reaction temperature was selected in order to minimize the
+decomposition of organic molecules that are formed inside the
+LaNa-Y cavities during the reaction, but are not observable at
+realistic reaction temperatures due to their inherent instability
+(Supplementary Fig. S3). The two weak peaks 1a and 1b possess
+mass spectra and retention times corresponding to 1,2,4,5- and
+1,2,3,5-TeMB isomers, respectively. In contrast, two groups of
+much stronger peaks, that is, 2a, 2b, and 3a–c, represent dimethyl-
+phenols and dimethylbenzaldehydes, respectively. Because no
+signiﬁcant amounts of oxygenated aromatic impurities are present
+in the feed, these compounds appear to be formed from chemi-
+sorbed 1,2,4-TMB molecules on the Brønsted acid sites in LaNa-Y
+during HF dissolution, like the case of acetophenone identiﬁed by
+the GC–MS analysis of the same zeolite catalyst after ethylbenzene
+disproportionation at 403 K for 30 h on stream [30].
+On the other hand, all seven compounds responsible for weaker
+peaks 4a–g have a molecular mass of 238, equivalent to a C18H22
+hydrocarbon. When compared with the NIST database [31], their
+ion mass distributions (Supplementary Fig. S4) were found to be
+the same as those of seven out of nine different 5mDPM isomers.
+Of particular interest is the three compounds represented by peaks
+5a–c, all of which have a molecular mass of 252 and thus a
+molecular formula of C19H24. Comparison with the NIST database
+indicates
+that
+their
+ion
+mass
+distributions
+(Supplementary
+Fig. S5) are identical with those of three out of 21 possible 6mDPM
+isomers. The build-up of 6mDPM species as reaction intermediates
+of 1,2,4-TMB disproportionation over any acidic catalyst has
+neither been suggested nor experimentally evidenced thus far,
+although they can be produced by transalkylations between TeMB
+and TMB isomers.
+To clarify the role of 5mDPM and 6mDPM derivatives during
+1,2,4-TMB disproportionation, we reacted 1,2,4-TMB over LaNa-Y
+at 403 K for 10 h on stream, divided the resulting catalyst into a
+series of batches with exactly the same amount (50 mg), and then
+ﬂushed them in a pure N2 stream (40 mL min1) at the same
+temperature for times up to 360 min. The GC–MS chromatograms
+of the CH2Cl2 extracts from this series of LaNa-Y are also displayed
+in Fig. 2. Here, only the segments covering TeMB, 5mDPM, and
+6mDPM species are given for simplicity. Two peaks 1a and 1b,
+which represent the 1,2,4,5- and 1,2,3,5-TeMB isomers generated
+within the LaNa-Y cavities, respectively, increase in intensity at
+the beginning of ﬂushing time, level off, and then decrease after
+80 min. This agrees well with the rapid decrease in intensity of
+peaks 4a–g and peaks 5a–c due to 5mDPM and 6mDPM species,
+respectively, with increasing ﬂushing time. It thus appears that
+Fig. 3. (a) GC–MS chromatograms of the CH2Cl2 extracts from LaNa-beta (bottom) and LaNa-MOR (top) after 1,2,4-TMB disproportionation at 403 K and 5.2 h1 WHSV for
+10 h on stream. Peak identiﬁcations are the same as those given in Fig. 2. (b) GC–MS total ion chromatograms of the CH2Cl2 extracts from LaNa-beta (bottom) and LaNa-MOR
+(top) after 1,2,4-TMB disproportionation at 403 K for 10 h on stream followed by ﬂushing with N2 (40 mL min1) at the same temperature for (from rear to front) 0, 2, 5, 10,
+20, 40, 80, 160, and 240 min, respectively.
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+149
+
+[Page 6]
+both groups of aromatic compounds are unstable enough to
+decompose into xylenes and TeMBs even at 403 K. In fact, they
+were found to be hardly detectable upon reaction with 1,2,4-TMB
+over LaNa-Y at 473 K or higher (Supplementary Fig. S3). We also
+monitored their generation as a function of TOS within LaNa-Y dur-
+ing 1,2,4-TMB disproportionation at 423 K and 5.2 h1 WHSV by
+using GC–MS. As shown in Fig. 2, all the 5mDPM and 6mDPM
+signals grow rapidly at early TOS and level off after 10 h on stream.
+Therefore, it is clear that not only 5mDPM derivatives but also
+6mDPM ones are serving as real reaction intermediates of 1,2,4-
+TMB disproportionation.
+Fig. 3 shows the GC–MS chromatograms from LaNa-beta and
+LaNa-MOR
+after
+1,2,4-TMB
+disproportionation
+at
+403 K
+and
+5.2 h1 WHSV for 10 h on stream. Like the case of the 3D cage-
+based zeolite LaNa-Y, seven 5mDPM and three 6mDPM signals
+are observed in the chromatogram from the 3D channel-based
+material LaNa-beta, with no signiﬁcant differences in the relative
+signal intensity. However, only ﬁve 5mDPM and one 6mDPM sig-
+nals of much weaker intensity are detectable from LaNa-MOR with
+a practically 1D 12-ring channel system. Comparison with the
+GC–MS chromatogram from LaNa-Y or LaNa-beta reveals that
+peaks 4c, 4f, 5a, and 5b are completely missing. This indicates that
+while the formation of both 5mDPM and 6mDPM species is also
+possible inside LaNa-beta and LaNa-MOR, which matches well
+with their noticeable TeMB deﬁcit at early TOS (Fig. 1), it is sub-
+stantially inﬂuenced by differences in the local pore shape and size
+of zeolites. In our view, the internal void space of LaNa-MOR may
+not be large enough to accommodate some bulky 5mDPM and
+6mDPM isomers during 1,2,4-TMB disproportionation. Thus, if this
+zeolite stabilizes only small or slim isomers whose shape and size
+ﬁt well with those of its 12-ring pore system, the bimolecular
+diphenylmethane-mediated
+1,2,4-TMB
+disproportionation
+over
+LaNa-MOR could then be a new example of transition state shape
+selectivity in zeolite catalysis.
+To conﬁrm whether both 5mDPM and 6mDPM derivatives are
+real reaction intermediates of 1,2,4-TMB disproportionation over
+LaNa-beta and LaNa-MOR, we performed N2 ﬂushing experiments
+at 403 K after reacting these two channel-based large-pore zeolites
+with 1,2,4-TMB at the same temperature for 10 h on stream. As
+shown in Fig. 3, peak 1a due to the smallest 1,2,4,5-TeMB isomer
+formed within the LaNa-beta and LaNa-MOR channels increases
+in intensity at the onset of ﬂushing, level off, and ﬁnally decreases,
+which correlates well with the continuous decrease in intensity of
+both 5mDPM and 6mDPM species with increasing ﬂushing time.
+Although peak 1b representing the larger 1,2,3,5-TeMB isomer is
+signiﬁcantly weak compared with the identical peak from LaNa-
+Y, probably due to the much smaller dimensions of their void
+spaces, therefore, it is most likely that these bicyclic aromatic com-
+pounds also play a role as reaction intermediates of 1,2,4-TMB dis-
+proportionation over LaNa-beta and LaNa-MOR. The fact that the
+intensities of the 5mDPM and 6mDPM signals are much weaker
+from LaNa-MOR than from LaNa-Y or LaNa-beta suggests that the
+percentage of bimolecular pathway may be much smaller over
+the former zeolite with a 1D 12-ring pore system, which is in excel-
+lent agreement with the catalytic results in Fig. 1.
+On the basis of the GC–MS results presented thus far, we pro-
+pose a new bimolecular reaction pathway of 1,2,4-TMB dispropor-
+tionation over large-pore zeolites as shown in Scheme 1. This
+mechanism begins with hydride abstraction upon adsorption of
+1,2,4-TMB molecules (A) on the Brønsted acid sites in zeolites to
+form (dimethylphenyl)methylium ions (B), which can be clearly
+evidenced by the appearance of dimethylphenol and dimethyl-
+benzaldehyde signals in Fig. 2. Then, species B react with another
+1,2,4-TMB molecule to form pentamethylated benzenium-type
+carbenium ions (C) that can in turn be converted to their neutral
+5mDPM derivatives (D) and another series of benzenium-type
+carbenium ions (E). On the other hand, the observation of 6mDPM
+species (J) suggests that the hydride abstraction and transfer step
+(i.e., (trimethylphenyl)methylium ions (G) to species B) may have
+the highest energy barrier among the elementary steps in cycle I,
+like the case with the disproportionation of toluene, ethylbenzene,
+and m-xylene [16,19–21], which will be further evidenced by the
+theoretical calculation results given below. If such were the case,
+the reaction between G and A would then produce species I. These
+benzenium-type carbenium ions can be deprotonated to neutral
+species J (6mDPM derivatives) by the proton migration to nearby
+Brønsted acid sites and again protonated to another series of ben-
+zenium-type cations K on nearby but unoccupied Brønsted acid
+sites. Finally, species K should be split into TeMB (H) and B, allow-
+ing cycle I to continue. Scheme 1 also shows that while cycle II can-
+not start without cycle I, cycle I and II should exist together in
+order to release xylene and TeMB molecules as a disproportion-
+ation product, respectively.
+3.3. Isomer-level identiﬁcation of reaction intermediates
+Undoubtedly, determination of the exact positions of methyl
+groups in 5mDPM and 6mDPM species observed here is essential
+for elucidating the type of shape selectivity in the zeolite-catalyzed
+1,2,4-TMB disproportionation. Due to the lack of the authentic
+compounds, however, we were not able to reasonably conjecture
+the positions of their methyl groups from the ion mass distribution
+data in Supplementary Figs. S4 and S5.
+Nine different transalkylation reactions between one of three
+TeMB isomers and one of three xylene isomers are the inverse
+reactions of 1,2,4-TMB disproportionation, because the reactants
+of the former reactions correspond to the products of the latter
+one (Supplementary Scheme S1). Moreover, nine different 5mDPM
+isomers, which can be formed during 1,2,4-TMB disproportion-
+ation, are exactly the same as the reaction intermediates of nine
+transalkylation reactions described above. GC retention time is a
+Scheme 1. Bimolecular diphenylmethane-mediated reaction pathway of the zeo-
+lite-catalyzed 1,2,4-TMB disproportionation proposed based on the overall GC–MS
+results of this work.
+150
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 7]
+quite useful measure to identify organic compounds under con-
+stant chromatographic conditions: if the bicyclic aromatic reaction
+intermediate generated within zeolite void spaces during one of
+nine transalkylations between TeMB and xylene isomers exhibits
+the same retention time as that of one of the nine possible 5mDPM
+isomers
+produced
+during
+1,2,4-TMB
+disproportionation,
+they
+should then be considered as the identical species. This led us to
+carry out nine different transalkylations of 1,2,4,5-, 1,2,3,5-, and
+1,2,3,4-TeMBs with p-, o-, and m-xylenes over LaNa-Y at 403 K,
+respectively. The steady state conversion of each reaction was
+always kept around 1% in order to suppress the secondary isomer-
+ization between reaction intermediates.
+There are a total of 36 different 5mDPM isomers which can be
+formed as reaction intermediates during transalkylations stated
+above (Supplementary Schemes S2–S4). It should be noted here that
+while each transalkylation has one 5mDPM isomer or more as reac-
+tion intermediate(s), only one of them is identical with one of the
+nine possible 5mDPM isomers of 1,2,4-TMB disproportionation.
+We ﬁrst performed 1,2,4,5-TeMB transalkylations with p-, o-, m-
+xylenes, respectively, because they give a much smaller number
+(6 vs 18 or 12) of 5mDPM isomers than 1,2,3,5- or 1,2,3,4-TeMB
+transalkylations. As shown in Supplementary Scheme S2, in partic-
+ular, the reaction of 1,2,4,5-TeMB with p-xylene produces only one
+5mDPM (i.e., 2,20,40,5,50-5mDPM) as a reaction intermediate so that
+the resulting GC–MS chromatogram should be characterized by one
+signal in the retention time region of interest. This preferential
+selection can be further justiﬁed by the highest selectivity to the
+smallest 1,2,4,5-TeMB isomer among the three TeMB isomers in
+1,2,4-TMB disproportionation over all zeolites employed in our
+study (Supplementary Table S1).
+Fig. 4 compares the GC–MS chromatograms from LaNa-Y after
+transalkylations of three different TeMB isomers with one of three
+xylene isomers at 403 K and 5.2 h1 WHSV for 3 h on stream,
+respectively, with the chromatogram (given as a ﬁlled curve) from
+the same catalyst after 1,2,4-TMB disproportionation under the
+conditions mentioned above. The normalized TMB distribution in
+each reaction is also given above the corresponding chromatogram
+in Fig. 4. Interestingly, one peak (marked by a closed circle) in the
+chromatogram from LaNa-Y after 1,2,4,5-TeMB transalkylation
+with m-xylene and two peaks (indicated by open and closed ones,
+respectively) in the chromatogram from the same zeolite after
+reactions with o- and p-xylenes, respectively, were found to have
+the identical retention times with those of some peaks in the chro-
+matogram from LaNa-Y after 1,2,4-TMB disproportionation. More
+interestingly, one of the peaks after each transalkylation with three
+xylene isomers is considerably stronger than the other peaks.
+Because all these transalkylations are characterized by almost
+100% selectivity to 1,2,4-TMB, it is not very difﬁcult to assign the
+strongest peak in the GC–MS chromatograms from LaNa-Y after
+1,2,4,5-TeMB transalkylations with m-, o-, and p-xylenes to
+2,20,4,40,50-, 20,3,4,40,50-, and 2,20,40,5,50-5mDPMs among nine possi-
+ble 5mDPM isomers in Supplementary Scheme S2, respectively, all
+of which produce 1,2,4-TMB molecules upon split-off. Therefore,
+we can unequivocally identify the relatively strong peaks 4d, 4g,
+and 4b in Fig. 2 as 2,20,4,40,50-, 20,3,4,40,50-, and 2,20,40,5,50-5mDPMs,
+respectively.
+To identify the other 5mDPM signals in the GC–MS chromato-
+gram
+from
+LaNa-Y
+after
+1,2,4-TMB
+disproportionation,
+we
+compared them with the signals observed from the same zeolite
+catalyst after 1,2,3,5-TeMB transalkylations with m-, o-, and
+p-xylenes, respectively. This series of reactions produces a much
+larger number (18) of 5mDPM isomers than the other two series
+of transalkylations. In particular, 1,2,3,5-TeMB transalkylation with
+m-xylene yields nine different isomers (Supplementary Scheme S3).
+Nonetheless, only two peaks of their chromatograms, which are
+indicated by closed and open circles in Fig. 4, respectively, were
+found to have the same retention times as those of the GC–MS sig-
+nals observed for LaNa-Y after 1,2,4-TMB disproportionation. Recall
+that one of these two peaks in each chromatogram, marked by an
+open circle, had already been identiﬁed as 2,20,4,40,50-, 20,3,4,40,50-,
+and 2,20,40,5,50-5mDPMs from 1,2,4,5-TeMB transalkylations with
+m-, o-, and p-xylenes, respectively. Therefore, the other three peaks
+(marked by a closed circle in Fig. 4b) in the chromatograms from
+LaNa-Y after 1,2,3,5-TeMB transalkylations with m-, o-, and p-
+xylenes, which represent 2,20,30,4,50-, 20,3,30,4,50-, and 2,20,30,5,50-
+5mDPMs, respectively, should be identical with peaks 4c, 4f, and
+4a in Fig. 2, respectively.
+We also analyzed the chromatograms from LaNa-Y after 1,2,3,4,-
+TeMB transalkylations with m-, o-, and p-xylenes over LaNa-Y,
+respectively, in a manner similar to that described above. As shown
+in Fig. 4c, however, there are no detectable GC–MS signals,
+suggesting that the formations of 5mDPMs during these three
+Fig. 4. GC–MS chromatograms of the CH2Cl2 extracts from LaNa-Y after transalkylation reactions of (a) 1,2,4,5-, (b) 1,2,3,5-, and (c) 1,2,3,4-TeMB isomers with p-, o-, and m-
+xylenes (from bottom to top) at 403 K and 5.2 h1 WHSV for 3 h on stream, respectively. For comparison, the chromatogram (ﬁlled curve) from LaNa-Y after 1,2,4-TMB
+disproportionation at 403 K and 5.2 h1 WHSV for 10 h on stream is given above each set of the chromatograms from the same catalyst after different transalkylations at
+403 K. The peaks indicated by closed circles in the chromatogram from LaNa-Y after a particular transalkylation are the unequivocally assigned peaks, whereas those marked
+by open circles are the peaks incidentally overlapped with that in the chromatogram from the same catalyst after 1,2,4-TMB disproportionation. The ratios in parentheses are
+the normalized TMB distribution (1,3,5-:1,2,4-:1,2,3-TMB) in the corresponding transalkylations.
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+151
+
+[Page 8]
+transalkylations are not practically possible. This may in our view
+originate from the severe steric constraints of 1,2,3,4-TeMB
+imposed by the spatial localization of its methyl groups, making it
+quite difﬁcult to form bicyclic aromatic reaction intermediates.
+Thus, the exact positions of methyl groups in 5mDPM isomer
+responsible for peak 4e, the weakest one among the GC–MS peaks
+in Fig. 2, remain unknown. Despite the lack of any 5mDPM signals
+in the GC–MS chromatograms from LaNa-Y after this series of trans-
+alkylations, however, only two isomers out of three TMB isomers
+were always found as products, unlike the case of the other two ser-
+ies of 1,2,4,5,- and 1,2,3,5-TeMB transalkylations. This implies that
+all 1,2,3,4,-TeMB transalkylations with three xylene isomers over
+LaNa-Y proceed via the monomolecular methoxide-mediated reac-
+tion pathway rather than via the bimolecular diphenylmethane-
+mediated one [21,38], mainly due to the reason given above.
+A logical next step is to identify the three 6mDPM GC–MS sig-
+nals observed in Fig. 2 via the same approach as that used in
+5mDPMs identiﬁcation, that is, transalkylation reactions of three
+different TeMB isomers with one of three TMB isomers, respec-
+tively. However, the situation is much more complicated than
+the 5mDPMs case, because it is not easy to precisely pinpoint the
+reactants for the formation of 6mDPMs during 1,2,4-TMB dispro-
+portionation. As shown in Scheme 1, cycle II begins at species G,
+three different (trimethylphenyl)methylium ion isomers, which
+are the ﬁnal constituent of cycle I. While 21 different 6mDPM iso-
+mers can be formed during the bimolecular 1,2,4-TMB dispropor-
+tionation (Supplementary Scheme S5), on the other hand, a total
+of 36 different 6mDPM isomers can be produced during transalky-
+lations of three TeMB isomers with three TMB isomers, respec-
+tively
+(Supplementary
+Schemes
+S6–S8).
+Unlike
+the
+case
+of
+5mDPM isomers, in addition, the identical 6mDPM isomer can be
+formed during two different transalkylations, because both aro-
+matic rings of all 6mDPM species possess a twofold rotation axis.
+2,20,30,4,50,6-6mDPM,
+for
+example,
+can
+be
+generated
+during
+1,2,3,5-TeMB transalkylation not only with 1,3,5-TMB, but also
+with 1,2,4-TMB.
+Fig. 5 shows the GC–MS chromatograms from LaNa-Y after
+transalkylation of three different TMB isomers with 1,2,4,5-,
+1,2,3,5-, and 1,2,3,4-TeMBs at 423 K and 5.2 h1 WHSV for 3 h on
+stream, respectively, where conversions around 2% in steady state
+were achieved. The chromatogram given as a ﬁlled curve above
+each set of chromatograms for comparison is that from LaNa-Y
+after 1,2,4-TMB disproportionation at 403 K and 5.2 h1 WHSV
+for 10 h on stream. A serious drawback of this series of transalky-
+lations as a means for identifying 6mDPMs is that the dispropor-
+tionation of 1,2,4-TMB and 1,2,3-TMB over LaNa-Y, which can
+also yield 6mDPMs, occurs to a large extent under the conditions
+employed
+here,
+even
+with
+TeMBs
+present
+(Supplementary
+Fig. S6). This makes practically impossible to reasonably evaluate
+the contribution of transalkylation reactions to the resulting GC–
+MS data. As shown in Fig. 5, in fact, the two major GC–MS peaks
+in the chromatogram from LaNa-Y after 1,2,4-TMB disproportion-
+ation are always characterized by the same retention times as
+those of some peaks observed for the same catalyst after 1,2,4-
+and 1,2,3-TMB transalkylations with TeMBs isomers, respectively.
+In the case of 1,3,5-TMB, however, no disproportionation over
+LaNa-Y was found to occur at 423 K (Supplementary Fig. S6). As
+shown in Fig. 5, indeed, none of the GC–MS chromatograms from
+LaNa-Y after 1,3,5-TMB transalkylations with three different TeMB
+isomers, respectively, exhibit two peaks the retention times of
+which are exactly identical with those of the two major GC–MS
+peaks in the chromatogram from the same zeolite after 1,2,4-
+TMB disproportionation. More interestingly, one peak (marked by
+a closed circle) from LaNa-Y after 1,3,5-TMB transalkylation with
+1,2,3,5-TeMB shows the identical retention time with that of one
+of two major peaks from the identical catalyst after 1,2,4-TMB dis-
+proportionation. This transalkylation can form three different
+6mDPM isomers as reaction intermediates, that is, 2,20,30,4,50,6-,
+2,20,4,40,6,60-, and 2,30,4,40,50,6-6mDPMs which split off 1,2,4-,
+1,3,5-, and 1,2,3-TMBs, respectively (Supplementary Scheme S6).
+Since the normalized product distribution (72%) of 1,2,4-TMB is
+much
+higher
+than
+that
+(28%)
+of
+1,2,3-TMB,
+the
+2,30,4,40,50,
+6-6mDPM isomer cannot be responsible for the peak marked by
+a closed circle. Here we did not calculate the distribution of
+1,3,5-TMB as a product because this TMB isomer is also a reactant
+(50 mol% in the feed) of 1,3,5-TMB transalkylation with 1,2,3,5-
+TeMB. However, we found that the relative intensity ratio of the
+two GC–MS peaks in the chromatogram from LaNa-Y after this
+transalkylation is also 72:28. Since this ratio matches well with
+the normalized product distribution (72:28) between 1,2,4- and
+1,2,3-TMB, it is now possible to identify peak 5b in Fig. 2 as
+2,20,30,4,50,6-6mDPM rather than as 2,20,4,40,6,60-6mDPM: the for-
+mer isomer can split off 1,2,4-TMB, but the latter one cannot.
+The GC–MS chromatogram from LaNa-MOR after 1,2,4-TMB dis-
+proportionation at 403 K provides a clue to reasonably infer the
+6mDPM isomer responsible for peak 5c in Fig. 2, which is strongest
+Fig. 5. GC–MS ion chromatograms of the CH2Cl2 extracts from LaNa-Y after transalkylation reactions of (a) 1,2,4-, (b) 1,2,3-, and (c) 1,3,5-TMB isomers with 1,2,4,5-, 1,2,3,5-,
+and 1,2,3,4-TeMB isomers (from bottom to top) at 423 K and 5.2 h1 WHSV for 3 h on stream, respectively. For comparison, the chromatogram (ﬁlled curve) from LaNa-Y after
+1,2,4-TMB disproportionation at 403 K and 5.2 h1 WHSV for 10 h on stream is given above each set of the chromatograms from the same catalyst after different
+transalkylations at 423 K. The peak indicated by a closed circle in the chromatogram from LaNa-Y after a particular transalkylation is the unequivocally assigned peak. The
+ratio in parentheses is the normalized distribution between 1,2,4- and 1,2,3-TMBs in 1,3,5-TMB transalkylation with 1,2,4,5-TeMB.
+152
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 9]
+among the peaks assigned to 6mDPMs. Because this practically 1D
+12-ring pore zeolite gives only one 6mDPM signal (i.e., peak 5c),
+the 6mDPM isomer responsible for this signal cannot be bulkier
+than 2,30,4,40,50,6-6mDPM for peak 5b. According to the bimolecu-
+lar mechanism of 1,2,4-TMB disproportionation in Scheme 1, on
+the other hand, its 6mDPM isomers should be formed via 1,2,4-
+TMB transalkylation with one of three different (trimethyl-
+phenyl)methylium ions (species G), respectively. Recall that the
+LaNa-MOR catalyst isolated after 1,2,4-TMB disproportionation at
+403 K for 10 h on stream shows almost 100% selectivity to
+1,2,4,5-TeMB (peak 1a in Fig. 3) when ﬂushed in a N2 stream at
+the same temperature, unlike the case of LaNa-Y or LaNa-beta.
+Therefore, we can conclude that the formation of the 6mDPM iso-
+mer responsible for peak 5c in Fig. 2 may be governed by the reac-
+tion of (2,4,5-trimethylphenyl)methylium ion and 1,2,4-TMB. This
+led us to select one of 2,20,4,40,5,50-, 2,20,3,40,5,50-, and 2,20,3,40,50,6-
+6mDPMs as a promising candidate for peak 5 among the 18 differ-
+ent 6mDPM isomers that can be produced during 1,2,4-TMB trans-
+alkylations with one of three different TeMB isomers, respectively
+(Supplementary Scheme S7). Given the molecular dimensions of
+these three 6mDPM isomers (Supplementary Fig. S7) determined
+using the Gaussian 09 program and the size of 12-ring channels
+in LaNa-MOR, we believe that the slimmest 2,20,4,40,5,50-6mDPM
+isomer with dimensions of 11.4  5.9  5.3 Å3 may represent peak
+5c in Fig. 2.
+3.4. DFT calculations
+To gain further insights into the bimolecular mechanism of
+1,2,4-TMB disproportionation over large-pore zeolites and its reac-
+tion intermediates at the molecular level, we carried out relative
+energy calculations on the reactant, reaction intermediates, transi-
+tion states, and/or products in three large-pore zeolites with differ-
+ent framework structures. The relative energy level diagram for
+these species embedded in the 84T model of zeolite H-Y is shown
+in Fig. 6, and their relative energies are given in Table 2. Here
+2,20,4,40,50-5mDPM and 2,20,4,40,5,50-6mDPM were selected as rep-
+resentative 5mDPM and 6mDPM isomers, respectively, among the
+5mDPM and 6mDPM species observed in our study, because they
+split off m-xylene and 1,2,4,5-TeMB, respectively, the major prod-
+ucts of 1,2,4-TMB disproportionation over LaNa-Y (Supplementary
+Table S1). All energies are referenced relative to the energy of ‘‘the
+three 1,2,4-TMB molecules in H-Y’’ which satisfy the bimolecular
+reaction pathway in Scheme 1. The proton form (i.e., H-Y,
+H-MOR, and H-beta) of each zeolite was also employed in the
+DFT calculations, although the LaNa mixed-cation form was used
+in the catalytic experiments, to reduce the computational cost. It
+has been repeatedly shown that La3+ ion exchange in zeolites
+enhances, to some extent, their hydride transfer rate, whereas it
+has little inﬂuence on the adsorption enthalpy [39–43]. Therefore,
+we speculate that differences in the relative energy of reaction
+intermediates formed during 1,2,4-TMB disproportionation over
+the proton and LaNa forms of zeolites may not be so large. Another
+reason for the use of the proton form of zeolites in our theoretical
+investigation is the space occupation by La3+ ions which should be
+more remarkable in the channel-based zeolite (LaNa-MOR or LaNa-
+beta) than in the cage-based one (LaNa-Y).
+According to the work by Clark et al. [21,22], hydride abstrac-
+tion has the highest energy barrier among the elementary steps
+of m-xylene disproportionation over various zeolite catalysts, the
+most well-known example of transition state shape selectivity in
+zeolite catalysis [4]. This is also the case of 1,2,4-TMB dispropor-
+tionation over H-Y, because the relative energy barrier of transition
+state 1 (TS1) to the generation of three different types of dim-
+ethylphenylmethylium ions (species B) was calculated to be
+184 kJ mol1, the highest energy value among all elementary steps
+in Scheme 1. The (dimethylphenyl)methylium ions generated can
+in turn be converted to their alkoxide forms, because of the lower
+energy (122 kJ mol1) of the latter one. Once three different alkox-
+ide forms of 1,2,4-TMB are formed, they react with another 1,2,
+4-TMB molecule to create pentamethylated benzenium-type car-
+benium ions (species C) with a relative energy of 139 kJ mol1.
+Then, species C must overcome two energy barriers (TS2 and
+TS3)
+to
+produce
+a
+xylene
+molecule
+(F)
+and
+a
+(trimethyl-
+phenyl)methylium ion (G). We should note here that the energy
+barrier (64 kJ mol1) of TS4 to the formation of species I is much
+lower than that (184 kJ mol1) of hydride abstraction and transfer
+(TS1) from species G to B (Table 2). This supports the bimolecular
+reaction mechanism in Scheme 1, because cycle II has to be ther-
+modynamically favorable enough to operate by itself in order to
+produce a TeMB molecule.
+As described earlier, we were able to observe seven, seven, and
+ﬁve isomers among the nine possible 5mDPM isomers in the GC–
+MS chromatograms from LaNa-Y, LaNa-beta, and LaNa-MOR after
+1,2,4-TMB
+disproportionation
+at
+403 K
+for
+10 h
+on
+stream,
+Fig. 6. Relative energy level diagram for the reactant, reaction intermediates, and
+transition states of the bimolecular 1,2,4-TMB disproportionation over the 84T
+zeolite H-Y model.
+Table 2
+Relative energies of the reactant, reaction intermediates, transition states, and products of the bimolecular 1,2,4-TMB disproportionation over zeolite H-Y.
+Speciesa,b
+Energy (kJ mol1)
+Speciesa,b
+Energy (kJ mol1)
+Three 1,2,4-TMBs in H-Y
+0
+G-1+,2,4,5-TeMB
+137
+TS1
+184
+TS4
+201
+B
+147
+I
+186
+B-alkoxide
+122
+TS5
+220
+C
+139
+J
+94
+TS2
+278
+TS6
+230
+D
+101
+K
+165
+TS3
+218
+m-Xylene and 1,2,4,5-TeMB
+0
+E
+147
+a The same as the species given in Scheme 1.
+b 2,20,4,40,50-5mDPM and 2,20,4,40,5,50-6mDPM were selected as representative 5mDPM and 6mDPM isomers, respectively, because they split off m-xylene and 1,2,4,5-
+TeMB, respectively, the major products of 1,2,4-TMB disproportionation over all large-pore zeolites studied here (Supplementary Table S1).
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+153
+
+[Page 10]
+respectively. This led us to consider the possibility that the lack of
+particular 5mDPM isomers could be attributed to their large molec-
+ular dimensions, leading to serious geometric constraints when
+formed inside the void spaces of zeolite catalysts. To investigate
+the zeolite conﬁnement effects on the type of 5mDPM isomers
+formed, we ﬁrst calculated the strain energies of nine different
+5mDPM isomers embedded in the 84T H-Y model [44,45]. This is
+because the zeolite framework can change the intrinsic energy of
+5mDPM itself. As shown in Supplementary Fig. S8, however, there
+are no signiﬁcant differences in the calculated strain energy, mainly
+due to large differences between the molecular dimension of each
+isomer and the diameter (13.0 Å) of H-Y super cages. Therefore,
+we focused our attention on the relative energy calculations of
+5mDPM isomers within the 8T, 84T H-Y, 168 H-beta, and 68T
+H-MOR models.
+The relative energy calculation results in Fig. 7 and Table 3
+reveal that ﬁve sets of reaction intermediates associated with
+nine different 5mDPM isomers, which can be formed during
+1,2,4-TMB
+disproportionation,
+are
+always
+thermodynamically
+more stable in the constraint-free 8T model than in any of theo-
+retical zeolite models studied here. While the type of the 5mDPM
+isomer and/or its cationic analog with the highest relative energy
+differs according to that of the theoretical model, in addition, the
+highest energy level of reaction intermediates becomes higher in
+the order 8T (175 kJ mol1; species E of 20,3,30,4,60-5mDPM) < 84T
+H-Y (219 kJ mol1; species E of 2,20,30,5,60-5mDPM) < 168T H-beta
+(338 kJ mol1;
+species
+C
+of
+2,20,30,4,60-5mDPM) < 68T
+H-MOR
+(456 kJ mol1; species C of 2,20,30,5,50-5mDPM). Therefore, it is
+most likely that the formation of bicyclic reaction intermediates
+during the disproportionation reaction becomes energetically
+less favorable with decreasing the size of 12-ring pores in
+zeolites [21,38], probably due to the increase of geometric
+constraints and van der Waals interactions with the zeolite
+framework.
+Fig. 7 and Table 3 also show that all cationic analogs embedded in
+four different theoretical models, except species E and one of spe-
+cies C in 168T H-beta, are energetically less stable than the corre-
+sponding neutral 5mDPM species. For example, differences in the
+relative energy of any neutral 5mDPM isomer and its two different
+carbenium ions in 84T H-Y and 68T H-MOR are in the ranges 36–118
+and 30–116 kJ mol1, respectively. These values are in good agree-
+ment with the DFT calculations study on xylene disproportionation
+by Demuth et al. [38]: trimethylated benzenium-type carbenium
+ions, one kind of the reaction intermediates of this disproportion-
+ation reaction, are less stable by ca. 83 kJ mol1 in the 36T H-MOR
+model than their neutral trimethylated diphenylmethane (3mDPM)
+derivatives. While the precise reason the relative energies of all spe-
+cies E and one of species C in our 168T H-beta model are lower than
+their corresponding neutral analogs remains unknown, a similar
+result was also reported for the 3mDPM species embedded in the
+48T H-ZSM-22 (TON) model [38]. It thus appears that the relative
+energy of multi-alkylated bicyclic carbenium ions formed during
+zeolite-catalyzed reactions could be altered according to the frame-
+work topology of zeolite hosts.
+Fig. 7. Relative energy level diagrams for nine different 5mDPM isomers that can be formed during the bimolecular 1,2,4-TMB disproportionation (cycle I in Scheme 1) over
+the (a) 8T, (b) 84T H-Y, (c) 168T H-beta, and (d) 68T H-MOR models.
+154
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 11]
+Another interesting result obtained from Fig. 7 and Table 3 is
+that the constraint-free 8T model shows no signiﬁcant differences
+in the relative energy of the cationic analogs (species C) of
+2,20,4,40,50- and 2,20,30,4,60-5mDPMs, as well as of 20,3,4,40,50- and
+20,3,30,4,50-5mDPMs. However, the ﬁrst pair of cationic analogs in
+84T H-Y is characterized by a signiﬁcant energy difference
+(61 kJ mol1), although this is not the case of the second pair. Since
+their energy difference (10 kJ mol1) in 168T H-beta is again small,
+it can be concluded that the extent of conﬁnement effects differs
+notably according to the pore structure of zeolites, as well as to
+the type of bicyclic aromatic cation species formed during 1,2,4-
+TMB disproportionation. We should note here that when embed-
+ded in both 84T H-Y and 168T H-beta models, the cationic analogs
+of 2,20,30,4,60-, 20,3,30,4,60-, and 2,20,30,5,60-5mDPMs, the same
+5mDPM isomers as those formed during 1,2,3,4-TeMB transalkyla-
+tions with m-, o-, and p-xylenes, respectively, have considerably
+higher energies than the other two cationic analogs which can also
+be formed during the reaction of each of three different alkoxide
+forms (species B) with 1,2,4-TMB. Recall that their neutral 5mDPM
+isomers are not detectable in the GC–MS chromatograms from
+LaNa-Y and LaNa-beta after 1,2,4-TMB disproportionation at
+403 K for 10 h on stream (Figs. 2 and 3), respectively. This again
+shows that transition state shape selectivity is not always a critical
+factor governing the formation of particular types of 5mDPM iso-
+mers during the 1,2,4-TMB disproportionation over large-pore zeo-
+lites. It is worthwhile to note that the central sp3-hybridized
+carbon atom in 2,20,30,4,60-, 20,3,30,4,60-, and 2,20,30,5,60-5mDPMs is
+connected to the carbon atom of the benzene ring in which both
+neighbor carbons are methylated. Hence, these 5mDPM isomers
+should have higher formation energies than the other isomers,
+due to the severe steric hindrance imposed by their methyl groups.
+Among the ﬁve GC–MS signals representing 5mDPM isomers in
+all observed for LaNa-MOR after 1,2,4-TMB disproportionation at
+403 K, three of them are due to 2,20,40,5,50-, 2,20,4,40,5-, and
+20,3,4,40,50-5mDPMs responsible for peaks 4b, 4d, and 4g in Fig. 2,
+respectively. As shown in Fig. 7 and Table 3, they have the lowest
+relative energy among the three 5mDPM isomers which can be
+generated during the reactions between three different alkoxide
+forms with 1,2,4-TMB, respectively, supporting the reliability of
+their assignment made based on GC–MS analyses. While one of
+them is identical with peak 4e in Fig. 2, which remains unidenti-
+ﬁed, on the other hand, an unexpected calculation result was
+obtained from the 2,20,30,5,50-5mDPM isomer responsible for peak
+4a: its relative energy (365 kJ mol1) was calculated to be highest
+among the three isomers which can be produced by reaction of
+p-type alkoxide and 1,2,4-TMB. It is worth noting that when
+embedded in 68T H-MOR, 2,20,30,5,60-5mDPM, whose relative
+energy (331 kJ mol1) is lower by 34 kJ mol1 than the energy of
+2,20,30,5,50-5mDPM, is not detectable in the GC–MS chromatogram
+from LaNa-MOR after 1,2,4-TMB disproportionation at 403 K
+(Fig. 3). Although both isomers are characterized by the same rel-
+ative energy (101 kJ mol1) in 84T H-Y, in addition, the GC–MS sig-
+nal due to the latter isomer (2,20,30,5,60-5mDPM) was not observed
+for LaNa-Y (Fig. 2). These results strongly suggest that the intrazeo-
+litc formation of some 5mDPM isomers during 1,2,4-TMB dispro-
+portionation may be kinetically, rather than thermodynamically,
+driven.
+Fig. 8 shows the relative energy level diagrams for 2,20,4,40,5,50-,
+2,20,3,40,5,50-, and 2,20,3,40,50,6-6mDPMs, which were selected as
+three promising candidates for peak 5c among the 21 possible
+6mDPM isomers based on the GC–MS results in Figs. 2 and 3, in
+the 8T, 84T H-Y, 168T H-beta, and 68T H-MOR models, and their
+relative energies are given in Table 4. Like the case of 5mDPM spe-
+cies, the relative energies of all 6mDPM isomers were calculated to
+become higher in the order 8T < 84T H-Y < 168T H-beta < 68T H-
+MOR. This again shows that the formation of bicyclic aromatic
+reaction
+intermediates
+of
+1,2,4-TMB
+disproportionation
+over
+large-pore zeolites is energetically less favorable as the 12-ring
+pore size of zeolites decreases. The most important result obtained
+from Fig. 8 and Table 4 is that 2,20,4,40,5,50-6mDPM always has the
+lowest relative energy among the three 6mDPM isomers studied
+here, regardless of the type of theoretical models. On the basis of
+the catalytic and GC–MS results, as described above, we assigned
+peak 5c in Fig. 2 to this slimmest isomer among the 21 possible
+6mDPM isomers. Therefore, it is clear that the rational identiﬁca-
+tion of 5mDPM and 6mDPM species at their isomer level is now
+Table 3
+Relative energies of species B, C, D, E, and G (i.e., intermediate species of cycle I in Scheme 1) that can be formed during the bimolecular 1,2,4-TMB disproportionation over the 8T,
+84T H-Y, 168T H-beta, and 68T H-MOR models.
+Relative energy (kJ mol1)
+Zeolite
+Speciesa
+2,20,4,40,50-
+5mDPM
+2,20,30,4,50-
+5mDPM
+2,20,30,4,60-
+5mDPM
+20,3,4,40,50-
+5mDPM
+20,3,30,4,50-
+5mDPM
+20,3,30,4,60-
+5mDPM
+2,20,40,5,50-
+5mDPM
+2,20,30,5,50-
+5mDPM
+2,20,30,5,60-
+5mDPM
+8T
+B
+115
+115
+115
+107
+107
+107
+112
+112
+112
+C
+140
+159
+167
+132
+158
+157
+145
+157
+157
+D
+42
+52
+56
+40
+46
+54
+46
+50
+77
+E
+141
+152
+162
+134
+168
+175
+151
+159
+162
+G
+127
+129
+146
+127
+129
+146
+127
+129
+146
+84T H-Y
+B
+148
+148
+148
+180
+180
+180
+156
+156
+156
+C
+135
+168
+196
+116
+136
+159
+152
+160
+200
+D
+99
+110
+125
+76
+86
+89
+73
+101
+101
+E
+148
+158
+169
+141
+158
+155
+139
+170
+219
+G
+138
+147
+150
+138
+147
+150
+138
+147
+150
+168T H-
+beta
+B
+136
+136
+136
+143
+143
+143
+154
+154
+154
+C
+231
+289
+338
+221
+231
+254
+239
+250
+308
+D
+244
+269
+298
+213
+230
+253
+228
+239
+295
+E
+205
+208
+246
+199
+215
+246
+208
+214
+271
+G
+134
+150
+185
+134
+150
+185
+134
+150
+185
+68T H-
+MOR
+B
+191
+191
+191
+172
+172
+172
+193
+193
+193
+C
+313
+417
+342
+290
+376
+390
+297
+456
+418
+D
+264
+350
+312
+250
+341
+362
+262
+365
+331
+E
+340
+436
+428
+305
+381
+398
+342
+427
+417
+G
+211
+296
+246
+211
+296
+246
+211
+296
+246
+a The same as the species given in Scheme 1. D is one of nine possible 5mDPM isomers.
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+155
+
+[Page 12]
+possible, with the help of both experimental and theoretical
+approaches.
+Given the overall results of our study, there is no doubt that the
+existence of cavities and/or channels larger than 10-rings in zeolites
+is necessary to accommodate bulky 5mDPM and 6mDPM species as
+bicyclic reaction intermediates of 1,2,4-TMB disproportionation.
+Because the formation of 2,20,30,4,50- and 20,3,30,4,50-5mDPMs,
+which produce m- and o-xylenes, respectively, is possible over
+LaNa-Y and LaNa-beta with a 3D 12-ring pore system but not over
+the practically 1D 12-ring zeolites LaNa-MOR (Fig. 3), in particular,
+we can conclude that the bimolecular 1,2,4-TMB disproportionation
+over the latter zeolite is another excellent example of transition
+state shape selectivity in zeolite catalysis. Clearly, suppression of
+the formation of these two 5mDPM isomers as reaction intermedi-
+ates during this reaction should give higher p-xylene selectivity to
+the zeolite catalyst (Supplementary Table S1). This led us to propose
+that medium-pore zeolites containing large 12-ring cavities/chan-
+nels accessible only through 10-ring windows as a 1,2,4-TMB dis-
+proportionation catalyst may be superior to large-pore materials,
+because they are more selective to p-xylene formation.
+4. Conclusions
+The catalytic properties of three large-pore zeolites with
+different framework topologies are compared in 1,2,4-TMB dispro-
+portionation, and zeolite catalysts tested are subject to ex situ
+GC–MS analysis to identify the intermediates of this reaction. To
+our knowledge, the GC–MS results presented here are the ﬁrst to
+demonstrate that 5mDPM and 6mDPM species are main reaction
+intermediates of 1,2,4-TMB disproportionation over large-pore
+zeolites, allowing us to propose a new bimolecular reaction mech-
+anism for the formation of TeMBs and xylenes. Six out of the seven
+observed 5mDPM isomers, as well as two out of three 6mDPM
+isomers, were rationally identiﬁed at their isomer level by compar-
+isons of the GC–MS results from LaNa-Y, LaNa-beta, and LaNa-MOR
+after 1,2,4-TMB disproportionation with those from LaNa-Y after a
+total of 18 different transalkylations of three TeMB isomers with
+three xylene and three TMB isomers, respectively, followed by
+DFT calculations on their relative energies of these bicyclic aromatic
+reaction intermediates. Using a combination of experimental and
+theoretical approaches, we were able to conﬁrm that unlike the
+case of LaNa-Y and LaNa-beta, the bimolecular 1,2,4-TMB dispro-
+portionation over LaNa-MOR is dominated by transition state shape
+selectivity, largely due to its practically 1D 12-ring channel system.
+The overall results of this study suggest that medium-pore zeolites
+containing large 12-ring cavities/channels accessible through
+10-ring windows only may be more effective than large-pore
+zeolites for steering the disproportionation of 1,2,4-TMB toward
+high-valued p-xylene rather than its ortho- or meta-isomer.
+Acknowledgments
+This work was supported by the National Creative Research Ini-
+tiative Program (2012R1A3A2048833) and the BK 21-plus Program
+through the National Research Foundation of Korea.
+Appendix A. Supplementary material
+Supplementary data associated with this article can be found, in
+the online version, at http://dx.doi.org/10.1016/j.jcat.2014.12.029.
+Fig. 8. Relative energy level diagrams for three different 6mDPM isomers that can be formed during the bimolecular 1,2,4-TMB disproportionation (cycle II in Scheme 1) over
+the (a) 8T, (b) 84T H-Y, (c) 168T H-beta, and (d) 68T H-MOR models.
+Table 4
+Relative energies of species G, I, J, and K (i.e., intermediate species of cycle II in Scheme 1) that can be formed during the bimolecular 1,2,4-TMB disproportionation over the 8T,
+84T H-Y, 168T H-beta, and 68T H-MOR models.
+Zeolite
+Speciesa
+Relative energy (kJ mol1)
+2,20,4,40,5,50-6mDPM
+2,20,3,40,5,50-6mDPM
+2,20,3,40,50,6-6mDPM
+8T
+G
+127
+127
+127
+I
+135
+155
+158
+J
+55
+64
+66
+K
+121
+132
+134
+84T H-Y
+G
+138
+138
+138
+I
+185
+211
+224
+J
+93
+108
+127
+K
+152
+169
+179
+168T H-beta
+G
+134
+134
+134
+I
+248
+255
+290
+J
+269
+280
+331
+K
+253
+272
+312
+68T H-MOR
+G
+211
+211
+211
+I
+357
+465
+563
+J
+296
+388
+503
+K
+327
+433
+523
+a The same as the species given in Scheme 1. J is one of three 6mDPM isomers selected due to the reason given in the text.
+156
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+
+[Page 13]
+References
+[1] N.Y. Chen, T.F. Degnan, C.M. Smith, Molecular Transport and Reaction in
+Zeolites: Design and Application of Shape Selective Catalysts, VCH, New York,
+1994. p. 173.
+[2] J.D. Sherman, Proc. Natl. Acad. Sci. U.S.A. 96 (1999) 3471.
+[3] M.A. Camblor, S.B. Hong, in: D.W. Bruce, D. O’Hare, R.I. Walton (Eds.), Porous
+Materials, Wiley, Chichester, 2011, p. 265.
+[4] T.F. Degnan, J. Catal. 216 (2003) 32.
+[5] W. Vermeiren, J.-P. Gilson, Top. Catal. 52 (2009) 1131.
+[6] H.-K. Min, S.B. Hong, Korean Chem. Eng. Res. 51 (2013) 1.
+[7] J.A. Martens, J. Perez-Pariente, E. Sastre, A. Corma, P.A. Jacobs, Appl. Catal. 45
+(1988) 85.
+[8] H.P. Röger, K.P. Möller, C.T. O’Connor, Microporous Mater. 8 (1997) 151.
+[9] S. Al-Khattaf, M.N. Akhtar, T. Odedairo, A. Aitani, N.M. Tukur, M. Kubu˚ , Z.
+Musilová-Pavlacˇková, J. Cˇejka, Appl. Catal., A 394 (2011) 176.
+[10] H.P. Röger, K.P. Möller, C.T. O’Connor, J. Catal. 176 (1998) 68.
+[11] I. Wang, T.C. Tsai, S.T. Huang, Ind. Eng. Chem. Res. 29 (1990) 2005.
+[12] M. Guisnet, P. Magnoux, Appl. Catal. 54 (1989) 1.
+[13] H.S. Cerqueira, P. Magnoux, D. Martin, M. Guisnet, Appl. Catal., A 208 (2001)
+359.
+[14] M. Guisnet, J. Mol. Catal. A 182 (2002) 367.
+[15] A. Sassi, M.A. Wildman, J.F. Haw, J. Phys. Chem. B 106 (2002) 8768.
+[16] S. Svelle, U. Olsbye, K.-P. Lillerud, S. Kolboe, M. Bjørgen, J. Am. Chem. Soc. 128
+(2006) 5618.
+[17] M. Bjørgen, S. Akyalcin, U. Olsbye, S. Benard, S. Kolboe, S. Svelle, J. Catal. 275
+(2010) 170.
+[18] M.V. Luzgin, A.A. Gabrienko, V.A. Rogov, A.V. Toktarev, V.N. Parmon, A.G.
+Stepanov, J. Phys. Chem. C 114 (2010) 21555.
+[19] H.-K. Min, S.B. Hong, J. Phys. Chem. C 115 (2011) 16124.
+[20] H.-K. Min, S.H. Cha, S.B. Hong, ACS Catal. 2 (2012) 971.
+[21] L.A. Clark, M. Sierka, J. Sauer, J. Am. Chem. Soc. 126 (2004) 936.
+[22] L.A. Clark, M. Sierka, J. Sauer, J. Am. Chem. Soc. 125 (2003) 2136.
+[23] D.M. McCann, D. Lesthaeghe, P.W. Kletnieks, D.R. Guenther, M.J. Hayman, V.
+Van Speybroeck, M. Waroquier, J.F. Haw, Angew. Chem., Int. Ed. 47 (2008)
+5179.
+[24] B. Boekfa, S. Choomwattana, P. Khongpracha, J. Limtrakul, Langmuir 25 (2009)
+12990.
+[25] H. Fang, A. Zheng, J. Xu, S. Li, Y. Chu, L. Chen, F. Deng, J. Phys. Chem. C 115
+(2011) 7429.
+[26] D. Tranca, N. Hansen, J. Swisher, B. Smit, F. Keil, J. Phys. Chem. C 116 (2012)
+23408.
+[27] S. Xu, A. Zheng, Y. Wei, J. Chen, J. Li, Y. Chu, M. Zhang, Q. Wang, Y. Zhou, J.
+Wang, F. Deng, Z. Liu, Angew. Chem., Int. Ed. 52 (2013) 11564.
+[28] R.A. van Santen, G.J. Kramer, Chem. Rev. 95 (1995) 637.
+[29] C.A. Emeis, J. Catal. 141 (1993) 347.
+[30] H.-K. Min, V. Chidambaram, S.B. Hong, J. Phys. Chem. C 114 (2009) 1190.
+[31] NIST Chemistry Web book. <http://webbook.nist.gov/chemistry>.
+[32] Ch. Baerlocher, L.B. McCusker, Database of Zeolite Structures. <http://www.
+iza-structure.org/databases/>.
+[33] M.J. Frisch, et al., Gaussian 09, Revision C.01, Gaussian Inc., Wallingford, CT,
+2010.
+[34] Y. Chu, B. Han, A. Zheng, F. Deng, J. Phys. Chem. C 116 (2012) 12687.
+[35] J. Weitkamp, S. Ernst, Catal. Today 19 (1994) 107.
+[36] U. Weiß, M. Weihe, M. Hunger, H.G. Karge, J. Weitkamp, Stud. Surf. Sci. Catal.
+105 (1997) 973.
+[37] S.H. Hasting, D.E. Nicholson, J. Chem. Eng. Data 6 (1961) 1.
+[38] T. Demuth, P. Raybaud, S. Lacombe, H. Toulhoat, J. Catal. 222 (2004) 323.
+[39] Y. Miyamoto, N. Katada, M. Niwa, Microporous Mesoporous Mater. 40 (2000)
+271.
+[40] F. Eder, M. Stockenhuber, J.A. Lercher, Zeolites 18 (1997) 75.
+[41] C. Sievers, A. Onda, R. Olindo, J.A. Lercher, J. Phys. Chem. C 111 (2007) 5454.
+[42] M.A. Sanchez-Castillo, R.J. Madon, J.A. Dumesic, J. Phys. Chem. B 109 (2005)
+2164.
+[43] F. Schüßler, E.A. Pidko, R. Kolvenbach, C. Sievers, E.J.M. Hensen, R.A. van
+Santen, J.A. Lercher, J. Phys. Chem. C 115 (2011) 21763.
+[44] X. Yi, Y. Byun, Y. Chu, A. Zheng, S.B. Hong, F. Deng, J. Phys. Chem. C 117 (2013)
+23626.
+[45] Y. Byun, D.Jo.D.N. Shin, S.B. Hong, ACS Catal. 4 (2014) 1764.
+S.H. Cha et al. / Journal of Catalysis 323 (2015) 145–157
+157

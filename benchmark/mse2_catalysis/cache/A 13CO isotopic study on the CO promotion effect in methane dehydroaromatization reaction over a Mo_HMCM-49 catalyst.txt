@@ -1,0 +1,414 @@
+[Page 1]
+Journal of Natural Gas Chemistry 19(2010)1–5
+A 13CO isotopic study on the CO promotion effect in methane
+dehydroaromatization reaction over a Mo/HMCM-49 catalyst
+Songdong Yao,
+Changyong Sun,
+Juan Li,
+Xiumin Huang,
+Wenjie Shen∗
+State Key Laboratory of Catalysis, Dalian Institute of Chemical Physics, Chinese Academy of Sciences, Dalian 116023, Liaoning, China
+[ Received June 9, 2009; Revised July 10, 2009; Available online December 30, 2009 ]
+Abstract
+The promotion effect of CO in methane dehydroaromatization was investigated using 13CO probe molecules. By alternative injection of
+13CO to the methane feed, the distribution of 13CxC6−xH6 (x = 0–3) products changed significantly, confirming the participation of 13CO
+in the reaction network. The addition of 13CO did not change the conversion of CH4 but improved slightly the durability of the methane
+dehydroaromatization (MDA) reaction, which might be caused by the interaction of the dissociated oxygen species and the deposited carbon
+species. The ratio of 13CxC6−xH6 (x = 0–3) varied with the time on stream, which was determined by the competitive reactions of methane
+decomposition and 13CO dissociation.
+Key words
+13CO labeling; methane dehydroaromatization; Mo/HMCM-49 catalyst; deactivation
+1. Introduction
+Methane dehydroaromatization to aromatics (MDA) over
+Mo-zeolite catalysts is one of the most promising routes for
+the effective utilization of natural gas [1−4]. Generally, the
+MDA reaction follows a bi-functional mechanism, in which
+the molybdenum carbide species formed by the reaction of
+MoOx with CH4 during the induction period will activate
+methane to form C2 species, whilst the Br¨onsted acidic sites of
+the zeolites will catalyze the oligomerization of the C2 species
+to aromatics [2,5]. However, heavy deposition of coke on the
+catalyst causes a rapid deactivation. In addition to mediating
+the acidic and structural properties of the zeolites for inhibit-
+ing coke deposition on the catalysts [6−10], the presence of
+trace amounts of H2, CO2 and H2O in the methane feed has
+been found to be effective for lowering the deposition of coke,
+thus improving the durability of the MDA reaction [11−18].
+In particular, the effect of CO addition to the methane
+feed seems to be quite efficient in promoting the durability
+of the MDA reaction. Ichikawa and co-workers have reported
+that adding of CO to the methane feed could stabilize the for-
+mation rate of benzene over a Mo/HZSM-5 catalyst [11,12].
+Based on a 13CO isotopic labeling study, they proposed that
+CO may dissociate on the catalyst surface to form active
+species such as [C] and [O]. The active carbon species [C]
+is then hydrogenated to [CHx], followed by oligomerization
+with [CHx] derived from CH4 to form higher hydrocarbons
+such as benzene and naphthalene, while the oxygen species
+[O] dissociated from CO may react with the inert surface car-
+bon species (coke) to form CO, resulting in the suppression
+of coke formation on the catalyst [11,12]. However, Liu et
+al. have found that the addition of CO did not affect the con-
+version of methane and the formation rate of aromatics on a
+Mo/HMZSM-5 catalyst. They stated that CO can only be used
+as an inert gas during the MDA reaction [15].
+Therefore, it seems that the effect of CO addition to the
+methane feed on the durability of the MDA reaction is still
+a controversial topic.
+In this work, we used 13CO probe
+molecules to trace the carbon species of the carbon monox-
+ide added to the methane feed during the MDA reaction over
+a Mo/HMCM-49 catalyst.
+2. Experimental
+2.1. Catalyst preparation
+The Mo/HMCM-49 catalyst (6 wt% Mo) was pre-
+pared
+by
+incipient
+impregnation
+of
+10 g
+HMCM-49
+(SiO2/Al2O3 = 12.5) zeolite with a proper concentration of
+15 ml of aqueous ammonium heptamolybdate solution at
+∗Corresponding author. Tel: +86-411-84379085; Fax: +86-411-84694447; E-mail: shen98@dicp.ac.cn
+This work was supported by the National Basic Research Program of China (2005CB221400)x
+Copyright©2010, Dalian Institute of Chemical Physics, Chinese Academy of Sciences. All rights reserved.
+doi:10.1016/S1003-9953(09)60031-1
+
+[Page 2]
+2
+Songdong Yao et al./ Journal of Natural Gas Chemistry Vol. 19 No. 1 2010
+room temperature. After drying at 393 K for 12 h, the solid
+obtained was calcined at 773 K in air for 6 h.
+2.2. MDA reaction
+Typical MDA reactions were conducted with a contin-
+uous flow fixed-bed quartz reactor under atmospheric pres-
+sure. 200 mg of Mo/HMCM-49 catalyst (20–40 mesh) was
+loaded and heated from room temperature to 973 K at a rate
+of 10 K/min under a He flow (5 ml/min).
+Then, the feed
+gas comprising 90%CH4 and 10%N2, with a methane gas
+hourly space velocity (GHSV) of 1350 ml/(g·h), was intro-
+duced through a mass flow controller. After reacting at 973 K
+for 0.41 h, the temperature was increased to 1023 K at a rate of
+5 K/min and maintained at this temperature. For the CO-MDA
+reaction, a feed stream of 9.5%CO/81.5%CH4/9.0%N2 with a
+GHSV of methane of 1350 ml/(g·h) was switched to the re-
+actor after the reaction was conducted at 1023 K for 0.17 h.
+N2 in the feed was used as an internal standard for estimat-
+ing the carbon balance. Effluents were analyzed by an on-
+line gas chromatograph (Varian CP-3800) equipped with a
+flame ionization detector (FID) and a thermal conductivity
+detector (TCD).
+2.3. 13CO labeled MDA reaction
+13CO-MDA reactions were conducted with a U-shaped
+quartz tubular reactor equipped with an online quadruple mass
+spectrometer (Balzers, QMS 200). 200 mg Mo/HMCM-49
+catalyst (20–40 mesh) was heated from room temperature
+to 973 K at a rate of 10 K/min under a He flow (5 ml/min).
+Then, a 90%CH4/10%N2 mixture with a methane gas hourly
+space velocity (GHSV) of 1350 ml/(gcat·h) was introduced
+through a mass flow controller. After reacting at 973 K for
+0.41 h, the temperature was increased to 1023 K with a rate
+of 5 K/min and maintained at this temperature.
+After the
+reaction was conducted at 1023 K for 0.17 h, a feed stream
+of 8.4%13CO/82.5%CH4/9.1%He with a GHSV of methane
+of 1350 ml/(g·h) was switched to the reactor.
+MS signals
+of m/e = 2, 16, 18, 27, 28, 29, 44, 45 and 78–84, repre-
+senting the evolutions of H2, CH4, H2O, C2H4, CO, 13CO,
+CO2, 13CO2 and 13CxC6−xH6 (x = 0–6), respectively, were
+monitored. The fragments of CO2 and 13CO2 (m/e = 44 and
+45, respectively) contributed by the signal of CO (m/e = 28)
+and 13CO (m/e = 29), respectively, were subtracted accord-
+ing to the standard weight peaks of the mass spectrometer
+from the total intensity at m/e = 28 or 29. The contributions
+of CO to 13CO (1.1% according to natural abundance) and
+CO2 to 13CO2 (1.3% according to natural abundance) were
+also subtracted.
+2.4. TPO measurement
+Temperature programmed oxidation (TPO) of the used
+catalysts was conducted with a U-shaped quartz tubular re-
+actor equipped with an online quadruple mass spectrometer
+(Balzers, QMS 200).
+A 100 mg sample was heated from
+room temperature to 773 K at a rate of 15 K/min with a He
+flow (30 ml/min) and maintained at this temperature for 0.5 h.
+After cooling to room temperature, the sample was flushed
+with a 20%O2/He mixture (40 ml/min) for 1 h and heated to
+1073 K at a rate of 8 K/min. MS signals of m/e = 28, 29, 44
+and 45 were monitored.
+3. Results and discussion
+3.1. CO promotion effect
+Figure 1 compares the conversion of methane and the
+yield of aromatics between the MDA and the CO-MDA reac-
+tions on the Mo/HMCM-49 catalyst. The MDA reaction ex-
+perienced an induction period of 2.5 h, during which the con-
+version of methane decreased to 14.2% and the yield of aro-
+matics increased to 11.5%. This induction period is caused by
+the reaction of the MoOx species with CH4 to form the active
+Mo carbides (MoC2 and/or MoOxCy) needed for the activa-
+tion of methane and for the formation of C2 species [5]. After
+that, the conversion of methane and the yield of aromatics de-
+creased rapidly to 6.5% and 3.8%, respectively, within 11.7 h
+time on stream, mainly due to the deposition of coke on the
+catalyst. For the CO-MDA reaction, a similar induction pe-
+riod was observed, during which the conversion of methane
+decreased to 16.6% and the yield of aromatics gradually in-
+creased to 12.8% at a reaction time of 5 h. Then, the reaction
+experienced an obviously slow deactivation in the following
+9 h on stream, during which the conversion of methane and the
+yield of aromatics decreased very slowly to 12.8% and 10.9%,
+Figure 1.
+Conversion of CH4 (a) and yield of aromatics (b) with time
+on stream in the MDA and CO-MDA reactions.
+Conditions:
+methane
+GHSV = 1350 h−1, 1023 K
+
+[Page 3]
+Journal of Natural Gas Chemistry Vol. 19 No. 1 2010
+3
+respectively.
+Finally, the conversion of methane and the
+yield of aromatics decreased rapidly to 8.0% and 5.1% within
+another 6 h.
+Apparently, the addition of CO to the methane feed has
+improved the durability of the MDA reaction significantly.
+It was reported previously that the addition of 1.8%CO to
+the CH4 feed led to a superior MDA performance over a
+Mo/HZSM-5 catalyst. The conversion of methane could be
+maintained at 8% and the formation rate of benzene was 0.9–
+1.05×10−7 mol/(g·s) for more than 30 h [11]. This promo-
+tion effect of CO addition may be explained by the mech-
+anism proposed by Ichikawa, namely, CO may dissociate
+on the catalyst surface to form active [O] species, which
+in turn may eliminate the surface carbon species (coke) of
+the catalyst [11].
+3.2. 13CO labelled MDA reaction
+Figure 2 shows the MS signals of the products obtained
+from the 13CO-MDA reaction. For the MDA reaction alone
+at 973 K, the formation of CO2, CO and H2O appeared at the
+very beginning of the reaction, indicating the reduction of the
+MoO3 species by CH4. MoOx was initially reduced by CH4
+to form MoO2, releasing CO2 and H2O. The MoO2 species
+were then further reduced by CH4 to form MoOxCy and/or
+MoxCy species, releasing large amounts of CO and H2, and
+small amounts of CO2 and H2O [5]. After reacting for about
+0.2 h, C6H6 was formed, indicating the formation of the active
+Mo species that were responsible for the activation of methane
+and the formation of C2 species [5]. When the reaction tem-
+perature was increased to 1023 K, the evolution of CO and H2
+has enhanced slightly, and the evolution of C6H6 decreased.
+This might be caused by the further carbonization of the Mo
+species.
+When 13CO was introduced to the methane feed, the evo-
+lution of CO increased rapidly, and the intensities of 13CC5H6,
+13C2C4H6 and 13C3C3H6 enhanced significantly, indicating
+the incorporation of 13C in the benzene. A previous study
+with a reaction mixture of 8%13CO/92%CH4 has shown that
+the isotopic 13C was incorporated into the benzene product
+with a random distribution [12].
+Figure 3 shows the distribution of the
+13CxC6−xH6
+(x = 0–3) products with alternative injection of 13CO during
+the MDA reaction at 1023 K. 13CO was almost consumed
+with the appearance of CO in the outlet stream, and sig-
+nificant amounts of 13CC5H6 was formed.
+This confirms
+the dissociation of 13CO and the participation of 13C in the
+formation of benzene. When 13CO was removed from the
+feed, the intensities of 13CC5H6, 13C2C4H6 and 13C3C3H6
+decreased immediately but the intensity of C6H6 increased
+greatly.
+This phenomenon clearly demonstrates that the
+formation of 13CC5H6, 13C2C4H6 and 13C3C3H6 is associ-
+ated with the 13CO molecules.
+As 13CO was re-added to
+the methane feed, CO appeared again and the formation of
+13CC5H6, 13C2C4H6 and 13C3C3H6 has recovered to their
+original levels, further confirming the participation of the
+13C in the reaction network. The MDA reaction is known to
+Figure 2. The m/e intensities of products during initial stage of the 13CO-
+MDA reaction. Conditions: methane GHSV = 1350 h−1
+follow a bi-functional mechanism, in which the C2 species are
+formed by the activation of CH4 on the Mo2C and/or MoOxCy
+species and then are converted to C6H6 on the Br¨onsted acidic
+sites [2]. For a CH4 feed only, C6H6 is solely formed from
+the oligomerization of the C2 species. As for the 13CO-CH4
+reaction, 13CO may dissociate on the surface of the catalyst to
+form 13Cα (adsorbed atomic carbon), which is further con-
+verted to 13Cβ (polymeric carbon) and 13Cc (graphitic car-
+bon) at temperatures higher than 923 K [19,20]. The 13Cα and
+13Cβ species are reactive and thus could be hydrogenated to
+the 13CHx species [20]. Then coupling of the 13CHx species
+would form isotopic C2 species (13CCHx and 13C2Hx) that are
+further converted to isotopic benzene (13CC5H6, 13C2C4H6
+and 13C3C3H6).
+Although the dissociation of the 13CO and the partici-
+pation of the 13C in the formation of benzene have been re-
+ported previously by Ichikawa and co-workers, however, the
+
+[Page 4]
+4
+Songdong Yao et al./ Journal of Natural Gas Chemistry Vol. 19 No. 1 2010
+promotion effect of CO is still under suspicion [11,15]. Igle-
+sia and co-workers have found that, on a Mo/HZSM-5 catalyst
+at 950 K, the addition of CO did not influence the conversion
+of CH4, the formation rate of C2, C6H6 and C12+, as well as
+the catalyst deactivation rate. They stated that CO acts es-
+sentially as an inert during the MDA reaction [15]. In this
+work we have found that, at the reaction point of 3 h when the
+13CO was removed, and at the reaction point of 5.3 h when
+the 13CO re-added to the feed, the evolution of CH4 varied
+only slightly in both cases. It seemed that the addition of
+13CO did not influence the MDA reaction. However, as the
+13CO was removed from the methane feed during the reaction
+period of 3 h to 5.3 h, the evolution of CH4 increased more
+quickly. Clearly, 13CO can suppress the deactivation of the
+MDA reaction, which might be resulted from that the disso-
+ciated oxygen species had reacted with the deposited carbon
+species on the Mo/HMCM-49 catalyst. The dissociation of
+13CO and the MDA reaction are likely to be two independence
+processes, and they interfere with each other through the
+common carbon pool. The additional 13CHx species from
+Figure 3.
+The m/e intensities of CH4, CO, 13CO and 13CxC6−xH6
+(x = 0–3) with alternative injection of 13CO during the MDA reaction. Con-
+ditions: methane GHSV = 1350 h−1, 1023 K
+the dissociation of 13CO cannot influence the CHx species
+formed from the decomposition of CH4, so that the ad-
+dition of
+13CO to the methane feed did not affect the
+conversion of methane.
+Figure 4 shows the ratio of 13CO/(13CO+CO) and the dis-
+tribution of 13CxC6−xH6 (x = 0–3) during the 13CO-MDA re-
+action as a function of time on stream at 1023 K. The ratio of
+13CO/(13CO+CO) in the outlet stream increased from 0.19%
+at 2 h to 0.35% at 10 h, indicating a decreasing in dissocia-
+tion of 13CO on the surface of the catalyst. This is because
+the active Mo species (Mo2C and/or MoOxCy) were gradu-
+ally covered by the deposited coke, which in turn inhibited
+the dissociation of 13CO.
+Figure 4. The ratio of 13CO/(13CO+CO) and the fraction of 13CxC6−xH6
+(x = 0–3)
+during
+the
+13CO-MDA
+reaction.
+Conditions:
+methane
+GHSV = 1350 h−1, 1023 K
+The fraction of C6H6 decreased from 0.41 at 2 h to 0.30 at
+10 h, but the fractions of 13CC5H6, 13C2C4H6 and 13C3C3H6
+increased gradually. As we know, the formation of C6H6 is
+related to the C2Hx species produced by the decomposition
+of methane, while the formation of the 13CC5H6, 13C2C4H6
+and 13C3C3H6 species are related to the intermediate 13CCHx
+or 13C2Hx species produced by the hydrogenation of the 13C
+species. With time on stream, the formation of C6H6 and the
+conversion of methane decreased gradually due to the deposi-
+tion of coke on the surface of the catalyst. At the same time,
+formation of the 13C and 13CHx species decreased a little due
+to the slow deactivation of 13CO dissociation on the active
+Mo species. Although the 13CHx species did not affect the
+formation of the CHx species, it could change the ratio of
+
+[Page 5]
+Journal of Natural Gas Chemistry Vol. 19 No. 1 2010
+5
+13CHx in the carbon pool. Thus, the ratio between the iso-
+topic 13C2 species and the C2 species would be varied with
+time on stream, and the fraction of 13CxC6−xH6 (x = 0–3) in
+the product depended on the competitive reactions of methane
+decomposition and 13CO dissociation.
+3.3. TPO experiment
+Figure
+5
+shows
+the
+TPO
+profile
+of
+the
+used
+Mo/HMCM-49 catalyst for the 13CO-MDA reaction in Fig-
+ure 4. In addition to the desorption of CO and CO2, des-
+orption of 13CO and 13CO2 were also detected. Generally,
+the desorption peak at the high temperature (851 K) rep-
+resents poly-aromatics species deposited on the Br¨onsted
+acidic sites, which are mainly responsible for the deactiva-
+tion of the catalyst [21,22]. The two peaks at low temper-
+atures (763 K and 781 K, respectively) correspond to car-
+bonaceous species associated with agglomerated Mo2C par-
+ticles covered by graphite carbon, and to the Mo carbides
+in the channel of the zeolite, respectively [21,23]. Clearly,
+some isotopic carbon species were deposited on the sur-
+face of the catalyst during the 13CO-MDA reaction. After
+reacting for 10 h, about 13.9% isotopic coke was incorpo-
+rated in the deposited coke associated with the Mo species,
+while about 11.6% isotopic coke in the poly-aromatics
+coke associated with the Br¨onsted acidic sites, being higher
+than that in the feed gas (9.2%).
+This might be caused
+by the different decomposition rates between CH4 and 13CO.
+Figure 5.
+TPO profile of the used Mo/HMCM-49 catalyst after 10 h
+13CO-MDA reaction. Conditions: methane GHSV = 1350 h−1, 1023 K
+During the reaction, about 70%–80% of the 13CO was disso-
+ciated while only 10%–20% of methane was converted. Ob-
+viously, more 13C carbonaceous substance would participate
+in the reaction and deposited on the surface of the catalyst.
+4. Conclusions
+The dissociation of 13CO and the decomposition of CH4
+are two independent processes involved in the 13CO-MDA re-
+action. The addition of 13CO did not change the conversion of
+CH4 but slightly improved the stability of the MDA reaction,
+which might be caused by the fact that the dissociated oxygen
+species had reacted with the deposited carbon species.
+13C
+participates in the formation of aromatics by forming addi-
+tional 13CHx species to the CHx pool, producing isotopic aro-
+matics and isotopic coke on the surface of the catalyst. The ra-
+tio of 13CxC6−xH6 (x = 0–3) in the benzene varied with time
+on stream, which was determined by the competitive reactions
+of methane decomposition and 13CO dissociation.
+References
+[1] Xu Y D, Lin L W. App Catal A, 1999, 188: 53
+[2] Xu Y D, Bao X H, Lin L W. J Catal, 2003, 216: 386
+[3] Choudhary T V, Aksoylu E, Goodman D W. Catal Rev-Sci Eng,
+2003, 45: 151
+[4] Lunsford J H. Catal Today, 2000, 63: 165
+[5] Ma D, Shu Y Y, Cheng M J, Xu Y D, Bao X H. J Catal, 2000,
+194: 105
+[6] Ding W P, Meitzner G D, Iglesia E. J Catal, 2002, 206: 14
+[7] Su L L, Liu L, Zhuang J Q, Wang H X, Li Y G, Shen W J, Xu
+Y D, Bao X H. Catal Lett, 2003, 91: 155
+[8] Tan P L, Au C T, Lai S Y. Appl Catal A, 2007, 324: 36
+[9] Li Y G, Liu L, Huang X M, Liu X M, Shen W J, Xu Y D, Bao
+X H. Catal Commun, 2007, 8: 1567
+[10] Sun C Y, Yao S D, Shen W J, Lin L W. Microporous Mesoporous
+Mater, 2009, 122: 48
+[11] Liu S T, Dong Q, Ohnishi R, Ichikawa M. Chem Commun, 1998:
+1217
+[12] Ohnishi R, Liu S T, Dong Q, Wang L S, Ichikawa M. J Catal,
+1999, 182: 92
+[13] Liu S L, Ohnishi R, Ichikawa M. J Catal, 2003, 220: 57
+[14] Ma H T, Ohnishi R, Ichikawa M. Catal Lett, 2003, 89: 143
+[15] Liu Z, Nutt M A, Iglesia E. Catal Lett, 2002, 81: 271
+[16] Lacheen H S, Iglesia E. J Catal, 2005, 230: 173
+[17] Rodrigues A C C, Monteiro J L F. Catal Lett, 2007, 117: 166
+[18] Rodrigues A C C, Monteiro J L F. Catal Commun, 2008,
+9:
+1060
+[19] Bartholomew C H. Catal Rev-Sci Eng, 1982, 24: 67
+[20] Bartholomew C H. Appl Catal A, 2001, 212: 17
+[21] Liu H M, Li Y, Shen W J, Bao X H, Xu Y D. Catal Today, 2004,
+93-95: 65
+[22] Guisnet M, Magnoux P. Appl Catal A, 2001, 212: 83
+[23] Zaikovskii V I, Vosmerikov A V, Anufrienko V F, Korobitsyna
+L L, Kodenev E G, Echevskii G V, Vasenin N T, Zhuravkov S P,
+Matus E V, Ismagilov Z R, Parmon V N. Kinet Catal, 2006, 47:
+389

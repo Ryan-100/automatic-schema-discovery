@@ -1,0 +1,1292 @@
+[Page 1]
+This is an Accepted Manuscript, which has been through the  
+Royal Society of Chemistry peer review process and has been 
+accepted for publication.
+Accepted Manuscripts are published online shortly after 
+acceptance, before technical editing, formatting and proof reading. 
+Using this free service, authors can make their results available 
+to the community, in citable form, before we publish the edited 
+article. We will replace this Accepted Manuscript with the edited 
+and formatted Advance Article as soon as it is available.
+You can find more information about Accepted Manuscripts in the 
+author guidelines.
+Please note that technical editing may introduce minor changes 
+to the text and/or graphics, which may alter content. The journal’s 
+standard Terms & Conditions and the ethical guidelines, outlined 
+in our author and reviewer resource centre, still apply. In no 
+event shall the Royal Society of Chemistry be held responsible 
+for any errors or omissions in this Accepted Manuscript or any 
+consequences arising from the use of any information it contains. 
+Accepted Manuscript
+rsc.li/pccp
+PCCP
+Physical Chemistry Chemical Physics
+www.rsc.org/pccp
+ISSN 1463-9076
+PERSPECTIVE
+Darya Radziuk and Helmuth Möhwald
+Ultrasonically treated liquid interfaces for progress in cleaning and 
+separation processes
+Volume 18 Number 1 7 January 2016 Pages 1–636
+PCCP
+View Article Online
+View Journal
+This article can be cited before page numbers have been issued, to do this please use:  F. Yin, G. Wang
+and M. LI, Phys. Chem. Chem. Phys., 2017, DOI: 10.1039/C7CP03440G.
+
+[Page 2]
+1 
+ 
+A Periodic Density Functional Theory Analysis of Direct Methane Conversion into 
+Ethylene and Aromatic Hydrocarbons Catalyzed by Mo4C2/ZSM-5 
+Feng Yin 1, Meng-Ru Li 2 and Gui-Chang Wang*,1,2 
+(1College of Chemistry, Key Laboratory of Advanced Energy Materials Chemistry (Ministry of Educa-
+tion) and Collaborative Innovation Center of Chemical Science and Engineering(Tianjin),Nankai Uni-
+versity, Tianjin 300071, P. R. China; 2 State Key Laboratory of Coal Conversion, Institute of Coal 
+Chemistry, Chinese Academy of Sciences, Taiyuan, 030001, P. R. China) 
+ 
+*Corresponding author: Gui-Chang Wang.  E-mail: wangguichang@nankai.edu.cn 
+Telephone: +86-22-23503824 (O)   Fax: +86-22-23502458 
+ 
+ABSTRACT:   Mo/ZSM-5 catalyzed methane conversion into aromatic hydrocarbons is an important 
+reaction to produce ethylene and benzene, but the detailed reaction mechanism has not been investigated 
+due to its very complex. In the present work, the density functional theory combined with the periodic 
+model was used to investigate the reaction mechanism of direct methane conversion into aromatic hy-
+drocarbons catalyzed by Mo/ZSM-5. The calculation results show that the active phase for Mo is Mo4C2 
+instead of the MoOx. The whole reaction processes processed via the following step: The C-H bond in 
+methane was first activated by Mo4C2with the energy barrier of 1.01 eV, and then converted into eth-
+ylene species by the coupling of two CH3 species as well as two successive dehydrogenation steps 
+(2CH3→C2H6→C2H4+2H). The rate-controlling step for the processes to form of ethylene is the cou-
+Page 1 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 3]
+2 
+pling of two methyl species with the barrier of 1.22 eV. The produced ethylene species then reacts with 
+each other to produce C6H8 via the process of 3C2H4→C3H8+2H2, and the molecular benzene was 
+formed by the successive dehydrogenation of C6H8. The rate-limiting step for the benzene formation 
+from ethylene is the step of cyclization of chain C6H8 with the energy barrier of 1.21 eV. Additional, 
+molecular propane (C3H8) was formed by the reaction of C2H4+CH4→C3H8, and the controlling step is 
+C3H7+H→C3H8 has the barrier of 1.46 eV. The molecular C10H12, one of the carbon form, was produced 
+via the coupling of C6H8 and C2H4 where the limiting-step is the dehydrogenation step of C8H12 with the 
+energy barrier of 1.44 eV. Our present calculation results indicated the selectivity of benzene was the 
+largest one among these possible products like C2H4, C3H6, C6H6 and C10H12 based on the corresponding 
+controlling step barrier. Importantly, the rate-controlling step for the whole reaction processes form me-
+thane to benzene is the dissociative adsorption of methane (CH4→CH3+H) with the energy barrier of 
+1.83 eV when including the entropy contribution. The present work may help people to design  a good 
+catalyst for  benzene formation from methane, namely it should be the one with the high ability to active 
+the C-H bond of molecular methane.      
+                                                                                                                                                                                          
+KEYWORDS: Methane; Benzene; Mo4C2/ZSM-5; Reaction mechanism; Density functional theory cal-
+culations. 
+ 
+Page 2 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 4]
+3 
+1. Introduction 
+Direct methane conversion into aromatic hydrocarbons has important implications for effective 
+application of methane [1,2,3,4,5]. The loading of molybdenum (Mo) species into the acidic sites of ZSM-5 
+zeolite exhibits an extremely high catalytic selectivity for the oxidation of methane to benzene [6]. A se-
+ries of experiments show that the active sits central are oxycarbidic (MoCxOy ) and carbidic (MoCx) in 
+the Mo/ZSMo-5 zeolite[4,7]. It is generally accepted that the carbidic (MoCx) and oxycarbidic (MoCxOy ) 
+come from the reduction of MoOx by CH4
+ [4,8,9]. The initial Mo oxide nanostructures preferentially an-
+chored on single and double Al-atom (Al-O-Si-O-Si-O-Al) sites or Si-atom sites on the external surface 
+of the zeolite [10]. Anchoring of the Mo carbide nanoparticles on double and single Al-atom framework 
+sites and on Si sites on the external surface of the zeolite was evaluated with density functional theory 
+(DFT) calculations [10]. Calculation results suggest that on single Al-atom framework sites, the preferen-
+tial binding mode depends on the particle composition. The Mo carbide particles with the C/Mo ratios 
+below 1.5 preferentially anchor on double Al-atom sites in zeolite pores and when greater than 1.5 pref-
+erentially anchor on external Si sites. In previous work, some groups also researched the CH4 activation 
+energy over different catalytic models with DFT method. Zhou et al. calculated the initial CH4 activa-
+tion energy over the models of (MoO2)+/ZSM5 and (Mo2O5)+/ZSM5, in which they found that the acti-
+vation energy respectively are 38 kcal/mol (1.65 eV) and 63.5 kcal/mol (2.75eV) [11]. Later, the same 
+author studied the CH4 activation on Mo(CH2)2CH3
++, Mo2(CH2)4
+2+, and Mo2(CH2)5
+2+/ZSM5, in which 
+they found that the energy barrier for the first C-H bond broken of CH4 is 24.4 kcal/mol (1.06 eV) on 
+Mo(CH2)2CH3
++/ZSM5[12]. Recently Gao et al. [9] studied the CH4 activation energy over the models of 
+Mo4C2/ZSM5 anchored on framework Al site and external Si site, and the CH4 activation energy over 
+the Mo carbide anchored on the double Al-atom and on the external Si site is 117 KJ/mol (1.21eV) and 
+140 KJ/mol (1.45eV), respectively. From the computational results, we can know that the Mo carbide 
+species has higher catalytic activity than Mo oxide species, and the Mo carbide anchored on Al-atom 
+site is more active than Mo carbide anchored on external Si site in the activation of methane C-H bond. 
+Page 3 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 5]
+4 
+In the experiment research show that there have three kinds of carbide species, which one is Mo carbide 
+species and two others are hydrogen-poor (sp-type) pregraphitic carbon and graphitic carbon [13,14,15]. It 
+is generally demonstrated that the carbonaceous deposits cause the deactivation of catalytic, and thus we 
+choose the Mo4C2 attached to the double Al-atom site of zeolite as the DFT calculation model in the 
+present work to study the mechanism of nonoxidative conversion of methane, which can help people 
+have further understanding of the role of catalytic, the reason of selectivity to benzene and the relation-
+ship of Mo carbide, aromatic hydrocarbons and carbonaceous deposits. To the best of our knowledge, 
+most of the theoretical calculations focused on the formation of ethylene[11,16], and little work was dis-
+cussed about the formation of benzene. The reason is due to the extremely complex nature of the ben-
+zene generation process. One theoretical work on benzene formation is Karakaya et al.[2], in which they  
+give a detailed kinetic model of methane dehydroaromatization chemistry on Mo(CH2)5
++/Zeolite cata-
+lyst in terms of the thermodynamic statistical mechanics theory, but not the DFT calculation results. 
+ 
+2. Calculation method and models  
+Calculation Methodology. All calculations in this study were based on DFT implemented in Vienna ab 
+initio simulation package (VASP) [17,18]. The electronic structures were calculated using DFT within 
+GGA-PBE[19]. The projector augmented wave (PAW)[20] scheme was used to describe the inner cores, 
+and the electronic states were expended in a plane wave basis with kinetic cutoff energy of 400 eV. Bril-
+louin zone sampling was restricted to the Γ point which equal 1×1×1[21].The transition states (TSs) were 
+located by three steps: the general NEB method [22,23,24] was employed to find an approximated TS, then 
+the quasi-Newton algorithm was used to optimize the likely TS until the force acting on the atom is 
+smaller than 0.035 eV Å-1. We also made the Van Der Waals correction for absorption and dissociation 
+of methane. The van der Waals correction was utilized to treat the reaction step of methane dissociation 
+using the DFT-D2 method [25]. The adsorption energy (Eads), activation energy (Ea), and reaction ener-
+gies (∆E) were calculated by the following three formulas: Eads=EA/M-EA-EM, Ea=ETS-EIS, and ∆E=EFS-
+Page 4 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 6]
+5 
+EIS, respectively. Here, EA, EM, EA/M, ETS, EIS and EFS mean the calculated energies of the adsorbate, 
+substrate, adsorption system, transition state, initial state(IS), and final state (FS), respectively. 
+Model Selection. The optimized parameters of ZSM-5 are: a = 20.119 Å, b =19.767 Å, and c = 13.161 
+Å, which is in a good agreement with the experimental X-ray diffraction (XRD) data (a = 20.090 Å, b 
+=19.738 Å, and c = 13.142 Å)[21].A single unit cell of ZSM-5 zeolite (Si96O192)was used in our present 
+calculation. In ZSM-5 zeolite, there are 12 unique tetrahedral sites (referred to as T sites, T1-T12) per 
+unit cell [11]. A replacement of a Si atom by an Al atom in the framework tetrahedral unit generates a lo-
+cal charge of -1 as [AlO4]-. An isolated Al framework atom in the absence of other neighboring Al 
+framework atoms serves as a single anchoring site for a counter-ion with a charge of +1, such as 
+H+(hydrogen from of ZSM-5 or H-ZSM-5), NH4
++(ammonium form), or Mo(=O)2OH+. If one Al atom 
+has another Al atom in proximity, this pair can serve as a double Al-atom anchoring site for a counter 
+ion with a charge of +2, such as Mo(=O)2
+2+. So the single Al-atom sites and double Al-atom sites are the 
+anchoring sites of Mo oxide pieces. Another Mo oxide pieces anchoring site is Si site on the external 
+surface of the zeolite which similarly to the SiO2 with the DFT calculations [9]. The three types of Mo 
+oxide anchoring sites can become the anchoring sites of Mo carbide pieces with the CH4 conversion[10]. 
+Mo carbide nanoparticles supported on ZSM5 zeolites has higher catalytic activity than Mo oxide piec-
+es, and DFT calculation results suggest that Mo carbide nanoparticles with a C/Mo ratio less than 1.5 
+are more table on Al-atom sites [10]. In the zeolite pores double Al-atom anchoring sites require two 
+framework Al atoms to be in proximity. Since ZSM-5 is a Si-rich zeolite, one Al atom cannot be the first 
+neighbor of another Al atom in the framework as Al-O-Al, in accordance with Lowenstein’s rule[9]. An 
+arrangement of Al-O-Si-O-Al with two Al atoms as second neighbors was not found experimentally 
+based on Al nuclear magnetic resonance (NMR) and additional characterization for ZSM-5 samples 
+with Si/Al >8 [26,27]. The distance between two Al atom pairs of Al-O-(Si-O)3-Al is too large for simulta-
+neously anchoring a Mo(=O)2
+2+ structure, and such framework can serve as single Al-atom anchoring 
+sites but cannot serve as double Al-atom anchoring sites. So there only Al-O-(Si-O)2-Al frameworks can 
+Page 5 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 7]
+6 
+be server as double Al-atom anchoring sites with the distance between two Al atoms pairs less than 0.7 
+nm [10]. And then, we choice a serious of possible double Al-atom sites in the zeolite pores as the an-
+choring sites of Mo pieces, which are T2-T6, T3-T7, T1-T3, T1-T9, T11-T11 and T8-T8 sites of ZSM-5 
+zeolite. To compare the stabilities of different models, we optimized the possible double Al-atom struc-
+tures and compared the total energy of these structures which show in Figure S1 and Table S1. The Ta-
+ble S1 also list the distances between two Al atoms of different structures. From the Table S1 we can 
+know that the most stable model is T8-T8 double Al-atom site because the total energy of -2271.24 eV 
+is lowest. The second stable model is T11-T11 with the total energy of -2271.20 eV. The list of total en-
+ergy difference of different structure is not significant, however, so we further compared the distances 
+between two Al atoms of different structures. The shortest distance between the two Al T sites is T8-T8 
+double Al atom structure of 0.455 nm and the second short distance between the two Al T sites is T11-
+T11 double Al atom structure of 0.478 nm, which can be regarded as double Al-atom site. The distance 
+between the two Al atoms is longer than 0.7 nm, which can be regarded as two single Al-atom anchoring 
+sites. And then, we choice the T8-T8 and T11-T11 Al T sites as the Mo oxide species anchoring site and 
+calculated the total energy to compare which one is more suitable for Mo oxide species anchoring. Our 
+DFT calculations show that the T8-T8 Al T sites anchored Mo oxide species are more stable than T11-
+T11 Al T sites anchored Mo oxide species, because the total energy of T8-T8 Al T sites anchored Mo 
+oxide species is -2301.11 eV which is lower than total energy of T11-T11 Al T sites anchored Mo oxide 
+species of -2300.41 eV. So we choice the T8-T8 double Al-atom site as the anchoring site of Mo oxide 
+species and Mo carbide species in the present work. 
+ 
+3. Results 
+3.1 Binding configurations of Mo4C2.We first calculated the configurations Mo4C2 attached on ZSM-5 
+zeolites. The adsorption energy of Mo4C2 attached on ZSM5 zeolites is -2.27 eV. The Mo4C2 adsorbs on 
+the double Al sites by interaction with four oxygen atoms and the distances between Mo atom and O 
+Page 6 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 8]
+7 
+atom are around from 2.31 Å to 2.34 Å. In the optimized configuration the bond lengths of Mo-Mo are 
+around from 2.21 Å to 2.38Å, and the bond lengths of Mo-C are 1.89 Å to 2.22 Å. There have longer 
+distance between two Mo atoms which are 2.92 Å and 2.80 Å, so it is not formation the Mo-Mo bond. 
+The distance between two C atoms is 2.68 Å which also not formed the C-C bond. These calculated re-
+sults consistent with previous calculated results [10]. As seen from Fig.1, the active site should be Mo1-
+C1-Mo2-C2 in fact because Mo3 and Mo4 are bound to oxygen atoms directly. 
+ 
+ 
+Fig1. Optimized most stable configuration of Mo4C2/ZSM-5 
+ 
+3.2 Adsorption properties of possible species on Mo4C2/ZSM-5. In the process of methane converted 
+to aromatic hydrocarbons, the intermediate species may include H, CH3, CH4, C2H6, C2H5, C2H4, C4H8, 
+C4H7, C4H6, C6H10, C6H9, C6H8 and C6H6 species [28,29]. These species are important in the reaction pro-
+cesses because their adsorption strength may determine the overall activity if the desorption process is 
+the controlling step. We calculated the adsorption energy of the possible intermediate species adsorbed 
+on the catalytic central of Mo4C2, which was showed in Table 1, and the related adsorption configura-
+tions are shown in Figure S2.  For the whole intermediate species, we made the vdw-correction by PBE-
+DFT-D2 method to the CH4, C2H6, C2H4, C6H6, and C3H8 species, because the vdw-correction generally 
+need be considered to the molecular adsorption. 
+Page 7 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 9]
+8 
+C1 species.a)CH4 Our DFT calculation results show that the physical adsorbed position of methane is 
+on the Mo atom site and that one of the H is tend to the Mo atom of the Mo4C2 and the other three H 
+atom is keep away from the Mo atom. The shortest distance between the H atom and the Mo atom is 
+2.83 Å and the distance between the C atom and Mo atom is 3.27 Å. In the process of methane 
+physiccal adsorption the bond length of C-H closed to the Mo atom was changed from 1.09 Å to 1.10 Å. 
+From the calculation we can know that the Mo can active the C-H bond to some extent. The calculated 
+methane adsorption energy is -0.45 eV when the vdw-correction of PBE-DFT-D2 method was intro-
+duced.  
+b) CH3.The CH3 species has two adsorption sites on the catalytic central of Mo4C2, and which are the 
+Mo atom site and C atom site. The adsorption energy respectively is -1.95 eV on Mo site and -2.40 eV 
+on C site. From the calculated results we can know that the CH3 species adsorbed on the C atom is sta-
+ble more than CH3 species adsorbed on the Mo atom. The bond length of CH3 species with Mo atom is 
+2.14 Å and the bond length of CH3 species with C atom is 1.51 Å. From the bond length we also can 
+know that the CH3 species bond with C atom is stable than CH3 species bond with Mo atom. 
+c)CH2, CH. The CH2 species adsorbed on the Mo atom side, and the adsorption energy is 3.51 eV. 
+The CH species adsorbed on the bridge site between Mo atom and C atom site, the adsorption energy is 
+5.88 Ev. 
+C2 species. The C2H6 also is physical adsorbed on the Mo atom site, and the physisorption energy is -
+0.44 eV. The C2H5 and C2H4 are adsorbed on the Mo atom site, and the adsorption energy -2.06 eV and -
+1.39 eV respectively. The adsorption energy of C2H6 and C2H4 was made the vdw-correction of PBE-
+DFT-D2 method. For the ethane the bond length of two C-H bonds closed to Mo atom is 1.13 Å，which 
+is longer than other C-H bond length of ethane. The distance between two C atom of ethane with Mo 
+atom is 2.57 Å and 2.50 Å respectively. For the C2H5 the bond length of C-H bond closed to Mo atom is 
+1.17 Å, which is also longer than the other C-H bond length. The distance between two C atom of C2H5 
+with Mo atom is 2.15Å and 2.52 Å respectively, which one of the C atom is bond with Mo atom and so 
+Page 8 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 10]
+9 
+it has shorter distance with Mo atom. For the considered of CH3 species has stronger bond ability with C 
+atom than Mo atom, we also calculated the adsorption energy of C2H5 bond on C site, and which is 2.58 
+eV. The C2H4 adsorbed on the Mo atom site of Mo4C2 in a π type, and the distance between the two C 
+atoms of ethylene with the Mo atom is 2.30 Å and 2.40 Å respectively. The all of C-H bond length of 
+ethylene are around 1.09 Å, which is approximate with the bond length of normal ethylene molecular.   
+C3 species.Molecular C3H8 is one of the by-products. Its adsorption energy is -0.48 eV without vdw-
+correction, and it becomes -1.41 eV by vdw-correction. 
+C4 species and C6 species.C4H8, C4H7, C4H6, C6H10, C6H9 and C6H8The adsorption energy of C4H8, 
+C4H7 and C4H6 is -3.32 eV, -1.98 eV and -1.91 eV respectively, and the adsorption energy of C6H10, 
+C6H9 and C6H8 is -2.32 eV, -1.31 eV and -1.35 eV. Compared adsorption energy of C4 species with the 
+C6 species on the catalytic central we find that the C4 species have lower adsorption energy than C6 spe-
+cies. So we can deduce that the adsorption ability of Mo4C2 to the intermediate species is decrease with 
+the increase of carbon chain, but it is stronger than the ethylene. The C4H8 and C6H10 have lower ad-
+sorption energy than other species which is for the unsaturated of C4H8 and C6H10. There are three kinds 
+of C6H8 species, the adsorption energy of other two kinds of C6H8 is -1.56 eV and -0.86 eV respectively. 
+The configurations of these three kinds of C6H8 were showed in Figure 2. The last two kinds of C6H8 
+species come from the configuration turning and ring closed of the first C6H8 species. 
+C6H6.The molecular benzene is adsorbed on the Mo atom site and the adsorption energy is -0.87 eV. 
+The distances between Mo atom and six C atoms are around from 2.24 Å to 2.35 Å. The all of C-H bond 
+length are also around 1.09 Å. The adsorption energy with vdw-correction of PBE-DFT-D2 method is -
+1.39eV. 
+H species.The H species also has two adsorption sites on the catalytic central of Mo4C2, which one is 
+the H species adsorption on the Mo atom and the other one is the H species adsorption on C atom and 
+the adsorption energy is -2.18 eV and -2.82 eV respectively. This calculated results show that H species 
+Page 9 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 11]
+10 
+adsorbed on C atom is more stable more than H species adsorbed on Mo atom. The hydrogen molecular 
+generally produced on Mo atom, so the physical adsorption position of hydrogen molecular is on the Mo 
+atom site and the physical adsorption energy is -0.40 eV. 
+Compared to the adsorption energy of H species, CH3 species and C2H5 species on Mo atom site on C 
+atom site we can find that the H species, CH3 species and C2H5 species prefer bond on the C atom site. 
+In the reaction process as our calculated result in the following show that the Mo atom is the reaction 
+active center which can promote the dissociation of C-H bond and formation of C-C bond, and the C 
+atom may act as an promoter to enhance the C-H bond dissociation and C-C bond formation, for which 
+it has strong bond ability to H species, CH3 species and C2H5 species.
+ 
+Table 1 Adsorption energy of possible species on Mo4C2/ZSM-5 (unit: eV) 
+Species 
+Eads 
+Species 
+Eads 
+H(Mo) 
+-2.18 
+C3H8 
+-0.48(0.49) 
+H(C) 
+-2.82 
+C4H8 
+-3.32 
+H2 
+-0.40 
+C4H7 
+-1.98 
+CH3 
+-1.95 
+C4H6 
+-1.91 
+CH3(C) 
+-2.40 
+C6H9 
+-1.31 
+CH4 
+-0.04(-0.45) 
+C6H10 
+-2.32 
+C2H5 
+-2.06 
+C6H8 
+-1.35 
+C2H5(C) 
+-2.58 
+C6H8-2 
+-1.56 
+C2H6 
+-0.26(-0.44) 
+cyclo-C6H8 
+-0.86 
+Page 10 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 12]
+11 
+C2H4 
+-1.27(-1.39) 
+C6H6 
+-0.87(-0.91) 
+CH2(Mo) 
+3.51 
+CH 
+5.88 
+Note: CH4, C2H4, C2H6, C3H6 and C6H6 were treated by the PBE-DFT-D2 method. 
+ 
+Table 2.Adsorption energy(Eads, in eV) of C2H6, C2H4, C6H6 and C3H8 absorbed on Mo4C2 using differ-
+ent exchange functional.  
+  
+PBE 
+DFT-D3 
+DFT-D2 
+VDW-DF 
+VDW-DF2 
+CH4 
+-0.04 
+-0.45 
+-0.45 
+-0.39 
+-0.39 
+C2H6 
+-0.26 
+-0.87 
+-0.44 
+-1.00 
+-1.01 
+C2H4 
+-1.27 
+-1.72 
+-1.39 
+-0.95 
+-1.63 
+C6H6 
+-0.87 
+-2.05 
+-0.91 
+-1.15 
+-0.92 
+C3H8 
+-0.48 
+-1.41 
+-0.49 
+-0.91 
+-0.96 
+ 
+3.3 Adsorption energy compared by different computational methods. 
+  In the vdw-correction calculated process we find that different vdw-correction method has different 
+result and there is without previous calculated result as comparison. So we calculated adsorption energy 
+of CH4, C2H6, C2H4, C6H6 and C3H8 species by different vdw-correction method to choose the more rea-
+sonable result. Exchange functional include that DFT-D3[30], DFT-D2[25], VDW-DF[31] and VDW-
+DF2[32]. The calculated result was showed in Table 2. From the exchange functional of DFT-D3 we can 
+find that the adsorption energy of C6H6 and C3H8 is much larger than the result of PBE method, which is 
+not reasonable. For the exchange functional of VDW-DF the adsorption energy of C2H6 is even larger 
+than C2H4 which is not accord with the realistic condition because the C2H4 adsorbed on the Mo atom 
+site of Mo4C2 in a π type, so it should stronger than the adsorption of C2H6. For the exchange functional 
+of VDW-DF2, the calculated adsorption energy of C2H6 is much stronger than the standard DFT method, 
+Page 11 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 13]
+12 
+overestimated the vdw force. So we choose the adsorption energy by the calculated method of DFT-D2 
+as the vdw-correction calculated result. For the methane we choose the adsorption energy of -0.45 eV 
+which calculated by method of the DFT-D2, because the previous literature shown that the adsorption 
+energy of methane on Mo2C is -54.85 kJ/mol (0.57 eV)[2]. 
+3.4 Reaction mechanisms of methane to benzene on Mo4C2/ZSM-5. After getting the most stable ad-
+sorption configuration of key species involved in the methane into benzene, and the detailed reaction 
+mechanism was explored. The calculated energetic results are given in Table 3, and the related IS, FS 
+and TS are displayed in Figures 2-5. The other by-reaction process and energetic results were shown in 
+Table S3.  
+The whole reaction processes of CH4 on Mo4C2/ZSM-5 can be expressed as following: 
+a) Ethylene formation: 
+    2CH4→CH4+CH3+H→2CH3+2H→C2H6+2H→C2H6+H2→C2H4+2H+H2→C2H4+2H2 
+b) Benzene formation: 
+3C2H4→C4H8+C2H4→C4H7+H+C2H4→C4H6+H2+C2H4→C6H10+H2→C6H9+H+H2→C6H8+2H+H2→
+C6H8-2+2H+H2→ C6H8-2+2H2→cyclo-C6H8+2H2→C6H6+3H2 
+c) Amorphous polyolefin formation: 
+C6H8+2C2H4→C8H12+C2H4→C8H11+H+C2H4→C8H10+2H→C8H10+C2H4+H2→C10H14+H2→C10H13+
+H+H2→C10H12+2H+H2→C10H12+H2 
+d) Propane formation: 
+C2H4+CH4→C2H4+CH3+H→C3H7+H→C3H8 
+   For these possible reaction paths, the ethylene and benzene are the desired products, and the for-
+mation of amorphous polyolefin and propane will reduce the activity and selectivity of benzene for-
+mation. 
+ 
+ 
+Page 12 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 14]
+13 
+ 
+ 
+ 
+Table 3 Energetic results and bond length at TSs of each elemental step in methane conversion into ar-
+omatic hydrocarbons catalyzed by Mo/ZSM-5 
+Elemental step 
+△E(eV) 
+Ea(eV) 
+Bond 
+length(Å) 
+CH4→CH3(Mo2)+H(C1) 
+-0.11 
+1.01 
+1.60 
+CH4+CH3(Mo2)+H(C1)→CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1) 
+0.42 
+1.02 
+1.61 
+CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1)→CH3(Mo1)+CH3(Mo2)+H2 
+0.44 
+0.84 
+1.15 
+CH3(Mo1)+CH3(Mo2)→2CH3(Mo1) 
+-0.02 
+0.88 
+-- 
+2CH3(Mo1)→C2H6 
+-0.19 
+1.28 
+2.05 
+C2H6→C2H5+H 
+0.19 
+0.51 
+1.59 
+C2H5+H→C2H4+2H 
+-0.17 
+0.00 
+-- 
+2C2H4→C4H8 
+0.12 
+0.33 
+1.92 
+C4H8→C4H7+H 
+0.81 
+1.07 
+1.51 
+C4H7+H→C4H6+H2 
+0.60 
+0.00 
+-- 
+C4H6+C2H4→C6H10 
+0.00 
+0.51 
+1.92 
+C6H10→C6H9+H 
+-0.45 
+1.14 
+1.82 
+C6H9+H→C6H8+2H 
+0.34 
+0.97 
+1.67 
+C6H8→C6H8(close up the carbon chain) 
+-0.41 
+1.21 
+2.08 
+C6H8→C6H6+H2 
+0.05 
+0.86 
+1.60 
+2H(Mo)→H2 
+0.29 
+0.48 
+1.19 
+C6H8+C2H4→C8H12 
+-0.19 
+0.10 
+2.00 
+C8H12→C8H11+H 
+-0.71 
+1.44 
+2.30 
+C8H11+H→C8H10+2H 
+0.19 
+0.69 
+1.87 
+C8H10+C2H4→C10H14 
+0.31 
+0.62 
+1.94 
+C10H14→C10H13+H 
+-0.85 
+1.42 
+2.20 
+C10H13+H→C10H12+2H 
+-0.36 
+0.67 
+1.79 
+CH4+C2H4→CH3+H+C2H4 
+0.30 
+1.21 
+1.72 
+Page 13 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 15]
+14 
+CH3+H+C2H4→C3H7+H 
+-0.30 
+0.74 
+2.07 
+C3H7+H→C3H8 
+-0.15 
+1.46 
+1.73 
+ 
+3.4.1 Methane C-H bond dissociation (2CH4→2CH3+2H). 
+a) First molecular methane C-H bond dissociation For the co-adsorption configurations of CH3 and 
+H species when CH4 is dissociated, there three possible types were considered: CH3(C1)+H(C2), 
+CH3(Mo2)+H(C1) and CH3(C1)+H(Mo2), here CH3(C1) means CH3 species binds with the C1 atom as labeled 
+in Figure 1 and so on. The calculation results show that the CH3(C1)+H(C2) is the most stable co-
+adsorption configuration, followed by CH3(Mo2)+H(C1) and CH3(Mo2)+H(Mo1), and the CH3(C1)+H(Mo2) is the 
+least stable one. The energy of these four configurations was shown in Table S2. If we choose the 
+CH3(C1)+H(C2) as the final state to locate the TS by using the NEB method, however, one can not locate 
+TSs due to the relatively large distance between CH3(C1) and H(C2). The distance between CH3(C1) and 
+H(C2) species is 5.48 Å. So the co-adsorption state of CH3(Mo2)+H(C1) was chosen as the final state 
+for methane dissociation. The methane firstly absorbed on the Mo-atom site, and then dissociated as 
+CH3 and H species. The calculated reaction energy is -0.11 eV and the activation energy is 1.01 eV. The 
+C-H bond length of TS1 is 1.60 Å. Moreover, we have also calculated the situation of 
+CH4→CH3(C1)+H(Mo2) although CH3(C1)+H(Mo2) is less stable than CH3(Mo2)+H(C1). The calculation results 
+indicated it has the energy barrier of 1.35 eV (see detail in supporting information and Figure S3), which 
+is higher than CH4→CH3(Mo2)+H(C1) (1.01 eV), so we choose the case of CH4→CH3(Mo2)+H(C1) in the 
+following study. After the first methane dissociation, the second molecular methane would be dissociat-
+ed in the presence of CH3(Mo2)+H(C1) species. 
+b) Second molecular methane C-H bond dissociation. After the first molecular methane C-H bond 
+dissociation, the dissociated CH3(Mo2)+H(C1) adsorbed on Mo4C2 site. In such situation, the second mo-
+lecular methane adsorbed on the other Mo atom site with the adsorption energy of -0.42 eV, which is 
+slightly smaller than the first one (-0.45 eV) due to the repulsion force between CH4 and co-adsorbed 
+Page 14 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 16]
+15 
+[CH3(Mo2)+H(C1)] species. When CH4 dissociated, there are two possible co-adsorption configurations of 
+[CH3(C2)+H(Mo1)] and [CH3(Mo1)+H(C2)] in the presence of [CH3(Mo2)+H(C1)] species. Based on the above 
+calculation result we know that the H binds to C site is more favorable compared to the case when H 
+binds to Mo site, so the co-adsorption configuration of [CH3(Mo1)+H(C2)] was selected as the stable FS. 
+When chosen [CH3(Mo1)+H(C2)] as FS to locate the TS by general NEB method, it was found such reac-
+tion step can divided into two separate steps: the first step is CH4→CH3(Mo1)+H(Mo1) (TS2), and the se-
+cond step is the transfer of H from Mo1 site to C2 site, CH3(Mo1)+H(Mo1)→CH3(Mo1)+H(C2) (TS3). The 
+calculated activation energy is 1.02 eV and the related reaction energy is 0.42 eV for TS2. The C-H 
+bond length is 1.61 Å at TS2. Therefore the favorable reaction mechanism for the first two methane C-H 
+bond dissociation is CH4+CH3(Mo2)+H(C1)→CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1). The reaction process was 
+shown in Figure 2.    
+     
+ 
+ 
+ 
+ 
+Figure 2. DFT optimized IS, TS and FS for the processes from methane to ethylene 
+Page 15 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 17]
+16 
+ 
+3.4.2 Methyl convert to ethylene (2CH3→C2H4+H2). The next reaction is that the two produced me-
+thyl converted to ethane and then the ethane be dehydrogenated to produce ethylene, i.e., 
+2CH3→C2H6→C2H4+H2 
+Based on above discussion we know the favorable configuration of two methane molecules dis-
+sociation is CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1), namely the two methyl respectively bond with two Mo at-
+oms, one of H atom binds with C atom and other H atom binds with the Mo atom. The two methyl of 
+CH3(Mo1)+CH3(Mo2) configuration converted to ethylene have two different reaction paths: One reaction 
+path is the H(Mo1) migrated on the adjacent C2 atom site, and then CH3(Mo2) species migrated on Mo1 
+atom site and combine with CH3(Mo1) species to produce C2H6, followed by the dissociation of C2H6 to 
+form 
+C2H4+H2: 
+CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1)→CH3(Mo1)+CH3(Mo2)+H(C1)+H(C2)→CH3(Mo1)+CH3(Mo2)+H(C1)+H(C2)→C2
+H6+H(C1)+H(C2)→C2H6+H2→C2H4(Mo)+2H+H2→C2H4(Mo)+2H2.The other reaction path is the H(C1) 
+firstly migrated on the adjacent Mo1 atom site and combine with H(Mo1) species to produce H2, and 
+then the H2 desorption from the Mo atom site; Next CH3(Mo1) species migrated to the Mo2 atom site 
+and to react with CH3(Mo2) species to form molecular C2H6; At last, molecular C2H6 dissociated to C2H4 
+and 
+H2: 
+CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1)→CH3(Mo1)+CH3(Mo2)+H(Mo1)+H(Mo1)→CH3(Mo1)+CH3(Mo2)+H2
+→CH3(Mo1)+CH3(Mo1)+H2→C2H6+H2→C2H4(Mo1)+2H+H2.The difference between these two paths lines 
+in the C2H6 formation with and without the existing H atom.   
+For the first reaction path, the activation energy of H(Mo1) species migrated to C2/Mo4C2 atom is 
+0.80 eV and the reaction energy is -0.89 eV. The distance between H atom and Mo1 atom is 1.76 Å and 
+between H atom and C2/Mo4C2 atom is 1.46 Å at TS. The distance between H atom with C/CH3 is 2.82 
+Å at TS. The next step is CH3(Mo) migrate from Mo2 atom to other Mo1 atom. The activation energy 
+for this diffusion process is 0.82 eV and the reaction energy is -0.37 eV. The distance between CH3 spe-
+Page 16 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 18]
+17 
+cies and two Mo atoms are 2.82 Å and 2.27 Å at TS. The distance between two CH3 species is 3.16 Å at 
+TS. And then, the two CH3 species converted to C2H6 on the Mo atom site. The activation energy of this 
+process is 1.22 eV and the reaction energy is -0.30 eV. The TSs of the two methyl converted to ethane is 
+the two methyl bond on the same Mo atom site which the distance between two CH3 species is 2.02 Å 
+and the distance between two CH3 and Mo atom are 2.37 Å and 2.12 Å. In the meantime, the two ad-
+sorbed H atoms are combined each other to form molecular H2 with a berrierless process. The next step 
+we calculated the C2H6 converted to C2H4 and two H atom on the Mo atom site. The reaction of 
+C2H6→C2H4+2H contains two steps for the lost of H atoms. The activation energy of the C2H6 lost the 
+first H atom is 0.51 eV and the reaction energy is 0.19 eV. The TSs of this process is one of C-H bond 
+dissociated and one of C-H bond length become longer. The distance of the dissociated C-H bond is 
+1.59 Å and between this H atom and Mo/Mo4C2 is 1.73 Å at TS. The bond length of the elongate C-H 
+bond is 1.19 Å. The next step of C2H5 converted to C2H4 and 2H is the elongate C-H bond dissociated 
+and the H atom bond with the Mo atom. The activation energy is nearly zero and the reaction energy is -
+0.17 eV.  
+     For the second reaction path, the activation energy of H(C1) species migrated to the Mo1 atom site 
+and produced H2 is 0.84 eV and the reaction energy is 0.44 eV. After this step the molecular H2 desorbed 
+from the Mo atom and the desorption energy is 0.40 eV. The activation energy of CH3(Mo2) migrated to 
+the other Mo atom site is 0.88 eV and the reaction energy is -0.02 eV. The distance between migrated 
+CH3 species and two Mo atoms are 2.68 Å and 2.24 Å at TS. The distance between two CH3 species is 
+3.77 Å at TS. The next reaction is the two CH3 species converted to C2H6. The activation energy is 1.28 
+eV and the reaction energy is -0.02 eV. The TSs of the two methyl converted to ethane is the two methyl 
+bond on the same Mo atom site which the distance between two CH3 species is 2.05 Å and the distance 
+between two CH3 and Mo atom are 2.38 Å and 2.11 Å. The process of C2H6 converted to the C2H4 and 
+2H is same as the previous calculated results.  
+Page 17 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 19]
+18 
+      Compared to these two paths one can find the energy barriers of latter case is 1.22 eV which is gen-
+eral higher than the former one with 1.28 eV. But compared the whole reaction process we can find that 
+the existing H species has little effect on the formation of C2H6. In the follow calculation we choose the 
+process 
+of 
+CH3(Mo1)+CH3(Mo2)+H(C1)+H(Mo1)→CH3(Mo1)+CH3(Mo2)+H(Mo1)+H(Mo1) 
+→CH3(Mo1)+CH3(Mo2)+H2→CH3(Mo1)+CH3(Mo1)+H2→C2H6+H2→C2H4(Mo1)+2H+H2 as the mine reaction 
+process.  The rate-controlling step is the coupling of two methyl groups with the energy barrier of 1.22 
+eV. 
+The experiment results show that the C2H4 is an important intermediate product and the reaction in-
+termediate C2H4 can go through protonation step on the zeolite and forms cyclic products C6H6
+ [8,33,34,35], 
+but it is difficult to detect the existed of C2H6
+[29,35]. This is consisted with our calculated results that 
+C2H6 is difficult to form, but easy to transfer to C2H4. So there is difficult to detect the existed of C2H6 
+in the experiment. The reaction process was shown in Figure 2 and the energy profile was shown in Fig-
+ure S4.  
+In the James et. al. [16] work, they also provide a different mechanism to methane converted to eth-
+ylene on PtSn Catalysts. The mechanism is CH4→CH3+H, CH3→CH2+H, CH2→CH+H, 
+CH+CH2→CH2CH and CH2C+H→C2H4. We have also calculated energetic of such kind of reaction on 
+the Mo4C2/ZSM5 catalytic. The reaction process was shown in Figure S6. The first step of methane dis-
+sociation is same as our mechanism. The second step is the C-H bond of CH3 species dissociated on the 
+Mo atom to produce the CH2 species and H species, which the CH2 species bond on the Mo atom site 
+and the H species bond between on the two Mo atom site. The reaction energy is 0.54 eV, the activation 
+energy is 1.40 eV and the dissociated C-H bond length of the TS is 1.79 Å.  The third step is the CH2 
+species dissociated to CH species and H species also on the Mo atom site, the product configuration is 
+that the CH species bond between on the Mo atom and C atom site. And the H species bond on between 
+two Mo atom sites. The reaction energy is -0.81 eV, and the activation energy is 1.26 eV and the disso-
+ciated C-H bond of the TS is 1.59 Å. The fourth step is that the coupling of CH2 species and CH species 
+Page 18 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 20]
+19 
+to produce the CH2CH species on the Mo atom site. The reaction configuration is that the CH2 species 
+bond on the Mo atom site and the CH species bond between on the Mo atom and C atom site and the 
+product configuration is that the CH2CH species bond on the Mo atom site. The reaction energy is -0.83 
+eV, the activation energy is 0.7 eV and the C-C bond of the TS is 2.16 Å. The last step is that CH2CH 
+species coupling with H species on the Mo atom site to produce C2H4. The reaction energy is 0.18 eV, 
+the activation energy is 1.92 eV and the C-H bond length of TS is 1.67 Å. The rate-controlling step is 
+the last step for the ethylene formation with the energy barrier 1.92 eV.  
+Compared these two mechanisms of methane converted to ethylene on the Mo4C2/ZSM5 catalytic we 
+can find that the mechanism according with the ref.[16] has higher activation energy than the mechanism 
+which we previous calculated (1.92 eV vs. 1.22 eV), and therefore we choose our previous calculated 
+mechanism as the process of methane converted to ethylene.  
+3.4.3 Ethylene species converted to benzene (3C2H4→C6H6). We continued to calculate the ethylene 
+converted to benzene. This process can be divided into several steps and which were showed in below. 
+2C2H4→C4H8. Calculated results show that two ethylene molecules adsorbed on same Mo atom site are 
+easily dimerization to produce C4H8 to bond with Mo atom. The adsorption energy of the second eth-
+ylene is -1.07 eV which include the vdw-correction. The activation energy is 0.33 eV and the reaction 
+energy is 0.12 eV. The new C-C bond length of TS7 is 1.92 Å. The C4H8 species is bond on Mo atom 
+with a metalloles structure. The reaction of 2C2H4→ C4H8 is very common in organometallic reaction 
+process which is the Mo inducing the two ethylene oxidative coupling to metalloles.  
+C4H8→C4H7+H→C4H6+2H→C4H6+H2.The C4H8 gradually lost two H atoms to generate C4H6 ab-
+sorbed on Mo atom and two H atoms converted to H2 adsorbed on Mo-atom. The energy of the 
+C4H8→C4H7+H is 1.07 ev and the reaction energy is 0.81 eV. The dissociation C-H bond length of TS8 
+is 1.51 Å. For the reaction of C4H7+H→C4H6+2H, the activation energy is 0.60 eV and the reaction en-
+ergy is 0.60 eV. For the reaction of C4H6+2H→C4H6+H2, we ignored the influence of C4H6 existing and 
+Page 19 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 21]
+20 
+simply calculated the reaction of 2H→H2. The activation energy is 0.48eV and the reaction energy is 
+0.28 eV. The H-H bond length of the TS is 1.19 Å.  
+C4H6+C2H4→C6H10The Mo-atom adsorbed a C4H6 molecule can continue to absorb a C2H4 molecule 
+and then the two molecules are dimerization to C6H10. The adsorption energy of C2H4 in this process is 
+0.08 eV which also include the vdw-correction. The activation energy is 0.51 eV and the reaction energy 
+is 0.00 eV. The new C-C bond length of TS9 is 1.92 Å. 
+C6H10→C6H9+H→C6H8+2H.The C6H10 also can gradually lost two H atoms to generate C6H8. The 
+activation energy of C6H10→C6H11+H is 1.14 eV and the reaction energy is -0.45 eV. The dissociation 
+C-H bond length of TS10 is 1.82 Å. For the C6H11+H→C6H8+2H, the activation energy is 0.97eV and 
+the reaction energy is 0.34 eV. The dissociation C-H bond length of TS11 is 1.67 Å. 
+C6H8→cyclo-C6H8.The next step is that the chain C6H8 closes the carbon chain to generate the cyclo-
+hexadiene with an energy barrier of 1.21 eV. The reaction energy is -0.41 eV. The distance between two 
+C atoms of TS12 is 2.08 Å  
+Cyclo-C6H8→C6H6+H2.The cyclohexadiene lost two H atoms to produce the benzene and hydrogen 
+and which the activation energy is 0.86 eV. The reaction energy is 0.05 eV. The dissociation C-H bond 
+length of TS13 is 1.60 Å.  
+From the calculated results we can know that the limiting-step of ethylene converted to benzene is 
+the step of cyclozation of chain C6H8 with the energy barrier of 1.21 eV. The reaction process was 
+showed in Figure 3. 
+ 
+Page 20 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 22]
+21 
+  
+ 
+ 
+ 
+     Figure 3. Reaction network for the processes from ethylene to benzene 
+ 
+3.4.4 Amorphous polyolefin formation C6H8+2C2H4→C10H12 In the process of DFT calculations we 
+know that the ethylene can easy react with C4H6 to produce the C6H8. At the research of experiment they 
+found that the amorphous polyolefin formatted on the Mo carbide would position in the zeolite mi-
+cropores. So we calculated the carburization of C6H8 reacted with ethylene which may be the reason of 
+the production of soft carbon. The first reaction we calculated is the C6H8 reacted with C2H4 to produce 
+C8H10. The reaction can be divided into three steps with bond formation of C-C, lost two H atoms grad-
+ually. 
+C6H8+C2H4→C8H12 The activation energy of C6H8+C2H4→C8H12 is 0.10 eV and the reaction energy 
+is -0.19 eV. The new C-C bond length of TS14 is 2.00 Å.  
+C8H12→C8H11+H→C8H10+2HThe activation energy of C8H12→C8H11+H is 1.44 eV and the reaction 
+energy is -0.71 eV. The C-H bond length of TS15 is 2.30 Å. For the C8H11+H→C8H10+2H, the activa-
+Page 21 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 23]
+22 
+tion energy is 0.69 eV and the reaction energy is 0.19 eV. The C-H bond length of TS16 is 1.87 Å. We 
+further explored whether C8H10 can react with C2H4 to produce the C10H12. Our calculated results show 
+that the C8H10 also can react with C2H4 to produce the C10H12 and 2H through three steps of bond for-
+mation of C-C, lost two H atoms gradually. 
+C8H10+C2H4→C10H14The activation energy of C8H10+C2H4→C10H14 is 0.62 eV and the reaction en-
+ergy is 0.31 eV. The new C-C bond length of TS17 is 1.94 Å.  
+C10H14→C10H13+H→C10H12+2H For the C10H14→C10H13+H, the activation energy is 1.42 eV and 
+the reaction energy is -0.85 eV. The C-H bond length of TS18 is 2.20 Å. For the C8H11+H→C8H10+2H, 
+the activation energy is 0.67 eV and the reaction energy is -0.36 eV. The C-H bond length of TS19 is 
+1.79 Å.  
+From the calculation we can know that the C2H4 can easy dimer with C6H8 and C8H10 to generate the 
+polyolefin. The limiting-step of C6H8 converted to C10H12 is the dehydrogenation step of C8H12 with the 
+energy barrier of 1.44 eV, and the limiting-step of C6H8 converted to C6H6 is the step of cyclozation of 
+chain C6H8 with the energy barrier of 1.21 eV. Compared the two limiting-steps we can know that the 
+C6H8 converted to benzene has lower energy barrier than C6H8 converted to polyolefin. So in the exper-
+iment research results show that amorphous polyolefin (soft carbon) was formed on the Mo carbide po-
+sition in the zeolite pores [28]. The reaction process was showed in Figure 4. 
+ 
+ 
+Page 22 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 24]
+23 
+ 
+Figure 4. Reaction network for the processes from C6H8 to C10H12 
+3.4.5 Propane formation (C2H4+CH4→C3H8).In the experiment research they detect the existed of 
+propane[28,34] so it is worthy to explore the possibility of the propane formation. Our DFT calculated re-
+sults show that the methane can be adsorbed on Mo atom with absorbed a methane molecule and the 
+adsorption energy is -0.42eV, so we deduce methane can also be adsorbed on Mo atom with absorb an 
+ethylene and then dissociate to methyl and H atom bond on Mo atom. We firstly calculated the adsorp-
+tion energy of methane adsorbed on Mo atom with adsorbed an ethylene and the adsorption energy is -
+0.44 eV which including the vdw-correction. The next step is the methane dissociated to methyl and hy-
+drogen and the energy barrier is 1.21 eV. The reaction energy is 0.30 eV and the C-H bond length of 
+TS20 is 1.72 Å. The CH3 and C2H4 bind on the same atom site, and then which can take place construct-
+ing of C-C bond to produce C3H7, and the energy barrier of C-C constructing is 0.74 eV. The reaction 
+energy of this step is -0.30 eV and the C-C bond length of TS21 is 2.07 Å. At last, the propane produced 
+via the step of C3H7+H→C3H8 with the energy barrier of 1.46 eV. The reaction energy is -0.15 eV and 
+the C-H bond length of TS22 is 1.73 Å. From the calculation we can know that the limiting-step of 
+C2H4+CH4→C3H8 is the step of C-H bond formation and the activation energy is 1.46 eV. Compared the 
+formation of propane and benzene we can know that the limiting-step energy barrier of methane con-
+verted to propane is higher than the methane converted benzene, so in the experiment research the ben-
+zene has higher productivity than propane. In the experiment research they also found that the propane 
+can converted to benzene and toluene on the Co/H-ZSM5, H-ZSM5 and Pt/TiO2−Al2O3, so we can de-
+Page 23 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 25]
+24 
+duce that the propane produced on this process also can convert to benzene and toluene. This also may 
+explain the low production of propane  [36,37]. The reaction process was shown in Figure 5. 
+ 
+ 
+ 
+Figure 5. DFT optimized IS, TS and FS from C2H4+CH4 to C3H8 
+3.4.6 Toluene formation (C6H6+CH3→C7H8+H). In the experiment research, the toluene species was 
+commonly detected in the experiment. We simply calculated the formation process of toluene from ben-
+zene species. The first step is benzene constructed with CH3 species, the active energy is 0.86 eV and 
+the reaction energy is 0.14 eV. The bond length of C-C of TS is 1.96 Å. The second step is the C-H bond 
+dissociation, the active energy is 0.0 eV and the reaction energy is -0.59 eV.  The reaction process was 
+shown in Figure 6. 
+ 
+Figure 6. DFT optimized IS, TS and FS from C6H6 to C7H8 
+4. Discussions 
+Page 24 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 26]
+25 
+4.1 Free Energy Diagrams.The entropy contributions are involved in the free energies calculation. We 
+assume that the most important contributions are from the transnational entropy, which is calculated as 
+equation (1): 
+S=1.5Rln(2πMkT)-3Rlnh+Rln(kT/P)+2.5R            (1) 
+where M, R, k, h, T and P refer to the molecular weight, ideal gas constant, Boltzmann constant, 
+Plank constant, temperature and pressure, respectively. In free energy diagrams in Fig.5, Fig.6, Fig.7 
+and Fig.8 the free energies are reported at 900 K and 100 kPa to keep in accordance with the experiment 
+condition[38]. At such reaction condition, we estimate methane in the gas phase losing 1.55 eV of entro-
+py energy (TS) in the adsorption, and desorption of ethylene will gain 1.62eV of entropy energy (TS). 
+Desorption of C3H8, C6H6, H2, C6H8 and C10H12 will respectively need 1.67, 1.74, 1.31, 1.74 and 1.8eV 
+of entropy energy (TS) respectively. Because adsorbates as well as transitionstates for recombination are 
+rather immobile to a very good approximation, activation entropies can be ignored. 
+Based on the Gibbs free energy profiles as displayed in Figure 7, one can know the step of C-H bond 
+broken in CH4 with the highest magnitude of 1.83 eV although the energy barrier is only 1.02 eV based 
+on the Vdw-DFT calculation, which means the large contribution of TS on the free energy for methane 
+dissociative adsorption.  In such situation, an effective MDA catalyst should the case with high active 
+for the C-H bond involved in methane due to the C-H activation involved in methane with the highest 
+energy barrier, i.e., a rate-controlling step for whole MDA processes.  
+ 
+Page 25 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 27]
+26 
+  
+ 
+(a)                                                        (b) 
+    
+ 
+(c)                                                        (d) 
+Figure 7.Gibbs free energy profiles at 900K and standard pressures. a) methane to ethylene, b) ethylene to ben-
+zene, c)C6H8 to C10H12, and d) C2H4+CH4 to C3H8 
+ 
+4.2 Microkinetic simulation for ethylene formation The Micro-kinetic simulation based on the transi-
+tion state theory was applied to methane converted to benzene. The zero point energy (ZPE) was includ-
+ed into the activation energy:[39]
+(
+)
+1 2
+i
+i
+ZPE
+hv
+= ∑
+, where 
+iv is the computed real frequencies of the sys-
+tem. The rate constant k and pre-exponential factors A0 are calculated based on the TS theo-
+Page 26 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 28]
+27 
+ry:[40]
+TS
+iν
+B
+ZP
+ZP
+IS
+B
+B
+iν
+q
+k T
+-E
+-E
+0
+h
+k T
+k T
+q
+k=
+exp(
+)=A exp(
+), where kB is the Boltzmann constant, h denotes the planck constant, 
+A0 refers to the pre-exponential factor which is determined by the vibrational partition functions 
+TS
+iq ν and
+IS
+iqν  (the adsorbed species contain neither translational nor rotational contributions). As for the 
+rate constant of the unimolecular adsorption, the reaction rate constant was calculated by the equation 
+(2):  
+'
+/
+2
+ads
+site
+i
+i
+i
+B
+k
+A
+PS
+m k T
+π
+=
+               (2) 
+where A site, Pi, Si, mi, kB and T refer to the area of the adsorption site, the partial pressure of the com-
+ponent i, the sticking coefficient of the component i, the mass of the component i, Boltzmann constant 
+and temperature. The sticking coefficient for H2, CH4, C2H4, C2H6, C6H6, C3H8, C10H12 was set to be 
+1.00 in the present work although it may be varied with the surface coverage. For desorption process, 
+the reaction rate constant was calculated by the equation (3): 
+3
+/
+T
+3
+(2
+)
+'
+exp
+des
+B
+E
+k
+i
+B
+B
+des
+rot
+A
+m k
+k T
+k
+h
+π
+σθ
+−
+=
+         (3) 
+where σ is the (dimensionless) symmetry number, 
+rot
+θ
+is the characteristic temperature for rotation, and 
+Edesis the desorption energy. For the calculation of characteristic temperature for rotation, it was esti-
+mated by the equation (4): 
+3
+2
+8
+rot
+B
+h
+k I
+θ
+π
+=
+                                   (4) 
+Where I is the monment of inertia. 
+The Micro-kinetic simulation was carried out as following: the steady-state surface coverage was 
+calculated by solving the ordinary differential equations describing the coverage of the intermediates. 
+Then the coverage was put into the calculation of the individual elementary reaction rates and the over-
+Page 27 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 29]
+28 
+all rate per surface atom. Finally, the apparent barriers were calculated by the Arrhenius equation. The 
+reaction energy and pre-exponential factor needed to Micro-kinetic simulation are shown in Table S4 in 
+supporting information. In the process of micro-kinetic simulation the reaction energy and pre-
+exponential factor were used to C2H4 the turnover frequency (TOF) calculated. The TOF of C2H4 is 
+6.15E-05 s-1 on the experiment condition of 970K and 100 kPa. This magnitude is similar to the recent 
+experiment result of ethylene formation on PtSn catalyst from methane converted to ethylene with TOF 
+of 1.50E-04 s-1 on Pt(433) catalyst [16] and 1.00E-03 S
+-1 on Mo/ZSM-5 catalyst[16]. Further, we also cal-
+culated the TOF of C2H6 and H2, and the values are 9.52E-03 s-1 and 13.84 s-1. The fractional coverage 
+of these three species respectively is 3.22E-12, 6.34E-16 and 1.37 E-15, which corresponding the order 
+of H2, C2H6 and C2H4 species. The fractional coverage of vacancy is 0.9994, adsorbed CH3 species is 
+1.1E-04, and adsorbed H species is 1.28E-04. The fractional coverage of adsorbed CH4 species is 4.5E-
+08. For the fractional coverage, the value of vacancy is so big and the value of CH4 is so small. It is be-
+cause that the methane adsorption need lower temperature, but the methane dissociation needed higher 
+temperature. So the fractional coverage of other species is so low in compared with the vacancy cover-
+age. 
+4.3 Factors controlling the selectivity of benzene formation. We calculated the process of methane 
+converted to ethylene, benzene, propane and C10H12. Our calculated results show that the methane C-H 
+bond cleavage barrier is 1.02 eV on Mo4C2/ZSM-5, and the C-C bond formation via the step of 
+CH3+CH3 with a relatively high barrier (1.22 eV) in the formation of ethylene. The limiting-step of eth-
+ylene converted benzene is the step of cyclozation of chain C6H8 with the energy barrier of 1.21 eV. The 
+limiting step of methane converted to C10H12 is the step the dehydrogenation step of C8H12 with the en-
+ergy barrier of 1.44 eV. The limiting step of ethylene converted to propane is the step of C3H7 species 
+bond with the H species with the energy barrier of 1.46 eV. So the Mo4C2 anchored on double Al-atom 
+site exist higher selectivity to benzene than propane and C10H12. In the experiment research they ob-
+served that the benzene selectivity was highest at the reaction time of 1-2h [28] and the stoichiometry of 
+Page 28 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 30]
+29 
+MoCxOy or MoCx changing in the process of reaction [41]. Compared the process of C6H8 converted to 
+benzene and C10H12 we can observe that the energy barrier of limiting-step respectively is 1.21 eV and 
+1.44 eV, so Mo4C2 has higher selectivity to benzene than C10H12, but the C10H12 can compete with the 
+production of benzene.  
+        Based on above discussion we know the reaction step of CH4→CH3+H with the highest Gibbs free 
+barrier, and the coupling step of 2CH3→C2H6 also with the relatively high energy barrier among all the 
+elemental steps, and thus the stability of methyl species is a key factor determining the selectivity of 
+benzene: On the one hand, the catalyst should be active C-H bond with high efficient; On the other hand, 
+it should be binds methyl relatively weak for the high active in the coupling of two methyl. Hence a 
+good catalyst for methane to benzene should be the case with the modest activation ability of C-H bond 
+involved in methane, and a bi-functional catalyst with both the high active for the C-H bond and less 
+active to bind methyl species maybe the suitable candidate.  
+4.4 Comparison with other theoretical works 
+      Since the activation of the C-H bond of the molecular methane is a very critical step, we first 
+compare our results with other theoretical works. The calculated energy barrier for the C-H bond activa-
+tion involved in CH4 is 1.01 eV for the first CH4, and is 1.02 eV for the second CH4 in our present work. 
+This is close to that of magnitude gained in previous works (112 kJ/mol (1.16 eV) on Mo4C2/ZSM-5[9], 
+and 24.2 kcal/mol (1.05 eV) on Mo2(CH2)5 2+/ZSM-5)[12], but smaller than that on (MoO2)+/ZSM-5 (38 
+kcal/mol (1.65 eV))[11]. It also should be pointed that the energy barrier of C-H bond broken of CH4 on 
+fcc-Mo2C (100) is 0.37 eV, 0.73 eV on hcp-Mo2C (101) [42], and 0.63 eV on metallic Mo(100)[43] based 
+on our previous theoretical calculation, much low than on Mo4C2/ZSM-5. Clearly, the presence of ZSM-
+5 would inhibit the activation of C-H bond. 
+      In the previous  work of Zhou et al.[12], in which they found the dehydrogenation and C−C coupling  
+step is the rate-controlling step for the ethylene formation (the energy barrier is 32.3 kcal/mol (1.4 eV)) 
+when  using Mo2(CH2)5
+2+/ZSM-5 as catalyst. When the active phase is Mo4C2 in the present work, the 
+Page 29 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 31]
+30 
+rate-controlling step for the ethylene formation is the step of  coupling of two CH3 species with the en-
+ergy barrier of 1.22 eV, smaller than the situation of Mo2(CH2)5
+2+, indicated the more active for the eth-
+ylene formation to some extent.  
+ 
+5. Conclusions 
+The comprehensive reaction mechanism of methane to benzene over Mo4C2/ZSM-5 has been 
+studied by present periodic DFT calculations, and the rate-controlling steps were gained. The reaction 
+mechanism can be described as: CH4→C2H6→C2H4→C6H8→C6H6, where the coupling of two CH3 
+species is the controlling step with the energy barrier of 1.22 eV. Moreover, the microkinetic simulation 
+for the ethylene formation was performed, and it was found that the TOF for the ethylene formation is 
+6.15E-05 s-1 at 970 K and 100 kPa. As the stability of methyl species is a key factor determining the se-
+lectivity of benzene, so a good catalyst should be the case with the modest activation ability of C-H 
+bond involved in methane. On the one hand, the catalyst should be active C-H bond with high efficient; 
+on the other hand, it should be binds methyl relatively weak for the high active in the coupling of two 
+methyl. Moreover, our present calculation results indicated that the selectivity of benzene is higher than 
+propane or C10H12 based on the associated rate-controlling energy barrier, which are agreement well 
+with the experimental findings.  
+ 
+ACKNOWLEDGEMENTS 
+This work was supported by the National Natural Science Foundation of China (Grant No. 91545106, 
+21421001, 21433008) and the foundation of State Key Laboratory of Coal Conversion (Grant No. J17-
+18-908). 
+ 
+References 
+Page 30 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 32]
+31 
+[1] X. Guo, G. Fang, G. Li, H. Ma, H. Fan, L. Yu, C. Ma, X. Wu, D. Deng, M. Wei, Science, 344 (2014) 616. 
+[2] C. Karakaya, S.H. Morejudo, H. Zhu, R.J. Kee, Ind. Eng. Chem. Res. 2016, 55, 9895−9906. 
+[3] N. Kosinov, F.J.A.G. Coumans, E.A. Uslamin, A.S.G. Wijpkema, B. Mezari, E.J.M. Hensen, ACS Catal. 2017, 7, 520−529. 
+[4] H. Liu, W. Shen, X. Bao, Y. Xu, Journal of Molecular Catalysis A: Chemical, 244 (2006) 229-236. 
+[5] H. Zheng, D. Ma, X. Liu, W. Zhang, X. Han, Y. Xu, X. Bao, Catalysis Letters, 111 (2006) 111-114. 
+[6] S. Ma, X. Guo, L. Zhao, S. Scott, X. Bao, Journal of Energy Chemistry, 22 (2013) 1-20. 
+[7] I. Lezcano‐González, R. Oord, M. Rovezzi, P. Glatzel, S.W. Botchway, B.M. Weckhuysen, A.M. Beale, Angewandte Chemie 
+International Edition, 128 (2016) 5215-5219. 
+[8] Y.H. Kim, R.W.B. Iii, E. Iglesia, Microporous & Mesoporous Materials, 35 (2000) 495-509. 
+[9] J. Gao, Y. Zheng, J.M. Jehng, Y. Tang, I.E. Wachs, S.G. Podkolzin, Science, 348 (2015) 686-690. 
+[10] J. Gao, Y. Zheng, G.B. Fitzgerald, J.D. Joannis, Y. Tang, I.E. Wachs, S.G. Podkolzin, Journal of Physical Chemistry C, 118 (2014) 
+4670-4679. 
+[11] Danhong Zhou, †, ‡, Y. Zhang, Hongyuan Zhu, D. Ma, Xinihe Bao, Journal of Physical Chemistry C, 111 (2007) 2081-2091. 
+[12] D. Zhou, S. Zuo, S. Xing, Journal of Physical Chemistry C, 116 (2012) 4060–4070. 
+[13] E.V. Matus, I.Z. Ismagilov, O.B. Sukhova, V.I. Zaikovskii, L.T.T. And, Z.R. Ismagilov, J.A. Moulijn, Industrial & Engineering 
+Chemistry Research, 46 (2006) 4780-4786. 
+[14] J.J. Spivey, G. Hutchings, Chemical Society reviews, 43 (2013) 792. 
+[15] H. Liu, W. Shen, X. Bao, Y. Xu, Applied Catalysis A General, 295 (2005) 79-88. 
+[16] D. Gerceker, A.H. Motagamwala, K.R. Riveradones, J.B. Miller, G.W. Huber, M. Mavrikakis, J.A. Dumesic. ACS Catal. 7(2017) 
+2088−2100. 
+[17] G. Kresse, J. Hafner, Physical Review B Condensed Matter, 47 (1993) 558. 
+[18] G. Kresse, J. Furthmüller, Computational Materials Science, 6 (1996) 15-50. 
+[19] J.P. Perdew, K. Burke, M. Ernzerhof, Physical review letters, 77 (1996) 3865-3868. 
+[20] G. Kresse, D. Joubert, Physical Review B Condensed Matter, 59 (1999) 1758-1775. 
+[21] G. Li, E.A. Pidko, R.A.V. Santen, C. Li, E.J.M. Hensen, Journal of Physical Chemistry C, 117 (2013) 413-426. 
+[22] G. Mills, H. Jónsson, G.K. Schenter, Surface Science, 324 (1994) 305-337. 
+[23] G. Henkelman, H. Jónsson, Journal of Chemical Physics, 111 (1999) 7010-7022. 
+[24] G. Henkelman, A. Arnaldsson, H. Jónsson, Computational Materials Science, 36 (2006) 354-360. 
+[25] J. Klimes, D. Bowler, A. Michaelides, Van der Waals density functionals applied to solids, in:  APS March Meeting, 2011. 
+[26] J. Dedecek, Z. Sobalik, B. Wichterlova, Cheminform, 43 (2012) 135-223. 
+[27] S. Sklenak, J. Dedecek, C. Li, B. Wichterlová, V. Gábová, M. Sierka, J. Sauer, Physical Chemistry Chemical Physics, 11 (2009) 
+1237-1247. 
+[28] C.H.L. Tempelman, E.J.M. Hensen, Applied Catalysis B Environmental, 176-177 (2015) 731-739. 
+[29] H. Liu, X. Bao, Y. Xu, Journal of Catalysis, 239 (2006) 441-450. 
+[30] S. Grimme, S. Ehrlich, L. Goerigk, Journal of computational chemistry, 32 (2011) 1456. 
+[31] B.I. Lundqvist, M. Dion, H. Rydberg, E. Schröder, D.C. Langreth, Physical review letters, 95 (2005). 
+[32] K. Lee, é.D. Murray, L. Kong, B.I. Lundqvist, D.C. Langreth, Physical Review B, 82 (2010) 081101. 
+[33] B. Li, S. Li, N. Li, H. Chen, W. Zhang, X. Bao, B. Lin, Microporous & Mesoporous Materials, 88 (2006) 244-253. 
+[34] D. Wang, J.H. Lunsford, M.P. Rosynek, Journal of Catalysis, 169 (1997) 347-358. 
+[35] R.W.B. Iii, Y.H. Kim, A. Huffsmith, J.A.R. And, E. Iglesia, Journal of Physical Chemistry B, 103 (1999) 5787-5796. 
+[36] S.Y. Yu, G.J. Yu, W. Li, E. Iglesia, Journal of Physical Chemistry B, 106 (2002) 4714-4720. 
+[37] F. Jiang, L. Zeng, S. Li, G. Liu, S. Wang, J. Gong, Acs Catalysis, 5 (2015) 438-447. 
+[38] P.W.V. Grootel, E.J.M. Hensen, R.A.V. Santen, Langmuir the Acs Journal of Surfaces & Colloids, 26 (2010) 16339-16348. 
+[39] D. Lerch, A. Klein, A. Schmidt, S. Müller, L. Hammer, K. Heinz, M. Weinert, Physical Review B Condensed Matter, 73 (2006) 
+75430. 
+[40] W.F.K. Wynne-Jones, H. Eyring, Selected Readings in Chemical Kinetics, (1967) 68-90. 
+[41] I. Lezcano‐González, R. Oord, M. Rovezzi, P. Glatzel, S.W. Botchway, B.M. Weckhuysen, A.M. Beale, 128 (2016) 5301-5305. 
+Angew. Chem. Int. Ed. 2016, 55, 5215 –5219. 
+[42] K.Z. Qi, G.C. Wang, W.J. Zheng, Surface Science, 614 (2013) 53–63. 
+[43] B. Xing, X.Y. Pang, G.C. Wang, Journal of Catalysis, 282 (2011) 74-82. 
+ 
+ 
+Page 31 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G
+
+[Page 33]
+TOC 
+ 
+ 
+Page 32 of 32
+Physical Chemistry Chemical Physics
+Physical Chemistry Chemical Physics Accepted Manuscript
+Published on 26 July 2017. Downloaded by University of Windsor on 01/08/2017 19:32:34. 
+View Article Online
+DOI: 10.1039/C7CP03440G

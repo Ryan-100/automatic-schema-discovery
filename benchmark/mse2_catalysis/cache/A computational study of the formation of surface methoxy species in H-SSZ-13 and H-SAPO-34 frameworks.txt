@@ -1,0 +1,1262 @@
+[Page 1]
+12996 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+Cite this: Phys. Chem. Chem. Phys.,
+2025, 27, 12996
+A computational study of the formation of surface
+methoxy species in H-SSZ-13 and H-SAPO-34
+frameworks†
+Gabriel Bramley, Oscar van Vuren and Andrew J. Logsdail
+*
+The methanol-to-hydrocarbons (MTH) reaction on zeolites is vital for the production of higher-order
+hydrocarbons from sustainable C1 feedstocks. The formation of the first C–C bond is a key initiation step
+in the MTH reaction, and surface methoxy species (SMS) are important in many of the proposed
+pathways to form C2 species, but the reaction steps that form SMS in zeotype frameworks remain
+uncertain. Therefore, we have investigated the reaction energies and activation barriers for SMS for-
+mation pathways in zeotype frameworks using accurate ab initio simulations, considering isostructural
+aluminosilicate and aluminophospate frameworks to allow scrutiny of how catalyst composition affects
+reaction steps. The SMS precursors dimethyl ether (DME) and trimethyl oxonium (TMO) are found to
+form directly from methanol with relatively low barriers (62 kJ mol1 and 94 kJ mol1, respectively);
+and the protonated forms of DME and CH3OH, as well as TMO, form SMS with low kinetic barriers
+(36–48 kJ mol1). The activation barriers for processes occurring on H-SAPO-34 are consistently
+10–23 kJ mol1 higher than reactions on the isostructural H-SSZ-13 framework, indicating that only
+kinetic differences exist between aluminosilicates and aluminophosphates for SMS formation. Significant
+differences are identified in the activation energies for reactions that proceed through the front-side
+attack SN2 when compared to the back-side attack SN2 mechanisms, with reduced electron donation to
+the carbocation intermediate leading to instability of the front-side attack SN2 intermediate. Overall, the
+direct framework methylation step via protonated methanol has the lowest kinetic barrier, which agrees
+with experimental observations of direct SMS formation, and this result provides a foundation for further
+mechanistic investigations.
+1 Introduction
+The methanol-to-hydrocarbons (MTH) process is an economic-
+ally viable route to convert methanol feedstocks to a variety of
+value added products such as gasoline (methanol-to-gasoline,
+MTG) and precursors for polymer materials (methanol-to-
+olefins, MTO).1 In combination with biomass processing tech-
+niques such as biogas-to-liquid (BtL),2 the MTH process may be
+integrated into carbon neutral synthetic routes to fuels and
+commercial chemicals.3 However, despite extensive research
+eﬀorts, the underlying mechanism of the MTH process remains
+uncertain.4 The initial formation of the first C–C bond is
+especially challenging to describe due to the low concentrations
+of initiating species and the short time-scales of the constituent
+elementary steps. Further complexity is added by the variation
+in catalytic activity induced by the underlying structure and
+chemical composition of the catalyst, which can affect turn-over
+frequencies, product distributions, and deactivation rates.5,6
+Over the last two decades, the formation of the first C–C bond
+has been proposed via: indirect mechanisms, where aromatic
+impurities within the feedstock undergo methylation followed
+by olefin elimination; and direct mechanisms, where primary
+olefins are formed from methanol through a range of precur-
+sors, including surface methoxy species (SMS),7,8 trimethyloxo-
+nium (TMO),9,10 carbene,11,12 dimethyl ether (DME),7,13 and
+CO.14,15 Consensus oscillates between the two categories of
+mechanistic routes to the initial C–C bond, with recent spectro-
+scopic and theoretical evidence favouring direct mechanisms.8
+DME has been studied as a key intermediate for the formation
+of C–C bonds in direct MTH mechanisms, but its importance is
+debated by time-resolved FTIR (Fourier-transformed infrared)
+spectroscopy studies.8,12 These studies demonstrate that CH3OH
+methylates the Brønsted acid site before characteristic DME
+signals appear. This reaction is followed by the formation of
+ethene via the coupling of surface methoxy species (SMS) through
+CardiﬀCatalysis Institute, School of Chemistry, CardiﬀUniversity, Park Place,
+CardiﬀCF10 3AT, UK. E-mail: LogsdailA@cardiﬀ.ac.uk
+† Electronic supplementary information (ESI) available. See DOI: https://doi.org/
+10.1039/d5cp00256g
+Received 19th January 2025,
+Accepted 20th May 2025
+DOI: 10.1039/d5cp00256g
+rsc.li/pccp
+PCCP
+PAPER
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+View Journal | View Issue
+
+[Page 2]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  12997
+a carbene-like intermediate. However, the coupling of SMS
+requires that two framework CH3 groups are brought into close
+contact. Minova et al.8 suggest that the SMS groups may shuttle
+across the zeolite by hopping between adjacent framework oxygen
+sites, but density functional theory (DFT) studies show migration
+of SMS from the Brønsted acid site to be highly endothermic.11
+Alternatively, an intermediate, short-lived methylation agent may
+allow an activated methyl group to shuttle across the catalyst
+framework to nearby SMS. Growing evidence supports trimethyl
+oxonium (TMO) as a candidate methylation agent, which has been
+detected by solid state 13C NMR spectroscopy.16 Computational
+studies also proposed that TMO may form the first C–C bond with
+comparable free energy barriers to methylation via SMS.10
+The chemical composition of the zeolitic framework may
+also aﬀect the formation of C2 species in the induction period.
+Experimental studies show that aluminosilicate (zeolite) and
+aluminophosphate (ALPO) frameworks display diﬀerent pro-
+duct selectivity and catalyst lifetimes.5,6 For example, the higher
+acidic strength of the zeolite H-SSZ-13 compared to the ALPO
+H-SAPO-34 leads to a higher initial turn-over frequency in the
+MTH process, but the catalyst lifetime is reduced by increasing
+the rate that inactive polycyclic species are formed.6 Further-
+more, DFT studies have demonstrated that the activation bar-
+riers for MTH initiation reactions are on average 19 kJ mol1
+higher on H-SAPO-34 compared to the isostructural H-SSZ-13.17
+To complement previous research,11,13,17,18 additional DFT
+studies would be valuable to understand the eﬀect of framework
+composition on the formation of SMS. In the present work, we
+will analyse SMS formation reactions proceeding from CH3OH,
+DME, and TMO in a common framework to help achieve a
+consensus on the relative reactivity of each precursor. Here, we
+systematically assess the diﬀerent routes to form the SMS in
+MTH reactions using ab initio simulations (Fig. 1). Five potential
+mechanisms for forming SMS from methanol are considered
+and grouped into routes proceeding from: methanol (reactions
+(I) and (II)); DME (reactions (III)–(V)); and TMO (reactions (VI)
+and (VII)). Activation barriers and reaction energies are calcu-
+lated using periodic DFT simulations and QM/MM embedded-
+cluster models. We compare reactivity on the chabazite (CHA)-
+based, isostructural H-SSZ-13 aluminosilicate and H-SAPO-34
+aluminophosphate frameworks, building on the work of Ples-
+sow et al.17 In addition, we study the mobility of SMS species on
+the H-SSZ-13 zeolite through migration reactions between adja-
+cent framework oxygens. Comparison with experimental results
+provides further evidence for the most likely initial C2 precursor,
+informing how the induction period may be guided towards
+specific product formation.
+2 Methodology
+2.1
+Systems
+The modeled reactions were performed on the H-SSZ-13 and
+H-SAPO-34 microporous frameworks. Both frameworks were
+generated from the CHA framework structure, which has
+108 atoms in its unit cell (a = 13.675 Å, b = 13.675 Å,
+c = 14.767 Å, a = 901, b = 901, g = 1201).19 The CHA framework
+has one distinct tetrahedral (T-)site, with 4 non-equivalent
+oxygen atoms that haven been labelled O1 to O4. The silicate
+framework is composed of repeating [SiO4]4 units, and the
+aluminophosphate is composed of alternating and repeating
+[AlO4]5/[PO4]3 units. One Brønsted acid site was introduced
+per unit cell of the H-SSZ-13 and H-SAPO-34 frameworks by
+replacing the T-site atom (Si or P, respectively) with a species
+bearing one less atomic charge (Al or Si, respectively); charge
+neutrality was achieved by placing a charge compensating
+proton on an adjacent oxygen. The O1 site is selected as the
+main reaction site, which is generally the most stable site for
+the proton in both H-SSZ-13 and H-SAPO-34 frameworks.20
+2.2
+DFT parameters
+Energies, forces, and stresses were calculated with the FHI-aims
+density functional theory (DFT) all-electron full-potential soft-
+ware package (Version: 231118).21 Periodic DFT calculations
+were performed with the PBE exchange–correlation density
+functional.22 Non-bonding dispersion interactions were incor-
+porated with a non-local many-body-dispersion (MBD-NL)
+Fig. 1
+Pathways to SMS formation on zeolitic and aluminophosphate
+frameworks through direct or indirect routes (I)–(VII), and the migration
+of SMS from an oxygen site adjacent to the Brønsted acid site to a
+neighbouring framework oxygen (VIII).
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 3]
+12998 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+correction parameterised for the PBE density functional (PBE-
+MBD).23,24 A converged Brillouin-zone25 sampling was achieved
+with a (4  4  4) k-point grid. An FHI-aims default ‘‘light’’
+basis21 was used for geometry relaxation tasks; total energy
+calculations were subsequently performed with a ‘‘tight’’ basis
+set for the converged structures to reduce errors driven by basis
+incompleteness. Systems were evaluated with a closed-shell
+(spin-paired) electronic structure, and relativistic corrections
+are applied to all atoms with the scalar atomic ZORA (zero-
+order regular approximation) scheme.21,26 Additional numer-
+ical convergence parameters used in the SCF procedures are
+included in the ESI† (Section S1).
+2.3
+Geometry relaxation and nudged elastic band
+Geometry optimisation was performed with a BFGS algorithm
+implemented in the Atomic Simulation Environment (ASE)
+Python package (Version: 3.23).27 The total energy is minimised
+with respect to the lattice vectors and atomic positions simulta-
+neously using the deformation gradient approach of Tadmor
+et al.28 Convergence for the geometry optimisation was
+achieved when the maximum atomic force on all atoms was
+below 0.01 eV Å1.
+Nudged elastic band (NEB) simulations were performed with
+the machine learning accelerated NEB (ML-NEB)29 algorithm
+implemented in the Catlearn Python package.30 The reaction
+pathway between reactants and products was represented with
+6 interpolating images, i.e., 8 images in total. The initial path is
+generated using the image dependent pair potential (IDPP)
+interpolation31 between reactants and products. The NEB con-
+vergence criteria were set to 0.05 eV Å1 and 0.03 eV for the
+maximum atomic forces and the uncertainty of the energy,
+respectively. The highest energy image is then used as the
+starting point for a dimer method calculation, which further
+optimises the transition state structure towards a saddle point
+with a tighter convergence threshold (0.02 eV Å1). Vibrational
+frequency calculations were performed to ensure that the reac-
+tant and product structures were optimised to a local minimum
+(zero imaginary frequencies) and the transition state structure
+converged to a saddle point (one imaginary frequency).
+The large number of degrees of freedom in the zeolite model
+significantly hindered the convergence for transition state
+calculations; therefore, atoms beyond the fourth nearest neigh-
+bour of the adsorption site were constrained for transition state
+calculations. To ensure the interpolated internal coordinates of
+the NEB reaction pathway are consistently optimized, the same
+constraints were applied to geometry optimisations of the reac-
+tant and product structures. The constraints introduce a max-
+imum calculated error of 1 kJ mol1 to the activation energies
+and 2 kJ mol1 to the reaction energies (Section S2, ESI†).
+2.4
+QM/MM embedding simulations
+Hybrid QM/MM (quantum mechanics/molecular mechanics)
+simulations were performed on converged ground state and
+transition state structures with higher-level hybrid-DFT using
+the Py-ChemShell software (Version: 23.0.0).32 Calculations were
+performed using the embedded-cluster model, where a small
+region of chemical interest is described at the high-accuracy QM
+level of theory, while the extended environment is evaluated
+with a computationally inexpensive classical force-field. In addition,
+the total energy of the embedded-cluster is evaluated under open-
+boundary conditions. QM/MM embedded-cluster simulations there-
+fore measure energetic properties at the zero concentration limit,
+unlike periodic DFT where the simulation concentration depends
+on the dimensions of the simulation cell.
+In the QM/MM embedding workflow, the QM calculations
+were performed with FHI-aims21 and MM calculations with the
+GULP software package (Version: 5.2.0).33 The use of FHI-aims
+is advantageous because an identical numerical framework is
+applied for periodic and cluster calculations; energetics derived
+from periodic and aperiodic DFT should therefore be commen-
+surate. Single-point energy evaluations were performed with
+the same numerical settings specified in Section 2.2 and the
+hybrid M06-2X34,35 exchange–correlation density functional,
+which accurately predicts both adsorption and activation ener-
+gies for reactions in zeolites.36 The MM region was represented
+with a classical force-field derived from Hill and Sauer37 with
+fixed charges,38 which is available for zeolites only.
+For each reaction on the zeolite H-SSZ-13, QM/MM simulations
+were performed using the optimised structures of the reactant,
+product, and transition state from periodic simulations. The
+atomic positions of the molecular species in the periodic unit cell
+(up to the fifth nearest neighbour) were transferred into an
+expanded, pristine CHA cluster. The QM region was defined using
+the delta-cluster method of Migues et al.,39 where atoms described
+at the QM level are defined by overlapping, atom-centered spheres
+of radius d from the constituent atoms of the adsorbate and
+Brønsted acid T-site. Converged energetics with an error bar of
+o4 kJ mol1 was achieved with d = 11a0 (see Section S3, ESI†).
+3 Results and discussion
+3.1
+Formation of SMS on H-SSZ-13
+The two mechanisms for the direct formation of SMS from
+methanol (reactions (I), (IIa), and (IIb)) are considered in Fig. 2,
+with the comparison and discussion herein focused on H-SSZ-
+13 to simplify the comparisons between reactions. The methy-
+lation of the zeolite framework from adsorbed methanol (reac-
+tion (I)) has a high barrier (255 kJ mol1) and is endothermic
+(63 kJ mol1). Alternatively, SMS may be formed by the proto-
+nation and rotation of methanol at the Brønsted acid site (BAS),
+followed by the methylation of the deprotonated BAS (reaction
+(IIb)). Although the formation of the reactant complex for
+reaction (IIb) through reaction (IIa) is endothermic (108 kJ
+mol1), the barrier to framework methylation through reaction
+(IIb) (37 kJ mol1) is significantly lower than in reaction (I).
+FTIR experiments have shown that methanol loading correlates
+with higher concentrations of protonated methanol on alumi-
+nosilicate zeolites,40,41 and the low barriers for framework
+methylation from [CH3OH2]+ indicates that reactions (IIa) and
+(IIb) are a more feasible route towards forming SMS at these
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 4]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  12999
+higher loadings. The large diﬀerence in activation barriers
+between reactions (I) and (II) are explored further in Section 3.3.
+Previous DFT studies have shown that SMS is formed
+favourably from [CH3OH2]+ compared to CH3OH. For the latter
+reaction, Nastase et al.11 predict that the barrier for SMS
+formation from adsorbed CH3OH is large (225 kJ mol1) in
+H-ZSM-5, which agrees with our calculated barrier for reaction
+(I) in H-SSZ-13. Furthermore, Di Iorio et al.42 predict that the
+barrier for SMS formation from [CH3OH2]+ is 129 kJ mol1,42
+which compares well to the combined barrier calculated for
+CH3OH
+protonation,
+[CH3OH2]+
+rotation,
+and framework
+methylation presented in Fig. 2 (145 kJ mol1).
+The activation barrier for the protonation of CH3OH at the
+Brønsted acid site (reaction (IIa)) is omitted from Fig. 2. This is
+because the proton from the [CH3OH2]+ product transfers to the
+Brønsted acid site upon geometry optimisation, which suggests a
+near-barrierless reaction. Using a rigorous path integral molecu-
+lar dynamics approach, which takes nuclear quantum eﬀects into
+account, Hunt et al.43 calculated the free energy barrier for proton
+transfer between [H3O]+ and CH3OH at the MP2 level of theory as
+33 kJ mol1 at T = 50 K. This indicates that the barrier for proton
+transfer is smaller than the other steps measured in Fig. 2, and
+therefore it is considered unlikely that the protonation of CH3OH
+is a significant barrier to SMS formation.
+SMS may also be formed indirectly from dimethyl ether (DME)
+via reactions (III)–(V) (Fig. 1). Two routes to DME formation from
+methanol are commonly considered in the literature (Fig. 3):42,44
+the associative mechanism, where two methanol molecules
+undergo a dehydration reaction at the Brønsted acid site (reaction
+(III)); and the dissociative mechanism, where CH3OH is methylated
+Fig. 2
+Energy profile for SMS formation proceeding via CH3OH on H-SSZ-13. The energies are shown for the reactants (R), products (P), and transition
+states (TS) of reactions (I) and (II). The route with the highest barrier is shown in orange, and the lowest barrier in blue. Energies are referenced to the
+isolated Brønsted acid site of H-SSZ-13. All calculations were performed with PBE-MBD. The annotated transition states structures are shown for
+reactions (I) and (IIb).
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 5]
+13000 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+by SMS to form DME through dissociative pathway A (reversed
+reaction (V)), or protonated DME through dissociative pathway
+B (reversed reactions (IVb) and (IVa)). For indirect SMS for-
+mation routes to compete with direct routes, DME must be
+formed directly from CH3OH rather than SMS produced from
+CH3OH or [CH3OH2
++]. Therefore, the associative mechanism of
+DME formation (reaction (III)) must be competitive with both
+reactions (I) and (II).
+The associative pathway (reaction (III)) for the formation of
+DME has previously been modeled in a variety of zeolites with
+various density functionals (Table 1). The large variation in the
+calculated reaction barriers (51 kJ mol1 to 151 kJ mol1)
+reflects the diﬀerent methanol orientations used to model the
+pre-reaction complex. For example, the B97-D3 results of
+Nastase
+et
+al.13
+were
+calculated
+using
+an
+unfavourable
+frontside-SN2 mechanism, where the shuttling methyl group
+is less stable. In contrast, our simulations consider the more
+favourable backside SN2 mechanism, which has an activation
+barrier that is 89 kJ mol1 lower. Further analysis of the
+transition state geometry identifies that the distances between
+Fig. 3
+Energy profiles for the formation of DME in H-SSZ-13 from CH3OH through the associative pathway (blue), or from SMS through the dissociative
+pathway A (purple), and dissociative pathway B (orange). Reversed reactions (IVa), (IVb), and (V) are denoted as (rIVa), (rIVb), and (rV) respectively. The
+energies are shown for the reactants (R), products (P), and transition states (TS). Energies are referenced to the isolated Brønsted acid site of H-SSZ-13. All
+calculations were performed with PBE-MBD. The annotated transition states structures are shown for reactions (III), (IV), and (V).
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 6]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  13001
+the shuttling methyl carbon and the donor/acceptor oxygens
+are significantly reduced on H-SSZ-13 compared to the same
+reaction on H-ZSM-5 (donor: 1.93 Å vs. 2.13 Å and acceptor: 2.08
+Å vs. 2.35 Å). Crossley-Lewis et al.44 calculate a large activation
+barrier for the backside-SN2 mechanism (214 kJ mol1) on H-
+ZSM-5, which contrasts with the lower barriers calculated on H-
+SSZ-13 in the present work (62 kJ mol1) and by Di Iorio et al.
+(51 kJ mol1). As shown by the large variation in activation
+barriers in diﬀerent zeolites, the relative stability of the transi-
+tion state for reaction (III) is sensitive to framework topology
+and/or the relative positioning of the reactants.
+The dissociative mechanisms to DME (dissociative pathways
+A and B) are considered through reversal of reactions (IVa),
+(IVb) and (V) (Fig. 3). The barrier to form protonated DME from
+methanol and SMS (reaction (IVb), reversed) is significantly
+lower than the barrier to form non-protonated DME (reaction
+(V), reversed) (65 kJ mol1 vs. 176 kJ mol1, respectively).
+Although the reverse of reaction (V) forms the more thermo-
+dynamically stable product compared to reversed reaction (IVb)
+(72 kJ mol1 vs. +20 kJ mol1), the reversed reaction (IVa)
+reaction leads to a thermodynamically favoured product from
+protonated DME (88 kJ mol1). Overall, we show that the
+associative mechanism is moderately favoured, as reaction (III)
+has an activation barrier that is 3 kJ mol1 smaller than the
+barrier to form protonated DME from CH3OH and surface SMS
+(reaction (IVb), reversed). This conclusion is supported by
+experimental work, which shows that protonated DME is
+formed after the first signals of DME.8
+After the formation of DME, SMS may be formed through
+the degradation of protonated DME (reaction (IVa) and (IVb)) or
+DME (reaction (V)), as shown in Fig. 4. Reaction (V) is kineti-
+cally disfavoured in H-SSZ-13 due to a large activation barrier
+(248 kJ mol1); however, framework methylation via protonated
+DME (reaction (IVb)) proceeds with a far lower activation
+barrier (45 kJ mol1), which agrees with the relatively low
+barriers calculated for direct SMS formation from protonated
+methanol (reaction (IIb)) compared to methanol (reaction (I)).
+Furthermore,
+the
+concerted
+protonation
+and
+rotation
+of
+adsorbed DME through reaction (VIa) is less endothermic than
+it is for adsorbed CH3OH through reaction (IIa) (+88 kJ mol1
+and +108 kJ mol1, respectively), meaning that the total barrier
+for SMS formation from protonated DME is 14 kJ mol1 lower
+than SMS formation from protonated methanol.
+Similar to DME, TMO may form either through the methyla-
+tion of DME via adsorbed methanol (reaction (VI)), or through
+the methylation of DME by framework SMS (reversed reaction
+(VII)), as included in Fig. 5. Compared to the methylation of
+DME by SMS (reverse reaction (VII)), the coupling of DME and
+CH3OH at the Brønsted acid site (reaction (VI)) has a larger
+barrier (71 kJ mol1 vs. 94 kJ mol1, respectively) and less
+favourable thermodynamics (+23 kJ mol1 vs. +67 kJ mol1,
+respectively). Therefore, we conclude that TMO is more likely to
+form from DME and SMS already present in the zeolite. In
+addition, the low reaction barrier for the reverse of reaction (VI)
+(27 kJ mol1) means that adsorbed TMO may degrade to DME
+and methanol with relative ease. This degradation process may
+explain the low concentrations of TMO detected in zeolites
+under operating conditions.16
+Framework methylation via TMO (reaction (VII)) occurs with
+low activation barriers (48 kJ mol1), indicating a feasible three-
+step route to framework methylation proceeding via DME
+formation through an associative mechanism, followed by
+TMO formation with CH3OH, after which TMO may degrade
+to DME and SMS. In addition, the formation energy of the pre-
+reaction complex for reaction (VII) (50 kJ mol1) is comparable
+to the combined protonation and rotation energy for DME
+through reaction (IVa) (88 kJ mol1). However, the barrier for
+the decomposition of TMO to CH3OH and DME (reverse reac-
+tion (VI)) is 23 kJ mol1 lower than the barrier to form the pre-
+reaction complex of the TMO methylation reaction (reaction
+(VII)). This means that TMO is more likely to reform CH3OH
+and DME than proceed to the final SMS product.
+Overall, SMS are found to form on H-SSZ-13 zeolites from
+the following species with barriers ordered from lowest to highest:
+[CH3OH2]+ (37 kJ mol1) o protonated DME (45 kJ mol1) o TMO
+(48 kJ mol1) o DME (248 kJ mol1) o CH3OH (255 kJ mol1).
+Because DME and TMO may be formed with relatively low activa-
+tion barriers (62 kJ mol1 and 94 kJ mol1, respectively), they may
+be considered feasible precursors to SMS via indirect formation
+routes. However, the enthalpic cost of protonation and rotation are
+comparable to the barriers of framework methylation for CH3OH
+and DME. Therefore, the formation of protonated CH3OH and
+DME are most likely the rate determining steps to SMS formation
+via the reactions presented. As [CH3OH2]+ has been observed
+experimentally at room temperature in tandem with the formation
+of SMS,41 and reaction (IIb) is the most energetically favourable
+SMS route in our work, we consider the [CH3OH2]+ the most likely
+precursor to framework methylation.
+3.2
+Migration of SMS on H-SSZ-13
+Minova et al. propose that SMS migration to diﬀerent O-sites in
+the zeolite framework is necessary for C2 formation.8 To test the
+feasibility of SMS migration in H-SSZ-13, reaction (VIII) is mod-
+eled by considering the transfer of SMS from its original O-site to
+neighbouring O-sites in the 8-membered ring (8-MR), as shown
+in Fig. 6. These reactions are modeled as SMS migrations on the
+oxygen atoms at same T-site (0th-nearest neighour (NN0)), and to
+T-sites that are 1 and 2 nearest neighbours (NN1 and NN2) away
+from the original T-site. SMS migration occurring in a H-SSZ-13
+Table 1
+Activation energies (DE‡) for the formation of DME through the
+associative mechanism (Fig. 1, reaction (III)). The activation energies are
+calculated relative to the total energy of the adsorbed CH3OH molecule.
+The activation barriers calculated in this work are shown in bold
+Zeolite
+Model
+Density
+functional
+DE‡/
+kJ mol1
+H-SSZ-13
+Periodic
+PBE-MBD 62
+H-SSZ-1342
+Periodic
+PBE-D3
+51
+H-ZSM-544
+Periodic
+PBE-D3
+214
+H-ZSM-2245
+Periodic
+RPBE
+112
+H-SSZ-13 (217 atom QM cluster) QM/MM cluster PBE-MBD 64
+H-SSZ-13 (217 atom QM cluster) QM/MM cluster M06-2X
+73
+H-ZSM-5 (74 atom QM cluster)13 QM/MM cluster B97-D3
+151
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 7]
+13002 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+unit cell with multiple Al-substituted T-sites in the 8-MR is also
+considered, motivated by the relatively low Si/Al ratio (~5) for H-
+SSZ-13, equivalent to 6 Al atoms per CHA unit cell, when
+synthesized with the method of Fickel et al.46 In comparison,
+the H-SSZ-13 unit cell with one Al substituted T-site has a high Si/
+Al ratio (35), largely precluding potential SMS migrations between
+adjacent Brønsted acid sites. SMS migration between paired Al T-
+sites (O–Al–O–Si–O–Al–O) is therefore also considered; although
+the concentration of paired Al sites is typically very low under
+synthesis methods,47 synthetic methods that combine the N,N,N-
+trimethyl-1-adamantyl ammonium (TMAda+) structure directing
+agent with Na+ during the crystallization step induce higher
+concentrations of paired Al sites under a random distribution.48
+Comparing between the migration of SMS to a paired Al T-site or
+a close Si T-sites may then reveal mechanistic differences
+between these frameworks prepared using different synthetic
+methods.
+Table 2 shows the reaction energies and activation barriers
+for SMS migration between diﬀerent O-sites. The barrier for
+SMS migration between O-sites on the same T-site (1Al–NN0) is
+Fig. 4
+Energy profile for SMS formation reactions (III), (IV) and (V) proceeding via DME on H-SSZ-13. The energies are shown for the reactants (R),
+products (P), and transition states (TS). The route with the highest activation barrier is shown in orange, and the lowest barrier in blue. Energies are
+referenced to the isolated Brønsted acid site of H-SSZ-13. All calculations were performed with PBE-MBD.
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 8]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  13003
+200 kJ mol1, but the reaction is only mildly endothermic (10 kJ
+mol1). SMS migrations from an –O–Al–O– site to the nearest
+and second nearest –O–Si–O– site (1Al–NN1 and 1Al–NN2) also
+have large activation barriers (238 kJ mol1 and 211 kJ mol1,
+respectively). However, SMS formed at –O–Si–O– site are sub-
+stantially less stable than at the –O–Al–O– site, leading to either
+a highly endothermic reaction for NN1 (+90 kJ mol1), or an
+unstable geometry for NN2 where CH3 freely dissociates.
+The reaction energy for the SMS migration to the first nearest
+neighbour –O–Si–O– site agrees with endothermic values for SMS
+migration in the H-ZSM-5 zeolite calculated with the B97-D
+density functional (126 kJ mol1).11 Nastase et al. also show that
+the O–CH3 bond of the methoxy group is weaker on a framework
+oxygen than at the Brønsted acid site in H-ZSM-5 (277 kJ mol1
+vs. 358 kJ mol1, respectively).11 Overall, the calculated activa-
+tion barriers for SMS migration to the –O–Si–O– sites (211–238 kJ
+mol1) are similar to the barrier for the direct formation of SMS
+from CH3OH (255 kJ mol1). As the kinetic barrier for SMS
+migration is large, the methyl species is concluded to be immo-
+bile on the H-SSZ-13 zeolite framework for isolated Al sites.
+The reactions barriers for SMS migration between paired Al
+sites are slightly smaller than the corresponding barriers to
+Fig. 5
+Energy profile for SMS formation proceeding via TMO on H-SSZ-13. The energies are shown for the reactants (R), products (P), and transition
+states (TS) of reactions (III), (VI), and (VII). The barrier for the reverse reactions (VI) and (VII) (denoted (rVI) and (rVII)) are shown with purple arrows. Energies
+are referenced to the isolated Brønsted acid site of H-SSZ-13. All calculations were performed with PBE-MBD. The annotated transition state structures
+are shown for reactions (VI) and (VII).
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 9]
+13004 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+migration between the –O–Al–O– and –O–Si–O– sites. The activa-
+tion barrier for paired Al sites is 15 kJ mol1 lower for the second
+(NN2) relative to the first (NN1) nearest neighbour T-sites, which
+is smaller than for the isolated Al site (27 kJ mol1). Furthermore,
+the migration between the two –O–Al–O– sites is only slightly
+endothermic (10 kJ mol1), reflecting the similarity in binding
+strength for SMS with each –O–Al–O– site. The reduced kinetic
+barriers for SMS migration with a paired Al site, compared to a Si
+T-site, indicates that higher Al concentrations may facilitate the
+movement of SMS through the framework.
+Introducing a second Al to the framework allows a further
+proposed mechanism for SMS migration through a carbene-like
+intermediate (Fig. 6, bottom). In this reaction, the shuttling
+SMS may simultaneously protonate and deprotonate two
+Brønsted acid sites in close proximity. We therefore modeled
+this reaction where, in a single concerted step, SMS simulta-
+neously donates and accepts protons to and from the H-SSZ-13
+framework. Compared to the migration of the CH3 group
+between paired Al sites (2Al–NN2), the carbene-based mecha-
+nism is thermodynamically favoured by 9 kJ mol1, but the
+Fig. 6
+Migration of SMS on H-SSZ-13 from the –O–Al–O– site in the 8-MR to: the same T-site (NN0); a T-site one nearest neighbour (NN1) site away;
+and a T-site two nearest neighbour (NN2) sites away, as labelled. The H-SSZ-13 framework with isolated (1Al) and paired (2Al) Al substituted T-sites are
+represented in the top and bottom two rows, respectively. The reaction denoted as 2Al NN2 CH2 proceeds through a carbene-like intermediate. The
+activation energies for the corresponding reactions are shown in Table 2.
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 10]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  13005
+kinetic barrier is 69 kJ mol1 higher (Table 2). A contributing
+factor
+to
+the
+increased
+reaction
+barrier
+of
+the
+carbene-
+mechanism is strain introduced to the 8-MR by the transition
+state, which is demonstrated by the reduction of the 8-MR
+diameter by 0.58 Å for the transition state compared to the
+reactant. In contrast, for the corresponding SMS migration reac-
+tion with a CH3 intermediate (2Al–NN2), the diameter of the 8-
+MR for the transition state only reduces by 0.22 Å with respect to
+the reactant. We consider the carbene-like reaction as unlikely for
+the current framework due to the relatively large barrier; however,
+a more full exploration of paired Al sites at different positions
+and topological frameworks may support the formation of the
+carbene-like transition state with reduced strain.
+3.3
+SN2 frontside and backside attack and frontside attack on
+H-SSZ-13
+Reactions (I)–(VIII) are bimolecular nucleophilic substitution
+(SN2) reactions with activation energies (DE‡) that depend on
+the attack angle of the nucleophile. This attack angle may align
+with the backside or the frontside of the bond between the alkyl
+carbon and the leaving group (Fig. 7), which are labelled herein
+as SN2-b and SN2-f reactions, respectively. In agreement with
+the activation strain model,49,50 our results show that DE‡ is
+significantly larger for SN2-f pathways than SN2-b pathways
+(Table 3). For example, the formation of SMS through the
+frontside attack of CH3OH (reaction (I)) is 218 kJ mol1 higher
+than the backside attack of [CH3OH2]+ by the framework oxygen
+(reaction (IIb)).
+In SN2-b mechanisms, orbital overlap is maximized between
+the methyl group and the nucleophilic and leaving groups
+(Fig. 7). The increased orbital overlap reduces charge separation
+in the transition state complex by increasing the electron dona-
+tion to the alkyl carbon atom. The reduced charge on the alkyl
+carbon stabilises the SN2-b transition state relative to the SN2-f
+pathways. Table 3 shows the Hirshfeld charge of the alkyl carbon
+in the transition state for reactions (I)–(VIII). The charge of the
+methylating carbon is significantly lower for the SN2-b mechan-
+isms (0.02–0.05 |e|) than SN2-f mechanisms (0.10–0.13 |e|), with
+reduced charge in the alkyl carbon correlating with the more
+stable transition state complexes. Therefore, the distinction
+between SN2-f and SN2-b pathways is a useful heuristic for identify-
+ing favourable pathways for reactions in zeolite frameworks.
+3.4
+Comparison of H-SSZ-13 and H-SAPO-34
+H-SAPO-34 is the isoelectronic and isostructural aluminopho-
+sphate analogue to the aluminosilicate H-SSZ-13 zeolite. DFT
+studies show that the deprotonation energy of H-SAPO-34
+(1265 kJ mol1) is greater than that of H-SSZ-13 (1222 kJ mol1),
+indicating that aluminophosphate frameworks are less acidic
+than the corresponding aluminosilicate frameworks.6 The
+weaker acidity of H-SAPO-34 increases the activation barriers
+of dehydrogenation reactions,51 which subsequently reduces
+the rate of paraﬃn formation and the deactivation rate of the
+catalyst.6
+The diﬀerences in reaction energies (DE) and activation
+energies (DE‡) for reactions (I)–(VIII) in H-SSZ-13 and H-SAPO-
+34 are presented in Fig. 8. The corresponding reaction profiles
+for the SMS formation reactions from MeOH, DME, and TMO
+are presented in the ESI† (Sections S4.1, S4.2, and S4.3, respec-
+tively). The activation energies are 8–22 kJ mol1 higher in
+H-SAPO-34 for most reactions that form H2O (i.e., reactions
+Table 2
+Reaction energies (DE) and activation energies (DE‡) for SMS
+migration in H-SSZ-13, as shown in Fig. 6. SMS migration is considered
+between O-sites on the same T-site (NN0), and T-sites one (NN1) and two
+(NN2) nearest neighbours from the original T-site. The H-SSZ-13 frame-
+work is modeled with one or two aluminium substituted T-sites (1Al and
+2Al, respectively). The 2Al–NN2 (CH2) reaction proceeds through a
+carbene-like transition state and all other reactions through a CH3 transi-
+tion state. X denotes an unstable product geometry for which a reaction
+energy could not be calculated
+SMS migration type
+DE kJ mol1
+DE‡ kJ mol1
+1Al–NN0
+10
+206
+1Al–NN1
+94
+238
+1Al–NN2
+X
+211
+2Al–NN1
+10
+197
+2Al–NN2
+10
+182
+2Al–NN2 (CH2)
+1
+251
+Fig. 7
+Left: Backside attack SN2 (SN2-b) and right: frontside attack SN2
+(SN2-f) reactions demonstrated for DME formation via reactions (III) and
+(V), respectively.
+Table 3
+Activation energies (DE‡) for SN2 backside (SN2-b) and frontside
+(SN2-f) attack shown for comparison. Hirshfeld charges are given for the
+carbon atom of the methylating agent, as calculated for the transition state
+of reactions (I)–(VIII)
+Reaction type
+Reaction
+DE‡/kJ mol1
+C Hirshfeld charge/|e|
+SN2-b
+II
+37
+0.03
+III
+62
+0.03
+IV
+45
+0.03
+VI
+94
+0.03
+VII
+48
+0.05
+SN2-f
+I
+255
+0.11
+V
+176
+0.10
+VIII
+238
+0.13
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 11]
+13006 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+where the proton transfers from the Brønsted acid site to the
+reactant). Our results agree with previous theoretical studies,
+where the activation barriers increased by 10–30 kJ mol1 for MTH
+initiation reactions on H-SAPO-34 compared to H-SSZ-13.17,51
+However, DE‡ in our results increases by 52 kJ mol1 for reaction
+(III), which reflects the sensitivity of the associative DME formation
+mechanism to small changes in framework composition and
+reactant orientation.
+The DE‡ for SMS formation reactions via oxonium-based
+reactants (reactions (IIb), (IVb), and (VII)) are lower on H-SAPO-34
+than on H-SSZ-13 (Section 3.1). The barriers for these reactions
+are all small (o48 kJ mol1), and therefore these steps are
+unlikely to be rate limiting in the induction period for the
+MTH reaction. Furthermore, the relative magnitudes of the
+activation barriers are preserved between H-SAPO-34 and H-
+SSZ-13 (Section 3.1), which implies that there is no change
+between the frameworks in the preferred pathway for the for-
+mation of SMS. The small changes in reaction energetics show
+that the topological eﬀects of the CHA lattice are consistent for
+the aluminosilicate and aluminophosphate frameworks.
+For reactions (I), (V), and (VI), the overall diﬀerences in
+DE between H-SAPO-34 and H-SSZ-13 are relatively small
+(o15 kJ mol1), and there is no clear pattern of reaction
+preference towards either the H-SAPO-34 or H-SSZ-13 catalyst.
+However, for framework methylation via oxonium-based reac-
+tants (reactions (IIb), and (IVb)), the SMS product is more
+favourably formed on H-SAPO-34 compared to H-SSZ-13, with
+DE being 20 and 21 kJ mol1 more exothermic, respectively.
+The greater stability of the methoxy product implies SMS binds
+more favourably to the aluminophosphate framework than the
+aluminosilicate framework.
+The migration of SMS across the H-SAPO-34 framework is
+calculated to be unfavourable, with large DE (126 kJ mol1) and
+DE‡ (260 kJ mol1) for the 1Al-NN1 migration reaction, similar to
+H-SSZ-13. We therefore conclude that SMS are unlikely to move
+between adjacent oxygen sites on the H-SAPO-34 framework.
+3.5
+Hybrid-DFT calculations for reactions in H-SSZ-13
+GGA (generalised gradient approximation) density functionals,
+such as PBE, incur significant total energy errors from self-
+interaction
+and
+over-delocalisation.52
+The
+self-interaction
+errors are especially large for molecules with non-equilibrium
+bond lengths,53 which can lead to large errors in the activation
+barriers. Hybrid-DFT methods and post-HF approaches provide
+more accurate activation barriers as, unlike the semi-local GGA
+density functionals, they include non-local contributions to the
+total energy. However, the unfavourable scaling of hybrid-DFT
+with respect to system size limits its use to relatively smaller
+system sizes.
+A significant advantage of the FHI-aims software package is
+the ability to model periodic and open boundary conditions
+with an identical numerical framework. Therefore, there are
+no arising energetic discrepancies from the atomic basis
+formalism between the application of an aperiodic QM/MM
+embedded-cluster and a periodic approach. Using this advan-
+tageous software infrastructure, the diﬀerences in reaction
+energies and activation barriers were calculated for: (i) periodic
+and cluster models with the PBE-MBD functional (DDEcluster),
+Fig. 8
+(A) Reaction energies (DE) and (B) activation energies (DE‡) for reactions (I)–(VIII) (Fig. 1) in the CHA-based H-SSZ-13 zeolite and ALPO H-SAPO-
+34 framework. The calculations were performed with PBE-MBD using periodic DFT.
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 12]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  13007
+(ii) QM/MM embedded-cluster models using the PBE-MBD and
+M06-2X functionals (DDEfunc) and (iii) the combination of
+(i) and (ii) (DDEtot):
+DDEcluster = DEPBE-MBD(QM/MM)  DEPBE-MBD(periodic),
+(1)
+DDEfunc = DEM06-2X(QM/MM)  DEPBE-MBD(QM/MM),
+(2)
+DDEtot = DEM06-2X(QM/MM)  DEPBE-MBD(periodic),
+(3)
+where DDE and DDE‡ are used herein to represent diﬀerences
+in reaction energies and activation barriers, respectively.
+The
+diﬀerence
+in
+reaction
+energetics
+calculated
+with
+eqn (1)–(3) are summarised in Fig. 9, with the absolute values
+for reaction and activation energies compared in Table 4. The
+differences in calculated activation barriers, DDE‡, between the
+QM/MM embedded-cluster model (M06-2X) and periodic model
+(PBE-MBD) are predominantly due to the change of the density
+functional. The contribution of DDE‡
+func to DDE‡
+tot ranges from 8
+to 44 kJ mol1; in comparison, DDE‡
+cluster was smaller, ranging
+from 2–16 kJ mol1. For most reactions, a cancellation between
+DDE‡
+cluster and DDE‡
+func results in a decrease in DDE‡
+tot. Never-
+theless, DDE‡
+tot exceeds 30 kJ mol1 for reactions (V), (VI), and
+(VIII). Overall, the accurate M06-2X hybrid density functional
+results in larger barriers, which highlights the importance of
+accurately incorporating non-local effects in DFT calculations.
+Goncalves et al. also show that GGA functionals with dispersion
+corrections underestimate the activation barriers for the initia-
+tion steps in the MTH process, with a mean absolute error
+(MAE) for PBE-D3 relative to MP2 for DE‡ of 42 kJ mol1, whilst
+the error for M06-2X was smaller at 7 kJ mol1.36
+Considering the overall reaction energies (Fig. 9A), the
+absolute values of DDEtot are between 7 and 30 kJ mol1, with
+a MAE of 20 kJ mol1. The MAE of the reaction energies is
+comparable to the MAE of the activation energies (20 kJ mol1),
+but the MAE of DDEfunc (9 kJ mol1) is smaller relative to DDE
+‡
+func (27 kJ mol1). These results demonstrate that higher
+accuracy evaluation of non-local quantities are less important
+for the equilibrium structures of the reactants and products
+than for the non-equilibrium geometry of the transition
+states.53
+However,
+the
+average
+contribution
+of
+DDEcluster
+(17 kJ mol1) to DDEtot is higher than that of DDEfunc (9 kJ mol1).
+Furthermore, as DDEfunc and DDEcluster share the same sign,
+DDEtot does not benefit from a cancellation of errors, unlike
+DDE‡
+tot. The increased contribution of DDEcluster is indicative of a
+finite cell size error, which is caused by self-interaction between
+the periodic replicas of the adsorbates. Additional discussion
+regarding the elimination of the finite cell size error in
+the QM/MM embedded cluster simulation, which impacts
+DDE‡
+cluster and DDEcluster, may be found in ESI,† Section S5.
+Overall, the QM/MM embedding simulations significantly
+improve upon the semi-local periodic simulations by allowing
+the use of more accurate hybrid-DFT levels of theory, and by
+eliminating artefacts such as periodic interactions that arise for
+small unit cells. The potentially large errors associated with
+transition state barriers especially necessitate the use of density
+functionals beyond GGAs to ensure accuracy. A workflow for
+performing QM/MM embedded-cluster simulations for alumi-
+nophosphate frameworks would be an important next step in
+Fig. 9
+The diﬀerences between (A) reaction energies (DDE) and (B) activation barriers (DDE‡) as calculated with periodic and QM/MM embedded-cluster
+model approaches for reactions (I)–(VIII). The total differences (DDEtot) are divided into contributions from the change in density functional (DDEfunc) and
+the transfer from a periodic to an embedded-cluster geometry (DDEcluster). All comparisons are made for the H-SSZ-13 framework only.
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 13]
+13008 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+performing accurate transition state calculations at tractable
+cost for the H-SAPO-34 framework, and is to be investigated in
+our future work.
+4 Conclusions
+The reaction and activation energies have been compared for a
+variety of reactions relating to SMS formation on H-SSZ-13 and H-
+SAPO-34. SMS formation was considered as proceeding directly
+from methanol and indirectly with TMO and DME intermediates.
+The rate determining steps for the formation of DME (62 kJ
+mol1 on H-SSZ-13) and TMO (94 kJ mol1 on H-SSZ-13) have
+relatively low kinetic barriers, which means indirect routes to
+SMS formation are energetically viable. Considering the low
+barriers of framework methylation for [CH3OH2]+ (37 kJ mol1),
+our work supports the reaction chronology of time-resolved FTIR
+studies,8,12 where methanol first forms clusters around the
+Brønsted acid site41 from which a protonated methanol forms
+and then this leads to SMS formation on the zeolite framework.
+The migration of SMS across the zeolitic framework was
+studied by modeling the transfer of SMS in the 8-MR of H-SSZ-
+13 from isolated and paired Al T-sites. The barriers to SMS
+migration are large (4180 kJ mol1), with migration to the first-
+nearest neighbour being kinetically disfavoured for both isolated
+(206 kJ mol1) and paired (197 kJ mol1) Al T-sites. An additional
+carbene-like mechanism was modeled for the transfer of SMS
+between paired T-sites, but the barrier (251 kJ mol1) was higher
+than SMS migration reactions with a CH3 transition state. The
+transition state of this reaction was destabilised by an increase in
+ring strain, where accommodating the carbene-like transition state
+reduced the diameter of the 8-MR by 0.58 Å. We propose that other
+framework topologies and paired T-sites (i.e., on 6-MR and 4-MR
+structures) may lead to more favourable reaction energetics.
+Our periodic DFT calculations were complemented by
+embedded-cluster QM/MM simulations using accurate hybrid
+density functionals.32,34 The barriers calculated with the hybrid
+density functionals are consistently higher than the corres-
+ponding barriers calculated for a periodic unit cell, by an
+average of 27 kJ mol1. The embedded-cluster model eﬀectively
+eliminates the interaction between periodic images, thus cor-
+rectly modeling reactivity at the dilute concentration limit. In
+contrast, periodic simulations are demonstrated to measure
+reaction energetics at concentrations dependent on the size of
+the unit cell, and this must be considered in energetic analysis
+alongside experiment.
+Comparison of aluminosilicates and aluminophosphates
+shows a consistent increase in activation barriers for H-SAPO-
+34 compared to H-SSZ-13, ranging from 8 kJ mol1 for direct
+SMS formation from methanol to 52 kJ mol1 for the associa-
+tive formation of DME. The trend of higher activation energies
+for the aluminophosphate frameworks suggest slower for-
+mation of SMS and C2 products, which may be rationalised
+by the reduced acidity of the H-SAPO-34 framework.5,40,54
+However, the unchanged relative ordering in activation barriers
+of each constituent reaction is predicted to lead to few changes
+in the route to C2 product formation, in agreement with the
+work of Plessow et al.17 To calculate reaction barriers and
+energies for H-SAPO-34 accurately with hybrid-DFT methods
+and beyond, an analogous QM/MM embedding cluster model
+for aluminophosphate frameworks is needed. Towards this
+goal, parameterised force fields for aluminophophates and
+partitioning schemes that accurately describe bonding at the
+QM/MM interface are being pursued in continuing work.
+Author contributions
+Conceptualisation, G. B. and A. J. L.; metholodogy, G. B. and
+A. J. L.; software, G. B., O. v. V., and A. J. L.; investigation, G. B.;
+resources, G. B. and A. J. L.; writing – original draft, G. B.;
+writing – review & editing, G. B., O. v. V. and A. J. L.; visualisation,
+G. B.; supervision, A. J. L.; funding acquisition, G. B. and A. J. L.
+Data availability
+Data supporting the DFT simulations of this study are openly
+available from the NOMAD repository at DOI: https://doi.org/
+10.17172/NOMAD/2025.01.09-2.
+Conflicts of interest
+There are no conflicts of interest to declare.
+Acknowledgements
+A. J. L., O. v. V., and G. B. acknowledge funding by the UKRI Future
+Leaders Fellowship program (MR/T018372/1, MR/Y034279/1). We
+Table 4
+Reaction energies (DE), forward activation barriers (DE‡
+f), and backward activation barriers (DE‡
+b) for reactions (I)–(VIII), calculated with PBE-MBD
+using periodic DFT and with M06-2X using an aperiodic QM/MM embedded-cluster model
+Reaction
+DE periodic
+PBE-MBD
+DE QM/MM
+M06-2X
+DE‡
+f periodic
+PBE-MBD
+DE‡
+f QM/MM
+M06-2X
+DE‡
+b periodic
+PBE-MBD
+DE‡
+b QM/MM
+M06-2X
+I
+63
+43
+255
+274
+192
+231
+IIb
+39
+63
+37
+46
+76
+109
+III
+28
+58
+62
+73
+89
+131
+IVb
+20
+47
+45
+55
+65
+102
+V
+72
+61
+248
+280
+176
+219
+VI
+67
+60
+94
+123
+27
+63
+VII
+23
+43
+48
+57
+71
+100
+VIII
+94
+116
+238
+273
+144
+157
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 14]
+This journal is © the Owner Societies 2025
+Phys. Chem. Chem. Phys., 2025, 27, 12996–13010 |  13009
+acknowledge the support of the Supercomputing Wales project,
+which is part-funded by the European Regional Development Fund
+(ERDF) via Welsh Government. Via our membership of the UK’s
+HEC Materials Chemistry Consortium, which is funded by EPSRC
+(EP/X035859), this work used the ARCHER2 UK National Super-
+computing Service (https://www.archer2.ac.uk).
+Notes and references
+1 P. Tian, Y. Wei, M. Ye and Z. Liu, ACS Catal., 2015, 5,
+1922–1938.
+2 N. Dahmen, E. Henrich, E. Dinjus and F. Weirich, Energy
+Sustainability Soc., 2012, 2, 3.
+3 M. Hennig and M. Haase, Fuel Process. Technol., 2021,
+216, 106776.
+4 T. Omojola, A. J. Logsdail, A. C. V. Veen and S. A. F. Nastase,
+Phys. Chem. Chem. Phys., 2021, 23, 21437–21469.
+5 P. Ferri, C. Li, R. Milla´n, J. Martı´nez-Triguero, M. Moliner,
+M. Boronat and A. Corma, Angew. Chem., 2020, 132, 19876–19883.
+6 Z. Shi, M. Neurock and A. Bhan, ACS Catal., 2021, 11,
+1222–1232.
+7 T. Omojola, Chem. Eng. Sci., 2022, 251, 117424.
+8 I. B. Minova, M. Bu¨hl, S. K. Matam, C. R. A. Catlow, M. D.
+Frogley, G. Cinque, P. A. Wright and R. F. Howe, Catal. Sci.
+Technol., 2022, 12, 2289–2305.
+9 X. Wu, W. Chen, S. Xu, S. Lin, T. Sun, A. Zheng, Y. Wei and
+Z. Liu, ACS Cent. Sci., 2021, 7, 681–687.
+10 T. Sun, W. Chen, S. Xu, A. Zheng, X. Wu, S. Zeng, N. Wang,
+X. Meng, Y. Wei and Z. Liu, Chem, 2021, 7, 2415–2428.
+11 S. A. F. Nastase, A. J. Logsdail and C. R. A. Catlow, Phys.
+Chem. Chem. Phys., 2021, 23, 17634–17644.
+12 I. B. Minova, S. K. Matam, A. Greenaway, C. R. A. Catlow,
+M. D. Frogley, G. Cinque, P. A. Wright and R. F. Howe, ACS
+Catal., 2019, 9, 6564–6570.
+13 S. A. F. Nastase, C. R. A. Catlow and A. J. Logsdail, Phys.
+Chem. Chem. Phys., 2021, 23, 2088–2096.
+14 Y. Liu, S. Mu¨ller, D. Berger, J. Jelic, K. Reuter, M. Tonigold,
+M. Sanchez-Sanchez and J. A. Lercher, Angew. Chem., 2016,
+128, 5817–5820.
+15 A. D. Chowdhury, K. Houben, G. T. Whiting, M. Mokhtar,
+A. M. Asiri, S. A. Al-Thabaiti, S. N. Basahel, M. Baldus and B. M.
+Weckhuysen, Angew. Chem., Int. Ed., 2016, 55, 15840–15845.
+16 X. Wu, S. Xu, W. Zhang, J. Huang, J. Li, B. Yu, Y. Wei and
+Z. Liu, Angew. Chem., Int. Ed., 2017, 56, 9039–9043.
+17 P. N. Plessow and F. Studt, Catal. Lett., 2018, 148,
+1246–1253.
+18 S. A. F. Nastase, P. Cnudde, L. Vanduyfhuys, K. De Wispe-
+laere, V. Van Speybroeck, C. R. A. Catlow and A. J. Logsdail,
+ACS Catal., 2020, 10, 8904–8915.
+19 L. S. Dent and J. V. Smith, Nature, 1958, 181, 1794–1796.
+20 Y. Jeanvoine, J. G. A´ngya´n, G. Kresse and J. Hafner, J. Phys.
+Chem. B, 1998, 102, 5573–5580.
+21 V. Blum, R. Gehrke, F. Hanke, P. Havu, V. Havu, X. Ren,
+K. Reuter and M. Scheﬄer, Comput. Phys. Commun., 2009,
+180, 2175–2196.
+22 J. P. Perdew, K. Burke and M. Ernzerhof, Phys. Rev. Lett.,
+1996, 77, 3865–3868.
+23 A. Tkatchenko, R. A. DiStasio, R. Car and M. Scheﬄer, Phys.
+Rev. Lett., 2012, 108, 236402.
+24 A. Tkatchenko, A. Ambrosetti and R. A. DiStasio, J. Chem.
+Phys., 2013, 138, 074106.
+25 H. J. Monkhorst and J. D. Pack, Phys. Rev. B, 1976, 13,
+5188–5192.
+26 E. van Lenthe, E. J. Baerends and J. G. Snijders, J. Chem.
+Phys., 1994, 101, 9783–9792.
+27 A. H. Larsen, J. J. Mortensen, J. Blomqvist, I. E. Castelli,
+R. Christensen, M. Dułak, J. Friis, M. N. Groves, B. Hammer,
+C. Hargus, E. D. Hermes, P. C. Jennings, P. B. Jensen,
+J.
+Kermode,
+J.
+R.
+Kitchin,
+E.
+L.
+Kolsbjerg,
+J.
+Kubal,
+K. Kaasbjerg, S. Lysgaard, J. B. Maronsson, T. Maxson,
+T. Olsen, L. Pastewka, A. Peterson, C. Rostgaard, J. Schiøtz,
+O. Schu¨tt, M. Strange, K. S. Thygesen, T. Vegge, L. Vilhelmsen,
+M. Walter, Z. Zeng and K. W. Jacobsen, J. Phys.:Condens. Matter,
+2017, 29, 273002.
+28 E. B. Tadmor, G. S. Smith, N. Bernstein and E. Kaxiras, Phys.
+Rev. B:Condens. Matter Mater. Phys., 1999, 59, 235–245.
+29 J. A. Garrido Torres, P. C. Jennings, M. H. Hansen, J. R. Boes
+and T. Bligaard, Phys. Rev. Lett., 2019, 122, 156001.
+30 M. H. Hansen, J. A. G. Torres, P. C. Jennings, Z. Wang, J. R.
+Boes, O. G. Mamun and T. Bligaard, An Atomistic Machine
+Learning Package for Surface Science and Catalysis, arXiv,
+2019, preprint, arXiv:1904.00904 [physics], DOI: 10.48550/
+arXiv.1904.00904.
+31 S. Smidstrup, A. Pedersen, K. Stokbro and H. Jo´nsson,
+J. Chem. Phys., 2014, 140, 214106.
+32 Y. Lu, M. R. Farrow, P. Fayon, A. J. Logsdail, A. A. Sokol,
+C. R. A. Catlow, P. Sherwood and T. W. Keal, J. Chem. Theory
+Comput., 2019, 15, 1317–1328.
+33 J. D. Gale and A. L. Rohl, Mol. Simul., 2003, 29, 291–341.
+34 Y. Zhao and D. G. Truhlar, Theor. Chem. Acc., 2008, 120,
+215–241.
+35 M. Walker, A. J. A. Harvey, A. Sen and C. E. H. Dessent,
+J. Phys. Chem. A, 2013, 117, 12590–12600.
+36 T. J. Goncalves, P. N. Plessow and F. Studt, ChemCatChem,
+2019, 11, 4368–4376.
+37 J. R. Hill and J. Sauer, J. Phys. Chem., 1994, 98, 1238–1244.
+38 P. Sherwood, A. H. D. Vries, S. J. Collins, S. P. Greatbanks,
+N. A. Burton, M. A. Vincent and I. H. Hillier, Faraday
+Discuss., 1997, 106, 79–92.
+39 A. N. Migues, A. Muskat, S. M. Auerbach, W. Sherman and
+S. Vaitheeswaran, ACS Catal., 2015, 5, 2859–2865.
+40 S. Bordiga, L. Regli, D. Cocina, C. Lamberti, M. Bjørgen and
+K. P. Lillerud, J. Phys. Chem. B, 2005, 109, 2779–2784.
+41 S. K. Matam, S. A. F. Nastase, A. J. Logsdail and C. R. A.
+Catlow, Chem. Sci., 2020, 11, 6805–6814.
+42 J. R. Di Iorio, A. J. Hoﬀman, C. T. Nimlos, S. Nystrom,
+D. Hibbitts and R. Gounder, J. Catal., 2019, 380, 161–177.
+43 D. Hunt, L. Turi, D. Laria and K. Golobits, Isomerization-
+assisted Proton Transfers in MeOH-(H2O)2H+, 2025, https://
+chemrxiv.org/engage/chemrxiv/article-details/67f7b6c281d2
+151a02d5950a.
+Paper
+PCCP
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
+
+[Page 15]
+13010 |  Phys. Chem. Chem. Phys., 2025, 27, 12996–13010
+This journal is © the Owner Societies 2025
+44 J. Crossley-Lewis, J. Dunn, I. F. Hickman, F. Jackson,
+G. J. Sunley, C. Buda, A. J. Mulholland and N. L. Allan, Phys.
+Chem. Chem. Phys., 2024, 26, 16693–16707.
+45 P. G. Moses and J. K. Nørskov, ACS Catal., 2013, 3, 735–745.
+46 D. W. Fickel and R. F. Lobo, J. Phys. Chem. C, 2010, 114,
+1633–1640.
+47 K. Mlekodaj, J. Dedecek, V. Pashkova, E. Tabor, P. Klein,
+M. Urbanova, R. Karcz, P. Sazama, S. R. Whittleton,
+H. M. Thomas, A. V. Fishchuk and S. Sklenak, J. Phys. Chem.
+C, 2019, 123, 7968–7987.
+48 J. R. Di Iorio and R. Gounder, Chem. Mater., 2016, 28, 2236–2247.
+49 A. P. Bento and F. M. Bickelhaupt, J. Org. Chem., 2008, 73,
+7290–7299.
+50 I. Ferna´ndez and F. M. Bickelhaupt, Chem. Soc. Rev., 2014,
+43, 4953–4967.
+51 M. DeLuca, C. Janes and D. Hibbitts, ACS Catal., 2020, 10,
+4593–4607.
+52 N. Mardirossian and M. Head-Gordon, Mol. Phys., 2017,
+115, 2315–2372.
+53 C. Shahi, P. Bhattarai, K. Wagle, B. Santra, S. Schwalbe,
+T. Hahn, J. Kortus, K. A. Jackson, J. E. Peralta, K. Trepte,
+S. Lehtola, N. K. Nepal, H. Myneni, B. Neupane, S. Adhikari,
+A. Ruzsinszky, Y. Yamamoto, T. Baruah, R. R. Zope and
+J. P. Perdew, J. Chem. Phys., 2019, 150, 174102.
+54 L. Wu and E. J. M. Hensen, Catal. Today, 2014, 235,
+160–168.
+PCCP
+Paper
+Open Access Article. Published on 27 May 2025. Downloaded on 9/10/2025 10:55:06 AM. 
+This article is licensed under a Creative Commons Attribution 3.0 Unported Licence.
+View Article Online
