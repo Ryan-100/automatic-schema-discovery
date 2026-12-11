@@ -82,8 +82,7 @@ Open **http://127.0.0.1:8000** in your browser.
 - `run_app.py`: One-command launcher for the standalone prototype app.
 - `app/`: FastAPI backend, security/quota ledger, Stage 1-3 pipeline, SSE job manager, and reactive web UI.
 - `tests/test_app_security_and_persistence.py`: Automated tests for the 100-paper quota cap, PDF validation, read-only SQL guards, and restart persistence.
-- `benchmark/`: Internal MSE2 catalysis leave-one-paper-out (LOO) research benchmark scripts (separate from the standalone demo app).
-- `docs/`: Research roadmap and data provenance notes.
+- `.env.example`: Environment variable template for API key, endpoint URL, and model.
 
 ---
 

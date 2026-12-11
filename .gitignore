@@ -16,28 +16,28 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Local paper text, datasets, generated results, reports, and personal exports
+# Internal research, LOO benchmark, drafts, and local scratch files (kept local, not published)
+benchmark/
+pipeline/
+docs/
 artifacts/
 archive/
-data/external/
+data/
 report/
+research/
 End-To-End MSE2 Holdout Pipeline.md
-research/literature-review/source-papers/
-research/literature-review/extracted-text/
-research/literature-review/notes/
-research/literature-review/legacy-workflows/
-benchmark/results/
-benchmark/mse1_cof/pdfs/
-benchmark/mse2_catalysis/pdfs/
-benchmark/mse2_catalysis/cache/
-benchmark/mse2_catalysis/reference/
-benchmark/PI_Supawit_Meeting_Presentation_Deck.md
-benchmark/mse2_60q_benchmark_presentation.html
+
+# Old exploratory test scripts (keep only tests/test_app_security_and_persistence.py published)
+tests/measure_docling_time.py
+tests/run_updated_pipeline.py
+tests/test_docling.py
+tests/test_fig_sizes.py
+tests/test_gemini_call.py
+
+# Databases and OS/editor files
 *.db
 *.sqlite
 *.sqlite3
-
-# Editor and operating-system files
 .vscode/
 .idea/
 .DS_Store
