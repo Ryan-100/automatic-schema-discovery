@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lit2DB | Scientific Literature-to-Database Workspace</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">L2D</div>
+        <div>
+          <div class="brand-title">Lit2DB Studio</div>
+          <div class="brand-sub">Schema Discovery Prototype</div>
+        </div>
+      </div>
+
+      <button id="btn-new-project" class="btn btn-primary btn-full">+ New Research Project</button>
+
+      <div class="sidebar-section-label">Saved Projects (Persistent)</div>
+      <div id="project-list" class="project-list">
+        <div class="empty-hint">No projects yet.</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="quota-card" title="Enforced globally by the backend across all projects">
+          <div class="quota-header">
+            <span>Demo Extraction Quota</span>
+            <strong id="quota-text">0 / 100</strong>
+          </div>
+          <div class="progress-track small">
+            <div id="quota-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="quota-note" id="quota-remaining-note">100 papers remaining</div>
+        </div>
+
+        <button id="btn-open-settings" class="btn btn-secondary btn-full settings-btn">
+          <span class="status-dot" id="api-status-dot"></span>
+          <span id="api-status-label">API Settings</span>
+        </button>
+
+        <div class="disclaimer-box">
+          <strong>Research prototype:</strong> Extracted records and SQL answers are LLM-generated and should be verified against source PDFs.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- Empty Welcome State -->
+      <section id="empty-state" class="welcome-panel">
+        <div class="welcome-card">
+          <span class="pill">Standalone Demo App</span>
+          <h1>Turn Scientific Papers into a Queryable SQLite Database</h1>
+          <p>
+            Create a project, drop in your PDFs (up to 100 papers across the demo), automatically discover a normalized relational schema, extract evidence-linked facts into SQLite, and ask verified questions backed by read-only SQL queries.
+          </p>
+          <div class="welcome-steps">
+            <div class="welcome-step"><strong>1. Upload PDFs</strong><span>Persistent local storage with deduplication</span></div>
+            <div class="welcome-step"><strong>2. Discover Schema</strong><span>Stage 1 infers domain tables, types, and foreign keys</span></div>
+            <div class="welcome-step"><strong>3. Extract &amp; Populate</strong><span>Stage 2 fills SQLite with live progress &amp; resume</span></div>
+            <div class="welcome-step"><strong>4. Ask &amp; Verify</strong><span>Stage 3 runs read-only SQL and checks every citation</span></div>
+          </div>
+          <button id="btn-welcome-new" class="btn btn-primary">Create Your First Project</button>
+        </div>
+      </section>
+
+      <!-- Active Project Workspace -->
+      <section id="workspace-view" class="workspace hidden">
+        <!-- Top Header -->
+        <header class="workspace-header">
+          <div class="workspace-title-block">
+            <div class="title-row">
+              <input id="proj-name-input" class="title-input" type="text" placeholder="Project Title" />
+              <span id="save-indicator" class="save-indicator"></span>
+            </div>
+            <div class="question-row">
+              <label for="proj-question-input" class="question-label">Research Goal:</label>
+              <input id="proj-question-input" class="question-input" type="text" placeholder="What scientific question or comparison should guide schema discovery?" />
+              <button id="btn-save-project" class="btn btn-ghost btn-sm">Save</button>
+              <button id="btn-delete-project" class="btn btn-danger-ghost btn-sm" title="Deletes project files (does not reset global extraction quota)">Delete</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Pipeline Stepper + Action Bar -->
+        <div class="stepper-bar">
+          <div class="stepper-steps">
+            <div class="step-chip" id="step-1"><span class="step-num">1</span> Papers <strong id="step-1-meta">0</strong></div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-chip" id="step-2"><span class="step-num">2</span> Schema <strong id="step-2-meta">Not run</strong></div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-chip" id="step-3"><span class="step-num">3</span> SQLite DB <strong id="step-3-meta">Not built</strong></div>
+            <div class="step-arrow">&rarr;</div>
+            <div class="step-chip" id="step-4"><span class="step-num">4</span> Grounded Q&amp;A <strong id="step-4-meta">0</strong></div>
+          </div>
+          <div class="stepper-actions">
+            <button id="btn-run-stage1" class="btn btn-secondary btn-sm">Run Stage 1: Discover Schema</button>
+            <button id="btn-run-stage2" class="btn btn-primary btn-sm">Run Stage 2: Extract Papers</button>
+            <button id="btn-cancel-job" class="btn btn-danger btn-sm hidden">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Live Reactive Activity Panel -->
+        <div id="activity-banner" class="activity-banner hidden">
+          <div class="activity-top">
+            <div class="activity-status">
+              <span id="activity-spinner" class="spinner hidden"></span>
+              <span id="activity-badge" class="badge">RUNNING</span>
+              <strong id="activity-text">Working...</strong>
+            </div>
+            <div class="activity-meta">
+              <span id="activity-pct">0%</span>
+              <button id="btn-toggle-logs" class="btn btn-ghost btn-xs">Logs</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="activity-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="activity-logs" class="activity-logs hidden"></div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="tabs">
+          <button class="tab active" data-tab="papers">Papers &amp; Pipeline</button>
+          <button class="tab" data-tab="schema">Schema Explorer</button>
+          <button class="tab" data-tab="database">Database &amp; SQL</button>
+          <button class="tab" data-tab="qa">Grounded Q&amp;A</button>
+        </nav>
+
+        <!-- TAB 1: Papers & Upload -->
+        <div id="tab-papers" class="tab-panel active">
+          <div id="drop-zone" class="drop-zone">
+            <input id="pdf-file-input" type="file" accept="application/pdf,.pdf" multiple hidden />
+            <div class="drop-zone-inner">
+              <div class="drop-title">Drop PDF papers here or <button id="btn-browse-pdfs" type="button" class="link-btn">browse files</button></div>
+              <div class="drop-sub">PDF files with extractable text (max 50 MB each). Saved permanently on disk; duplicate PDFs are skipped automatically.</div>
+            </div>
+          </div>
+
+          <div id="upload-feedback" class="inline-alert hidden"></div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h3>Uploaded Papers (<span id="papers-count-label">0</span>)</h3>
+              <div class="panel-meta" id="papers-summary-meta"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Filename</th>
+                    <th>Pages</th>
+                    <th>Size</th>
+                    <th>Status</th>
+                    <th>Extracted Rows</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="papers-tbody">
+                  <tr><td colspan="6" class="empty-cell">No PDFs uploaded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Schema Explorer -->
+        <div id="tab-schema" class="tab-panel">
+          <div class="panel-header-bar">
+            <div>
+              <h3 id="schema-title">Discovered Relational Schema</h3>
+              <div class="panel-meta" id="schema-meta">Run Stage 1 to infer tables, columns, units, and foreign keys.</div>
+            </div>
+            <div class="btn-group">
+              <button id="btn-toggle-schema-json" class="btn btn-ghost btn-sm hidden">Raw JSON</button>
+              <a id="btn-download-schema" class="btn btn-secondary btn-sm hidden" download>Download schema.json</a>
+            </div>
+          </div>
+
+          <div id="schema-notes-box" class="notes-box hidden"></div>
+          <div id="schema-cards" class="schema-grid">
+            <div class="empty-card">No schema discovered yet. Upload PDFs and click "Run Stage 1: Discover Schema".</div>
+          </div>
+          <pre id="schema-raw-json" class="code-block hidden"></pre>
+        </div>
+
+        <!-- TAB 3: Database & SQL Console -->
+        <div id="tab-database" class="tab-panel">
+          <div class="panel-header-bar">
+            <div>
+              <h3>Populated SQLite Database</h3>
+              <div class="panel-meta" id="db-meta">Run Stage 2 to populate SQLite records from your uploaded PDFs.</div>
+            </div>
+            <a id="btn-download-db" class="btn btn-secondary btn-sm hidden" download>Download .sqlite</a>
+          </div>
+
+          <div class="db-layout">
+            <div class="db-sidebar">
+              <div class="sidebar-section-label">Tables</div>
+              <div id="db-table-list" class="db-table-list">
+                <div class="empty-hint">No tables yet.</div>
+              </div>
+            </div>
+            <div class="db-main">
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h4 id="db-preview-title">Table Preview</h4>
+                  <span id="db-preview-meta" class="panel-meta"></span>
+                </div>
+                <div id="db-preview-wrap" class="table-wrap scroll-x">
+                  <div class="empty-cell">Select a table to preview rows.</div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h4>Read-Only SQL Console</h4>
+                  <span class="badge badge-neutral">SELECT / WITH only</span>
+                </div>
+                <textarea id="sql-input" class="sql-editor" rows="3" placeholder="SELECT * FROM Paper LIMIT 10;"></textarea>
+                <div class="sql-actions">
+                  <button id="btn-run-sql" class="btn btn-primary btn-sm">Run SQL</button>
+                  <span id="sql-status" class="panel-meta"></span>
+                </div>
+                <div id="sql-result-wrap" class="table-wrap scroll-x"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Grounded Q&A -->
+        <div id="tab-qa" class="tab-panel">
+          <div class="panel-card qa-composer">
+            <div class="panel-header">
+              <h3>Ask the Grounded SQL Agent (Stage 3)</h3>
+              <span class="badge badge-info">Claim-Ledger v3.2 Verification</span>
+            </div>
+            <div class="qa-form">
+              <textarea id="qa-input" class="qa-textarea" rows="2" placeholder="Ask a scientific question across your extracted papers (e.g., Compare reported operating temperatures, yields, and mechanisms)..."></textarea>
+              <button id="btn-ask-qa" class="btn btn-primary">Ask &amp; Verify</button>
+            </div>
+            <div id="qa-inline-hint" class="panel-meta"></div>
+          </div>
+
+          <div id="qa-history-list" class="qa-history-list">
+            <div class="empty-card">No questions asked yet. Populate the SQLite database, then ask a question above.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- New Project Modal -->
+  <div id="modal-new-project" class="modal hidden">
+    <div class="modal-backdrop" data-close="modal-new-project"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Create Research Project</h3>
+        <button class="icon-close" data-close="modal-new-project">&times;</button>
+      </div>
+      <form id="form-new-project" class="modal-body">
+        <label class="field-label">Project Name
+          <input id="new-proj-name" type="text" required maxlength="140" placeholder="e.g., Solid-State Battery Electrolytes" />
+        </label>
+        <label class="field-label">Research Question / Comparison Goal
+          <textarea id="new-proj-question" rows="3" maxlength="2000" placeholder="e.g., How do dopant concentration and sintering temperature affect ionic conductivity and interfacial stability?"></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-new-project">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-backdrop" data-close="modal-settings"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>LLM API Settings</h3>
+        <button class="icon-close" data-close="modal-settings">&times;</button>
+      </div>
+      <form id="form-settings" class="modal-body">
+        <p class="modal-note">
+          Keys entered here stay in backend server memory only and are never written to project files or sent back to the browser. For persistent setup across restarts, configure <code>.env</code>.
+        </p>
+        <div class="kv-row"><span>Current key:</span> <strong id="settings-key-status">Not set</strong></div>
+        <label class="field-label">API Key (leave blank to keep current)
+          <input id="settings-api-key" type="password" autocomplete="off" placeholder="sk-..." />
+        </label>
+        <label class="field-label">OpenAI-Compatible Base URL
+          <input id="settings-base-url" type="url" required placeholder="https://api.orion.cmkl.ai/v1" />
+        </label>
+        <label class="field-label">Model Name
+          <input id="settings-model" type="text" required placeholder="Qwen 3.8-27B" />
+        </label>
+        <div class="preset-row">
+          <span>Quick presets:</span>
+          <button type="button" class="btn btn-ghost btn-xs" data-preset="orion">CMKL Orion</button>
+          <button type="button" class="btn btn-ghost btn-xs" data-preset="openai">OpenAI</button>
+          <button type="button" class="btn btn-ghost btn-xs" data-preset="openrouter">OpenRouter</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-settings">Close</button>
+          <button type="submit" class="btn btn-primary">Save Runtime Config</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PDF Viewer Modal -->
+  <div id="modal-pdf" class="modal hidden">
+    <div class="modal-backdrop" data-close="modal-pdf"></div>
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h3 id="pdf-modal-title">Paper PDF</h3>
+        <button class="icon-close" data-close="modal-pdf">&times;</button>
+      </div>
+      <div class="modal-body pdf-body">
+        <iframe id="pdf-iframe" title="PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 from typing import Any, Dict, List
@@ -69,7 +70,9 @@ def run_pipeline_for_question(q_spec: Dict[str, Any], args: Any) -> Dict[str, An
     pdf_dir = ROOT / "benchmark" / "mse2_catalysis" / "pdfs"
 
     # Check resume
-    if eval_out.exists() and not args.force:
+    is_rerun_solver = getattr(args, "rerun_solver", False)
+    is_rerun_population = getattr(args, "rerun_population", False)
+    if eval_out.exists() and not (args.force or is_rerun_solver or is_rerun_population):
         print(f"[*] Skipping {qid} (already completed at {eval_out.name}). Use --force to rerun.")
         return json.loads(eval_out.read_text(encoding="utf-8"))
 
@@ -103,8 +106,10 @@ def run_pipeline_for_question(q_spec: Dict[str, Any], args: Any) -> Dict[str, An
         model=args.model,
         batch_size=args.batch_size,
         concurrency=args.concurrency,
+        resume=True if (is_rerun_solver or is_rerun_population) else not args.force,
         output_path=schema_out,
         pdf_dir=pdf_dir,
+        discovery_mode=getattr(args, "discovery_mode", "digest"),
     )
     t1_dur = round(time.time() - t1_start, 2)
     telemetry["timings_sec"]["stage1_discovery"] = t1_dur
@@ -117,10 +122,18 @@ def run_pipeline_for_question(q_spec: Dict[str, Any], args: Any) -> Dict[str, An
     print(f"\n{'-'*25} STAGE 2: DB POPULATION {'-'*25}")
     t2_start = time.time()
     pop_work_dir = out_dir / "population_parts"
-    if db_out.exists() and not args.force:
+    if db_out.exists() and is_rerun_solver:
+        print(f"[*] Reusing already populated SQLite DB: {db_out.name}")
+        t2_dur = 0.0
+    elif db_out.exists() and not args.force and not is_rerun_population:
         print(f"[*] Reusing already populated SQLite DB: {db_out.name}")
         t2_dur = 0.0
     else:
+        if db_out.exists() and (is_rerun_population or args.force):
+            try:
+                db_out.unlink()
+            except Exception:
+                pass
         pop_res = populate_mse2_parallel.run_parallel_population(
             schema_path=schema_out,
             db_path=db_out,
@@ -128,6 +141,7 @@ def run_pipeline_for_question(q_spec: Dict[str, Any], args: Any) -> Dict[str, An
             work_dir=pop_work_dir,
             model=args.model,
             concurrency=args.concurrency,
+            force=args.force,
         )
         t2_dur = round(time.time() - t2_start, 2)
     telemetry["timings_sec"]["stage2_population"] = t2_dur
@@ -214,9 +228,12 @@ def main():
     parser.add_argument("--limit", type=int, default=None, help="Limit number of questions to process")
     parser.add_argument("--concurrency", type=int, default=3, help="Max parallel requests to Orion (limit 3 per key)")
     parser.add_argument("--batch-size", type=int, default=5, help="Number of papers per discovery batch")
+    parser.add_argument("--discovery-mode", choices=("digest", "batch"), default="digest", help="Schema discovery mode: 'digest' (fast single-pass ~1.5m) or 'batch' (multi-batch ~50m)")
     parser.add_argument("--model", type=str, default="Qwen 3.8-27B", help="Model name on Orion cluster")
     parser.add_argument("--dataset", type=str, default="mse2", help="Dataset name (mse2)")
     parser.add_argument("--force", action="store_true", help="Force rerun even if output already exists")
+    parser.add_argument("--rerun-population", action="store_true", help="Re-run Stage 2 (Population) and Stage 3 (Solver) while reusing discovered schema")
+    parser.add_argument("--rerun-solver", action="store_true", help="Re-run only Stage 3 (SQL solver) using existing schema and database")
     parser.add_argument("--dry-run", action="store_true", help="Validate setup without calling Orion API")
     args = parser.parse_args()
 
@@ -268,8 +285,15 @@ def main():
     results = []
     for idx, q_spec in enumerate(target_questions, 1):
         print(f"\n>>> PROGRESS: [{idx}/{len(target_questions)}] Starting {q_spec['question_id']}...")
-        res = run_pipeline_for_question(q_spec, args)
-        results.append(res)
+        try:
+            res = run_pipeline_for_question(q_spec, args)
+            results.append(res)
+        except Exception as e:
+            print(f"\n❌ [ERROR] Question {q_spec['question_id']} failed with error: {e}", file=sys.stderr)
+            import traceback
+            traceback.print_exc()
+            print(f"[*] Moving to next question...", file=sys.stderr)
+            continue
 
     suite_dur = round(time.time() - suite_t0, 2)
     print("\n" + "=" * 80)

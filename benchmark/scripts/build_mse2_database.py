@@ -65,9 +65,12 @@ def build_database(schema_path: Path, output_path: Path) -> int:
             for table_name, table in tables.items():
                 columns = table.get("columns", {})
                 primary_key = table.get("primary_key", {})
-                pk_name = primary_key.get("name")
-                if not pk_name or pk_name not in columns:
-                    raise ValueError(f"Missing primary-key column for table {table_name}")
+                pk_name = primary_key.get("name") or "table_id"
+                primary_key["name"] = pk_name
+                if pk_name not in columns:
+                    # Auto-heal: Ensure primary key is defined in table columns
+                    columns = {pk_name: {"type": "integer"}, **columns}
+                    table["columns"] = columns
 
                 definitions: list[str] = []
                 references: set[tuple[str, str, str, str]] = set()
@@ -95,6 +98,9 @@ def build_database(schema_path: Path, output_path: Path) -> int:
                 for source_column, target_table, target_column in sorted(unique_refs):
                     if target_table not in tables:
                         raise ValueError(f"Unknown foreign-key target table: {target_table}")
+                    target_pk = tables[target_table].get("primary_key", {}).get("name")
+                    if target_column != target_pk and target_column not in tables[target_table].get("columns", {}):
+                        target_column = target_pk
                     definitions.append(
                         f"FOREIGN KEY ({quote(source_column)}) "
                         f"REFERENCES {quote(target_table)} ({quote(target_column)})"

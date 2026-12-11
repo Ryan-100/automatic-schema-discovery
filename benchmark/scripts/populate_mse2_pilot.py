@@ -12,9 +12,13 @@ import re
 import sqlite3
 import sys
 import time
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
+import random
+import threading
 from typing import Any
 
+import httpx
 import requests
 from openai import OpenAI
 
@@ -25,10 +29,54 @@ MAX_OUTPUT_TOKENS = 16384
 INPUT_BAHT_PER_MILLION = 2.0
 OUTPUT_BAHT_PER_MILLION = 16.0
 
+# Persistent HTTP Client & Connection Pooling (Cleanup 4)
+_CLIENT_LOCK = threading.Lock()
+_GLOBAL_CLIENT: OpenAI | None = None
+_GLOBAL_API_KEY: str | None = None
+
+# Strict Active Request Semaphore (Cleanup 5: Max 3 concurrent requests to Orion)
+_REQUEST_SEMAPHORE = threading.Semaphore(3)
+
+
+def get_orion_client(api_key: str) -> OpenAI:
+    """Thread-safe persistent OpenAI client with httpx connection pooling and keep-alive."""
+    global _GLOBAL_CLIENT, _GLOBAL_API_KEY
+    with _CLIENT_LOCK:
+        if _GLOBAL_CLIENT is None or _GLOBAL_API_KEY != api_key:
+            http_client = httpx.Client(
+                limits=httpx.Limits(max_keepalive_connections=10, max_connections=20, keepalive_expiry=120.0),
+                timeout=httpx.Timeout(900.0, connect=60.0),
+            )
+            _GLOBAL_CLIENT = OpenAI(
+                base_url=BASE_URL,
+                api_key=api_key,
+                http_client=http_client,
+                max_retries=0,
+            )
+            _GLOBAL_API_KEY = api_key
+        return _GLOBAL_CLIENT
+
 
 def quote(identifier: str) -> str:
     """Safely quote a SQLite identifier (table or column name)."""
     return '"' + identifier.replace('"', '""') + '"'
+
+
+def strip_references(pages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Trim reference/bibliography pages from scientific papers to eliminate ~15% dead tokens."""
+    full_text = "\n".join(p["text"] for p in pages)
+    match = re.search(r'\n\s*(?:references|literature cited|bibliography)\s*\n', full_text, re.IGNORECASE)
+    if match and match.start() > len(full_text) * 0.4:
+        cut_pos = match.start()
+        char_count = 0
+        kept_pages = []
+        for p in pages:
+            char_count += len(p["text"]) + 1
+            kept_pages.append(p)
+            if char_count >= cut_pos:
+                break
+        return kept_pages
+    return pages
 
 
 def read_pdf(path: Path) -> list[dict[str, Any]]:
@@ -49,21 +97,23 @@ def read_pdf(path: Path) -> list[dict[str, Any]]:
     doc.close()
     if not pages:
         raise RuntimeError(f"No extractable text found in PDF: {path}")
-    return pages
+    return strip_references(pages)
 
 
 def schema_prompt_view(schema_doc: dict[str, Any]) -> dict[str, Any]:
     schema = schema_doc.get("schema", schema_doc)
-    compact = {"tables": {}, "relationships": schema.get("relationships", [])}
-    for table_name, table in schema["tables"].items():
+    compact = {"tables": {}}
+    for table_name, table in schema.get("tables", {}).items():
+        pk = table.get("primary_key", {})
+        pk_name = pk.get("name", "id") if isinstance(pk, dict) else "id"
         compact["tables"][table_name] = {
-            "description": table.get("description"),
-            "primary_key": table.get("primary_key"),
+            "description": table.get("description", ""),
+            "primary_key": pk_name,
             "columns": {
                 column_name: {
                     key: value
                     for key, value in column.items()
-                    if key in {"type", "references", "unit", "description"}
+                    if key in {"type", "references", "unit"} and value
                 }
                 for column_name, column in table.get("columns", {}).items()
             },
@@ -83,7 +133,7 @@ def build_prompt(schema_doc: dict[str, Any], pages: list[dict[str, Any]], pdf_na
     return f"""/no_think
 Research question: {question}
 
-Task: extract evidence-supported relational records from this one scientific paper for the supplied SQLite schema. Use only facts stated in the paper. Do not infer missing values. Include only records relevant to the research question or necessary to connect those records. Preserve distinctions between experimental and computational studies, samples, reactions, pathways, and measurements when the schema can represent them.
+Task: extract a comprehensive, evidence-supported relational database from this one scientific paper for the supplied SQLite schema. Extract all verified facts reported in the paper across both experimental and computational sections. Preserve distinctions between experimental and computational studies, samples, reactions, pathways, conditions, and measurements when the schema can represent them.
 
 Paper filename: {pdf_name}
 
@@ -91,14 +141,20 @@ Return exactly one valid JSON object with this table structure:
 {response_shape}
 
 Output rules:
-1. Use exactly the table names shown in the structure above, once each; use an empty array when a table has no supported records. Do not add, rename, or omit table keys.
-2. Use only the exact column names defined for each table in the supplied schema. Each row may contain those columns and one temporary string key named local_id, unique within its table. Do not include the SQLite primary-key field; the importer assigns it. Set unavailable optional values to null or omit them.
+1. Use exactly the table names shown in the structure above, once each. If this paper does not investigate or report data for a specific table (e.g. design tradeoffs, specialized reaction steps), leave its array EMPTY [] immediately. Do not invent speculative or placeholder rows.
+2. Use only the exact column names defined for each table in the supplied schema. Each row may contain those columns and one temporary string key named local_id, unique within its table. Do not include the SQLite primary-key field; the importer assigns it. Set unavailable optional values to null or omit them. Use valid JSON numeric literals only; never write bare fractions or formulas such as -8/3. Use a decimal value instead.
 3. For a foreign-key field, put the referenced row's local_id string, not a number. Example: Catalyst.paper_id="p1", Experiment.catalyst_id="c1", Measurement.experiment_id="x1". Use null only when the relationship is genuinely unknown or inapplicable.
 4. Create exactly one Paper row, with local_id="p1". Include title and any other paper metadata supported by the first pages.
-5. For Evidence rows, use the exact Evidence columns from the supplied schema. Include the PDF page and section/table/figure in the appropriate location field when identifiable, plus a concise evidence summary. Do not copy long passages.
+5. For Evidence rows, use the exact Evidence columns from the supplied schema. Include the PDF page and section/table/figure in the appropriate location field. In the quote/summary field, extract ONLY the single concise sentence or numerical statement containing the finding (maximum 25-30 words). Do NOT copy entire multi-sentence paragraphs.
 6. Link each extracted non-Paper record to its strongest supporting Evidence row wherever the schema has an evidence reference. Do not invent page numbers.
 7. Keep units and reported/calculated/inferred status explicit when corresponding columns exist. Do not convert units unless the paper does so.
-8. Return JSON only; no commentary or markdown fences.
+8. Precision & Completeness: Extract verified catalyst compositions, active site geometry (distances, angles), reaction conditions (temperatures in °C/K, pressures, flow rates, pre-treatments), kinetic barriers (both apparent and intrinsic Ea), thermodynamic parameters (reaction free energies, driving forces), and spectroscopic validations (Raman, UV-Vis, FTIR frequencies).
+9. Return JSON only; no commentary or markdown fences.
+10. Comprehensive Scope:
+- Do not restrict extraction to only the narrow wording of the research question if the paper provides broader experimental validation, operating conditions, or mechanistic parameters.
+- Populate ExperimentalCondition and Experiment with actual temperature values, pressures, and flow rates reported in experimental sections.
+- Populate Measurement with reported spectroscopic bands (e.g. Raman frequencies in cm-1), intrinsic barriers, or thermodynamic driving forces.
+- Always link extracted findings to an Evidence row citing the exact page and section.
 
 Supplied schema (authoritative table and column definitions):
 {schema_json}
@@ -108,15 +164,10 @@ Paper text, with PDF page numbers:
 """
 
 
-def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 5) -> tuple[str, dict[str, Any] | None, str | None]:
-    """Call Orion through the OpenAI SDK with automatic exponential backoff on HTTP 429 and transient errors."""
+def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 8) -> tuple[str, dict[str, Any] | None, str | None]:
+    """Call Orion through the OpenAI SDK with connection pooling and jittered backoff on HTTP 429 and transient errors."""
+    client = get_orion_client(api_key)
     for attempt in range(1, max_retries + 1):
-        client = OpenAI(
-            base_url=BASE_URL,
-            api_key=api_key,
-            timeout=900,
-            max_retries=0,
-        )
         text_parts: list[str] = []
         usage: dict[str, Any] | None = None
         finish_reason: str | None = None
@@ -134,26 +185,27 @@ def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 5) ->
                         text_parts.append(item.text)
 
         try:
-            stream = client.chat.completions.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": "You extract scientific facts into relational JSON. Follow the provided evidence and schema rules exactly."},
-                    {"role": "user", "content": prompt},
-                ],
-                temperature=0,
-                max_tokens=MAX_OUTPUT_TOKENS,
-                stream=True,
-                extra_body={"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
-            )
-            for event in stream:
-                event_usage = getattr(event, "usage", None)
-                if event_usage is not None:
-                    usage = event_usage.model_dump() if hasattr(event_usage, "model_dump") else dict(event_usage)
-                for choice in event.choices:
-                    collect_text(getattr(choice.delta, "content", None))
-                    if choice.finish_reason:
-                        finish_reason = choice.finish_reason
-            stream.close()
+            with _REQUEST_SEMAPHORE:
+                stream = client.chat.completions.create(
+                    model=model,
+                    messages=[
+                        {"role": "system", "content": "You extract scientific facts into relational JSON. Follow the provided evidence and schema rules exactly."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    temperature=0,
+                    max_tokens=MAX_OUTPUT_TOKENS,
+                    stream=True,
+                    extra_body={"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
+                )
+                for event in stream:
+                    event_usage = getattr(event, "usage", None)
+                    if event_usage is not None:
+                        usage = event_usage.model_dump() if hasattr(event_usage, "model_dump") else dict(event_usage)
+                    for choice in event.choices:
+                        collect_text(getattr(choice.delta, "content", None))
+                        if choice.finish_reason:
+                            finish_reason = choice.finish_reason
+                stream.close()
 
             result = "".join(text_parts).strip()
             if not result:
@@ -169,14 +221,14 @@ def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 5) ->
 
             # Catch 429 rate limit / max_parallel_requests throttling
             if status == 429 or "429" in str(exc) or "Rate limit" in detail or "max_parallel_requests" in detail:
-                wait_time = 4.0 * attempt + 1.0
-                print(f"\n[!] [Orion 429 Throttling] Attempt {attempt}/{max_retries}: Hit gateway limit. Pausing {wait_time:.1f}s before retry...", flush=True)
+                wait_time = min(90.0, (4.0 * (2.0 ** (attempt - 1))) + random.uniform(1.0, 4.0))
+                print(f"\n[!] [Orion 429 Throttling] Attempt {attempt}/{max_retries}: Hit gateway limit. Pausing {wait_time:.1f}s (exponential backoff)...", flush=True)
                 time.sleep(wait_time)
                 continue
 
             # Catch transient 5xx server errors
             if attempt < max_retries and (status in (500, 502, 503, 504) or "timeout" in str(exc).lower()):
-                wait_time = 3.0 * attempt
+                wait_time = min(60.0, (2.5 * (1.8 ** (attempt - 1))) + random.uniform(0.5, 2.0))
                 print(f"\n[!] [Orion Server {status}] Attempt {attempt}/{max_retries}: Retrying in {wait_time:.1f}s...", flush=True)
                 time.sleep(wait_time)
                 continue
@@ -184,10 +236,24 @@ def stream_orion(model: str, prompt: str, api_key: str, max_retries: int = 5) ->
             if status is not None:
                 raise RuntimeError(f"Orion HTTP {status}: {detail[:1500]}") from None
             raise RuntimeError(f"Orion SDK request failed ({type(exc).__name__}): {str(exc)[:1000]}") from None
-        finally:
-            client.close()
 
     raise RuntimeError(f"Orion request failed after {max_retries} attempts.")
+
+def _normalize_unquoted_fractions(text: str) -> str:
+    """Convert bare numeric fractions outside JSON strings to JSON numbers."""
+    parts = re.split(r'("(?:\\.|[^"\\])*")', text)
+    fraction_pattern = re.compile(r'(?<![\w.])(-?\d+)\s*/\s*(\d+)(?![\w.])')
+
+    def as_decimal(match: re.Match[str]) -> str:
+        try:
+            return format(Decimal(match.group(1)) / Decimal(match.group(2)), "f")
+        except (InvalidOperation, ZeroDivisionError):
+            return match.group(0)
+
+    for index in range(0, len(parts), 2):
+        parts[index] = fraction_pattern.sub(as_decimal, parts[index])
+    return "".join(parts)
+
 
 def parse_json_response(text: str) -> dict[str, Any]:
     cleaned = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text, flags=re.IGNORECASE)
@@ -196,20 +262,22 @@ def parse_json_response(text: str) -> dict[str, Any]:
         excerpt = repr(cleaned[:600])
         raise ValueError(f"Orion response did not contain a JSON object; response starts with: {excerpt}")
     
-    # 1. Try standard JSON parse
+    # 1. Try standard JSON parse, then repair bare fractions outside strings.
     if end > start:
-        try:
-            parsed = json.loads(cleaned[start : end + 1])
-            if isinstance(parsed, dict) and isinstance(parsed.get("tables"), dict):
-                return parsed
-        except json.JSONDecodeError:
-            pass
+        candidate = cleaned[start : end + 1]
+        for candidate_variant in (candidate, _normalize_unquoted_fractions(candidate)):
+            try:
+                parsed = json.loads(candidate_variant)
+                if isinstance(parsed, dict) and isinstance(parsed.get("tables"), dict):
+                    return parsed
+            except json.JSONDecodeError:
+                pass
 
     # 2. Resilient Auto-Repair for truncated JSON
     last_obj = cleaned.rfind("},")
     if last_obj > 0:
         for suffix in ["\n  ]\n}\n}", "\n}\n}", "\n  }\n]\n}", "\n  ]\n}", "\n}"]:
-            candidate = cleaned[start : last_obj + 1] + suffix
+            candidate = _normalize_unquoted_fractions(cleaned[start : last_obj + 1] + suffix)
             try:
                 parsed = json.loads(candidate)
                 if isinstance(parsed, dict) and isinstance(parsed.get("tables"), dict):
@@ -224,11 +292,8 @@ def parse_json_response(text: str) -> dict[str, Any]:
 def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[str, Any]) -> dict[str, int]:
     schema = schema_doc.get("schema", schema_doc)
     definitions = schema["tables"]
-    records = output["tables"]
-    unknown_tables = set(records) - set(definitions)
-    if unknown_tables:
-        raise ValueError(f"Unknown table names in model output: {sorted(unknown_tables)}")
-
+    records = output.get("tables", {})
+    # Safely ignore any extraneous tables invented by the LLM that are not in the schema
     normalized = {name: records.get(name, []) for name in definitions}
     for table_name, rows in normalized.items():
         if not isinstance(rows, list):
@@ -239,10 +304,19 @@ def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[
             if not isinstance(row, dict):
                 raise ValueError(f"Rows in {table_name} must be JSON objects")
             local_id = row.get("local_id")
-            if not isinstance(local_id, str) or not local_id.strip():
-                raise ValueError(f"Every {table_name} row needs a non-empty local_id")
+            if local_id is None or not str(local_id).strip():
+                candidate = row.get("table_id") or row.get("id") or row.get(f"{table_name.lower()}_id")
+                if candidate is not None and str(candidate).strip():
+                    local_id = str(candidate).strip()
+                else:
+                    local_id = f"{table_name.lower()}_{len(seen) + 1}"
+                row["local_id"] = local_id
+            else:
+                local_id = str(local_id).strip()
+                row["local_id"] = local_id
             if local_id in seen:
-                raise ValueError(f"Duplicate local_id {local_id!r} in {table_name}")
+                local_id = f"{local_id}_{len(seen) + 1}"
+                row["local_id"] = local_id
             seen.add(local_id)
             extra = set(row) - allowed
             if extra:
@@ -252,6 +326,10 @@ def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[
     if len(papers) != 1:
         raise ValueError(f"Expected exactly one Paper row; received {len(papers)}")
     if not normalized.get("Evidence"):
+        non_paper_rows = any(len(rows) > 0 for name, rows in normalized.items() if name != "Paper")
+        if not non_paper_rows:
+            # Irrelevant background paper has zero findings for this schema; safely skip insertion
+            return {}
         raise ValueError("No Evidence rows were returned; refusing to import unsupported data")
 
     local_maps: dict[str, dict[str, int]] = {}
@@ -299,10 +377,13 @@ def validate_and_insert(db_path: Path, schema_doc: dict[str, Any], output: dict[
                                 raise ValueError(f"Unknown reference target {target_table}")
                             target_pk = definitions[target_table]["primary_key"]["name"]
                             if target_column != target_pk:
-                                raise ValueError(
-                                    f"Reference {table_name}.{column_name} targets non-primary key "
-                                    f"{column['references']}; importer needs explicit handling"
-                                )
+                                if target_column in ("table_id", "id", f"{target_table.lower()}_id", pk_name) or target_column not in definitions[target_table]["columns"]:
+                                    target_column = target_pk
+                                else:
+                                    raise ValueError(
+                                        f"Reference {table_name}.{column_name} targets non-primary key "
+                                        f"{column['references']}; importer needs explicit handling"
+                                    )
                             if not isinstance(value, str) or value not in local_maps[target_table]:
                                 values[column_name] = None
                             else:

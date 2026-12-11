@@ -16,6 +16,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import sys
@@ -37,18 +38,29 @@ def extract_paper_worker(
     api_key: str,
     work_dir: Path,
     order: int,
-    total: int
+    total: int,
+    force: bool = False
 ) -> tuple[Path, dict[str, Any], float]:
     """Worker function to extract a single PDF into relational JSON via Orion."""
     tag = f"paper_{pdf_path.stem}"
     json_path = work_dir / f"{pdf_path.stem}_relational.json"
     raw_path = work_dir / f"{pdf_path.stem}.raw.txt"
 
-    if json_path.exists():
+    if json_path.exists() and not force:
         try:
             parsed = json.loads(json_path.read_text(encoding="utf-8"))
             if parsed.get("tables"):
                 print(f"[{datetime.now().strftime('%H:%M:%S')}] [{order}/{total}] Reusing cached JSON: {pdf_path.name}")
+                return pdf_path, parsed, 0.0
+        except Exception:
+            pass
+
+    if raw_path.exists() and not force:
+        try:
+            parsed = parse_json_response(raw_path.read_text(encoding="utf-8"))
+            if parsed.get("tables"):
+                json_path.write_text(json.dumps(parsed, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"[{datetime.now().strftime('%H:%M:%S')}] [{order}/{total}] Recovered cached raw response: {pdf_path.name}")
                 return pdf_path, parsed, 0.0
         except Exception:
             pass
@@ -75,7 +87,9 @@ def run_parallel_population(
     pdf_dir: Path,
     work_dir: Path,
     model: str = "Qwen 3.8-27B",
-    concurrency: int = 4
+    concurrency: int = 4,
+    force: bool = False,
+    pdf_paths: list[Path] | None = None,
 ) -> dict[str, Any]:
     api_key = os.environ.get("ORION_API_KEY", "")
     if not api_key:
@@ -87,8 +101,29 @@ def run_parallel_population(
         raise FileNotFoundError(f"PDF directory not found: {pdf_dir}")
 
     work_dir.mkdir(parents=True, exist_ok=True)
+    if force and db_path.exists():
+        try:
+            db_path.unlink()
+            print(f"[*] Resetting SQLite DB for fresh population: {db_path.name}")
+        except Exception:
+            pass
+
     schema_doc = json.loads(schema_path.read_text(encoding="utf-8"))
-    pdfs = sorted(pdf_dir.glob("*.pdf"), key=lambda p: p.name.casefold())
+    
+    # Dynamic question-guided paper prioritization (processes most relevant papers first)
+    q_text = schema_doc.get("research_question", "").lower()
+    q_words = set(w for w in re.findall(r"[a-z0-9]+", q_text) if len(w) > 3)
+    
+    def paper_priority(p: Path) -> tuple[int, str]:
+        p_words = set(re.findall(r"[a-z0-9]+", p.stem.lower()))
+        relevance_score = len(q_words.intersection(p_words))
+        return (-relevance_score, p.name.casefold())
+
+    pdfs = sorted(pdf_paths if pdf_paths is not None else pdf_dir.glob("*.pdf"), key=paper_priority)
+    if not pdfs:
+        raise FileNotFoundError(f"No PDF files selected from {pdf_dir}")
+    if len({p.resolve() for p in pdfs}) != len(pdfs):
+        raise ValueError("The selected PDF list contains duplicate paths.")
 
     print("=" * 80)
     print("🚀 PARALLEL SCIENTIFIC DATABASE POPULATION (Step 2)")
@@ -106,17 +141,26 @@ def run_parallel_population(
     extracted_results: list[dict[str, Any]] = []
 
     with ThreadPoolExecutor(max_workers=concurrency) as executor:
-        futures = {
-            executor.submit(extract_paper_worker, pdf, schema_doc, model, api_key, work_dir, idx, len(pdfs)): pdf
-            for idx, pdf in enumerate(pdfs, 1)
-        }
+        futures = {}
+        for idx, pdf in enumerate(pdfs, 1):
+            f = executor.submit(extract_paper_worker, pdf, schema_doc, model, api_key, work_dir, idx, len(pdfs), force)
+            futures[f] = pdf
+            time.sleep(0.35)  # Gentle 350ms stagger to avoid simultaneous socket connection bursts
+
         for future in as_completed(futures):
             pdf_path = futures[future]
             try:
                 p_path, parsed, dur = future.result()
                 extracted_results.append(parsed)
             except Exception as e:
-                print(f"[!] Warning: Extraction failed for {pdf_path.name}: {e}. Continuing with remaining papers...", file=sys.stderr)
+                print(f"[!] Warning: Extraction failed for {pdf_path.name}: {e}. Attempting direct recovery...", file=sys.stderr)
+                try:
+                    time.sleep(2.0)
+                    p_path, parsed, dur = extract_paper_worker(pdf_path, schema_doc, model, api_key, work_dir, 0, len(pdfs), force=True)
+                    extracted_results.append(parsed)
+                    print(f"[*] Successfully recovered {pdf_path.name} on secondary retry!")
+                except Exception as retry_err:
+                    print(f"[!] Recovery failed for {pdf_path.name}: {retry_err}. Continuing with remaining papers...", file=sys.stderr)
 
     t_extraction = time.time() - t_start
     print(f"\n[*] PHASE 1 COMPLETE: All {len(pdfs)} papers extracted in {t_extraction:.1f}s ({t_extraction/60:.2f} min)!")
@@ -125,20 +169,25 @@ def run_parallel_population(
     print(f"\n[*] PHASE 2: Inserting {len(extracted_results)} extracted records into SQLite...")
     t_insert_start = time.time()
 
-    # Backup if db already exists, or initialize tables if fresh
+    # Backup if db already exists, and initialize fresh SQLite schema matching schema_path
     if db_path.exists():
         backup_path = work_dir / f"{db_path.stem}_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
         shutil.copy2(db_path, backup_path)
-        print(f"  -> Saved backup to: {backup_path.name}")
-    else:
-        print(f"  -> Initializing fresh SQLite schema at: {db_path.name}")
-        build_database(schema_path, db_path)
+        try:
+            db_path.unlink()
+        except Exception:
+            pass
+    print(f"  -> Initializing fresh SQLite schema at: {db_path.name}")
+    build_database(schema_path, db_path)
 
     total_inserted = {}
     for idx, parsed in enumerate(extracted_results, 1):
-        inserted = validate_and_insert(db_path, schema_doc, parsed)
-        for tbl, count in inserted.items():
-            total_inserted[tbl] = total_inserted.get(tbl, 0) + count
+        try:
+            inserted = validate_and_insert(db_path, schema_doc, parsed)
+            for tbl, count in inserted.items():
+                total_inserted[tbl] = total_inserted.get(tbl, 0) + count
+        except Exception as insert_err:
+            print(f"  [!] Skipping paper {idx} during insertion: {insert_err}")
 
     t_insert = time.time() - t_insert_start
     print(f"[*] PHASE 2 COMPLETE: Inserted in {t_insert:.2f}s!")

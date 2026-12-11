@@ -4,6 +4,9 @@
 !.env.example
 .agents/
 
+# Persistent standalone app workspace (uploaded PDFs, SQLite DBs, quota ledger)
+workspace_data/
+
 # Python environments and generated files
 .venv/
 venv/
@@ -13,10 +16,12 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Local data, generated outputs, and archives
+# Local paper text, datasets, generated results, reports, and personal exports
 artifacts/
 archive/
 data/external/
+report/
+End-To-End MSE2 Holdout Pipeline.md
 research/literature-review/source-papers/
 research/literature-review/extracted-text/
 research/literature-review/notes/
@@ -24,7 +29,10 @@ research/literature-review/legacy-workflows/
 benchmark/results/
 benchmark/mse1_cof/pdfs/
 benchmark/mse2_catalysis/pdfs/
+benchmark/mse2_catalysis/cache/
 benchmark/mse2_catalysis/reference/
+benchmark/PI_Supawit_Meeting_Presentation_Deck.md
+benchmark/mse2_60q_benchmark_presentation.html
 *.db
 *.sqlite
 *.sqlite3
